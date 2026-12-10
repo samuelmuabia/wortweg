@@ -1,0 +1,149 @@
+[
+  {
+    "id": "pl-a1-1",
+    "targetLevel": "A1",
+    "promptBn": "সঠিক উত্তরটি বেছে নিন:",
+    "promptEn": "Choose the correct answer:",
+    "questionDe": "Guten Tag! Wie ___ Sie?",
+    "options": ["heißen", "heiße", "heißt", "heißen Sie"],
+    "correctAnswer": "heißen",
+    "grammarTermId": "konjugation"
+  },
+  {
+    "id": "pl-a1-2",
+    "targetLevel": "A1",
+    "promptBn": "শূন্যস্থান পূরণ করুন (শব্দটির লিঙ্গ অনুযায়ী):",
+    "promptEn": "Fill in the blank (choose the right article):",
+    "questionDe": "Ich kaufe heute ___ Tisch.",
+    "options": ["einen", "eine", "ein", "der"],
+    "correctAnswer": "einen",
+    "grammarTermId": "akkusativ"
+  },
+  {
+    "id": "pl-a1-3",
+    "targetLevel": "A1",
+    "promptBn": "সঠিক শব্দ বসান:",
+    "promptEn": "Choose the correct word:",
+    "questionDe": "Ich habe ___ Zeit für einen Kaffee.",
+    "options": ["keine", "nicht", "kein", "nichts"],
+    "correctAnswer": "keine",
+    "grammarTermId": "negation"
+  },
+  {
+    "id": "pl-a1-4",
+    "targetLevel": "A1",
+    "promptBn": "বাক্যটি সম্পূর্ণ করুন:",
+    "promptEn": "Complete the sentence:",
+    "questionDe": "Morgen stehe ich um sieben Uhr ___.",
+    "options": ["auf", "ein", "an", "mit"],
+    "correctAnswer": "auf",
+    "grammarTermId": "trennbares_verb"
+  },
+  {
+    "id": "pl-a1-5",
+    "targetLevel": "A1",
+    "promptBn": "সঠিক ক্রিয়া বেছে নিন:",
+    "promptEn": "Choose the correct verb:",
+    "questionDe": "Im Krankenhaus ___ man leise sprechen.",
+    "options": ["muss", "müssen", "musst", "müsst"],
+    "correctAnswer": "muss",
+    "grammarTermId": "modalverb"
+  },
+  {
+    "id": "pl-a2-1",
+    "targetLevel": "A2",
+    "promptBn": "অতীতের বাক্যটি সম্পূর্ণ করুন (Perfekt):",
+    "promptEn": "Complete the past sentence (Perfekt):",
+    "questionDe": "Gestern ___ wir mit der U-Bahn zum Arzt gefahren.",
+    "options": ["sind", "haben", "waren", "wurden"],
+    "correctAnswer": "sind",
+    "grammarTermId": "perfekt"
+  },
+  {
+    "id": "pl-a2-2",
+    "targetLevel": "A2",
+    "promptBn": "'mit' এর পরে সঠিক রূপ বেছে নিন:",
+    "promptEn": "Choose the right form after 'mit':",
+    "questionDe": "Ich spreche jeden Tag mit ___ Nachbarin.",
+    "options": ["der", "die", "den", "dem"],
+    "correctAnswer": "der",
+    "grammarTermId": "dativ"
+  },
+  {
+    "id": "pl-a2-3",
+    "targetLevel": "A2",
+    "promptBn": "কারণ বোঝাতে সঠিক বাক্যগঠন বেছে নিন:",
+    "promptEn": "Choose the correct word order after 'weil':",
+    "questionDe": "Ich komme später, weil der Zug Verspätung ___.",
+    "options": ["hat", "haben", "ist", "hatte sein"],
+    "correctAnswer": "hat",
+    "grammarTermId": "nebensatz"
+  },
+  {
+    "id": "pl-a2-4",
+    "targetLevel": "A2",
+    "promptBn": "অবস্থান বোঝাতে সঠিক আর্টিকেল বেছে নিন (Wo?):",
+    "promptEn": "Choose the correct article for location (Wo?):",
+    "questionDe": "Der Ausweis liegt auf ___ Schreibtisch.",
+    "options": ["dem", "den", "der", "das"],
+    "correctAnswer": "dem",
+    "grammarTermId": "wechselpraeposition"
+  },
+  {
+    "id": "pl-a2-5",
+    "targetLevel": "A2",
+    "promptBn": "তুলনামূলক রূপ (Komparativ) বেছে নিন:",
+    "promptEn": "Choose the comparative form:",
+    "questionDe": "Die neue Wohnung ist ___ als die alte Wohnung.",
+    "options": ["größer", "großer", "am größten", "mehr groß"],
+    "correctAnswer": "größer"
+  },
+  {
+    "id": "pl-b1-1",
+    "targetLevel": "B1",
+    "promptBn": "ভদ্র অনুরোধের জন্য সঠিক রূপ বেছে নিন:",
+    "promptEn": "Choose the polite form (Konjunktiv II):",
+    "questionDe": "___ Sie mir bitte eine Bescheinigung ausstellen?",
+    "options": ["Könnten", "Können", "Konnten", "Würden können"],
+    "correctAnswer": "Könnten",
+    "grammarTermId": "konjunktiv_ii"
+  },
+  {
+    "id": "pl-b1-2",
+    "targetLevel": "B1",
+    "promptBn": "বিপরীত ধারণা বোঝাতে সঠিক সংযোগকারী শব্দ বেছে নিন:",
+    "promptEn": "Choose the right connector:",
+    "questionDe": "Es hat geregnet. ___ sind wir spazieren gegangen.",
+    "options": ["Trotzdem", "Deshalb", "Obwohl", "Damit"],
+    "correctAnswer": "Trotzdem"
+  },
+  {
+    "id": "pl-b1-3",
+    "targetLevel": "B1",
+    "promptBn": "সম্বন্ধসূচক সর্বনাম (Relativpronomen) বেছে নিন:",
+    "promptEn": "Choose the correct relative pronoun:",
+    "questionDe": "Die Kollegin, ___ ich das Formular gegeben habe, ist im Urlaub.",
+    "options": ["der", "die", "dem", "denen"],
+    "correctAnswer": "der",
+    "grammarTermId": "relativsatz"
+  },
+  {
+    "id": "pl-b1-4",
+    "targetLevel": "B1",
+    "promptBn": "কর্মবাচ্য (Passiv) বাক্যটি সম্পূর্ণ করুন:",
+    "promptEn": "Complete the passive sentence:",
+    "questionDe": "Ihr Antrag ___ gerade von der Sachbearbeiterin bearbeitet.",
+    "options": ["wird", "hat", "ist", "werden"],
+    "correctAnswer": "wird",
+    "grammarTermId": "passiv"
+  },
+  {
+    "id": "pl-b1-5",
+    "targetLevel": "B1",
+    "promptBn": "পরোক্ষ প্রশ্ন (Indirekte Frage) সম্পূর্ণ করুন:",
+    "promptEn": "Complete the indirect question:",
+    "questionDe": "Können Sie mir sagen, ___ der Termin am Montag stattfindet?",
+    "options": ["ob", "dass", "weil", "wenn"],
+    "correctAnswer": "ob"
+  }
+]

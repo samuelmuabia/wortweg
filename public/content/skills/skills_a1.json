@@ -1,0 +1,786 @@
+{
+  "hoeren": [
+    {
+      "id": "h-a1-01",
+      "level": "A1",
+      "format": "announcement",
+      "titleDe": "Durchsage am Hauptbahnhof",
+      "titleBn": "রেল স্টেশনে ঘোষণা (Durchsage)",
+      "titleEn": "Train Station Announcement",
+      "contextBn": "আপনি বার্লিন স্টেশনে কোলনের ট্রেনের জন্য অপেক্ষা করছেন। ঘোষণাটি মনোযোগ দিয়ে শুনুন।",
+      "contextEn": "You are waiting at the main station for your train to Cologne. Listen carefully.",
+      "audioLines": [
+        {
+          "speaker": "Durchsage",
+          "de": "Achtung am Gleis vier! Der ICE 542 nach Köln hat heute fünfzehn Minuten Verspätung.",
+          "bn": "৪ নম্বর প্ল্যাটফর্মে মনোযোগ দিন! কোলনগামী আইসিই ৫৪২ ট্রেনটি আজ পনেরো মিনিট দেরিতে আছে।",
+          "en": "Attention at platform four! ICE 542 to Cologne has a fifteen-minute delay today."
+        },
+        {
+          "speaker": "Durchsage",
+          "de": "Bitte beachten Sie: Der Zug fährt heute nicht von Gleis vier, sondern von Gleis sieben.",
+          "bn": "দয়া করে লক্ষ্য করুন: ট্রেনটি আজ ৪ নম্বর নয়, ৭ নম্বর প্ল্যাটফর্ম থেকে ছাড়বে।",
+          "en": "Please note: Today the train departs not from platform four, but from platform seven."
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-a1-01-q1",
+          "type": "richtig_falsch",
+          "promptBn": "ঘোষণা অনুযায়ী নিচের বাক্যটি সঠিক নাকি ভুল?",
+          "promptEn": "According to the announcement, is this true or false?",
+          "questionDe": "Der Zug nach Köln fährt heute pünktlich ab.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "ট্রেনটির আজ ১৫ মিনিট দেরি (Verspätung) আছে।",
+          "explanationEn": "The train has a 15-minute delay today."
+        },
+        {
+          "id": "h-a1-01-q2",
+          "type": "multiple_choice",
+          "promptBn": "ট্রেনটি আজ কোন প্ল্যাটফর্ম থেকে ছাড়বে?",
+          "promptEn": "Which platform does the train depart from today?",
+          "questionDe": "Von welchem Gleis fährt der Zug ab?",
+          "options": ["Gleis 4", "Gleis 7", "Gleis 15"],
+          "correctAnswer": "Gleis 7",
+          "explanationBn": "ঘোষণায় বলা হয়েছে: আজ ৪ নম্বর নয়, Gleis 7 থেকে ছাড়বে।",
+          "explanationEn": "The announcement says it departs from platform 7 today."
+        }
+      ]
+    },
+    {
+      "id": "h-a1-02",
+      "level": "A1",
+      "format": "announcement",
+      "titleDe": "Im Supermarkt",
+      "titleBn": "সুপারমার্কেটে ঘোষণা",
+      "titleEn": "Supermarket Announcement",
+      "contextBn": "আপনি সুপারমার্কেটে বাজার করছেন। স্পিকারে দেওয়া ঘোষণাটি শুনুন।",
+      "contextEn": "You are shopping at a supermarket. Listen to the loudspeaker announcement.",
+      "audioLines": [
+        {
+          "speaker": "Durchsage",
+          "de": "Liebe Kundinnen und Kunden! Heute sind frische Äpfel im Angebot: Ein Kilo kostet nur einen Euro fünfzig.",
+          "bn": "প্রিয় ক্রেতাবৃন্দ! আজ তাজা আপেলে বিশেষ ছাড় চলছে: এক কেজির দাম মাত্র ১ ইউরো ৫০ সেন্ট।",
+          "en": "Dear customers! Today fresh apples are on special offer: one kilo costs only 1.50 euros."
+        },
+        {
+          "speaker": "Durchsage",
+          "de": "Außerdem öffnen wir jetzt für Sie Kasse drei. Vielen Dank für Ihren Einkauf!",
+          "bn": "এছাড়া আপনার সুবিধার জন্য আমরা এখন ৩ নম্বর ক্যাশ কাউন্টার খুলছি। কেনাকাটার জন্য ধন্যবাদ!",
+          "en": "In addition, we are now opening checkout three for you. Thank you for shopping!"
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-a1-02-q1",
+          "type": "multiple_choice",
+          "promptBn": "এক কেজি আপেলের দাম কত?",
+          "promptEn": "How much does one kilo of apples cost today?",
+          "questionDe": "Wie viel kostet ein Kilo Äpfel?",
+          "options": ["1,50 Euro", "2,50 Euro", "3,00 Euro"],
+          "correctAnswer": "1,50 Euro",
+          "explanationBn": "ঘোষণায় বলা হয়েছে: এক কেজি মাত্র ১ ইউরো ৫০ সেন্ট (einen Euro fünfzig)।",
+          "explanationEn": "One kilo is 1.50 euros."
+        },
+        {
+          "id": "h-a1-02-q2",
+          "type": "richtig_falsch",
+          "promptBn": "সঠিক নাকি ভুল?",
+          "promptEn": "True or false?",
+          "questionDe": "Kasse zwei wird jetzt geschlossen.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "কোনো কাউন্টার বন্ধ করার কথা বলা হয়নি; বরং Kasse drei (৩ নম্বর) খোলা হয়েছে।",
+          "explanationEn": "No checkout closed; checkout 3 opened."
+        }
+      ]
+    },
+    {
+      "id": "h-a1-03",
+      "level": "A1",
+      "format": "voicemail",
+      "titleDe": "Anrufbeantworter der Arztpraxis",
+      "titleBn": "ডাক্তারের চেম্বারের ভয়েসমেইল",
+      "titleEn": "Doctor’s Office Voicemail",
+      "contextBn": "আপনি ডাক্তারের চেম্বারে ফোন করেছেন এবং অটোমেটেড মেসেজটি শুনছেন।",
+      "contextEn": "You call the doctor’s office and hear the answering machine.",
+      "audioLines": [
+        {
+          "speaker": "Ansage",
+          "de": "Willkommen in der Praxis Dr. Lange. Wir sind heute leider schon geschlossen.",
+          "bn": "ডা. লাঙ্গের চেম্বারে স্বাগতম। দুঃখিত, আজ আমাদের চেম্বার ইতিমধ্যেই বন্ধ।",
+          "en": "Welcome to Dr. Lange’s clinic. Unfortunately we are already closed today."
+        },
+        {
+          "speaker": "Ansage",
+          "de": "Unsere Sprechzeiten sind Montag bis Freitag von acht bis zwölf Uhr. Am Mittwoch nachmittags haben wir geschlossen.",
+          "bn": "আমাদের চেম্বারের সময় সোমবার থেকে শুক্রবার সকাল ৮টা থেকে ১২টা। বুধবার বিকেলে আমরা বন্ধ থাকি।",
+          "en": "Our consultation hours are Monday to Friday from 8 AM to 12 PM. On Wednesday afternoons we are closed."
+        },
+        {
+          "speaker": "Ansage",
+          "de": "Im Notfall rufen Sie bitte die Nummer 112 an.",
+          "bn": "জরুরি অবস্থায় দয়া করে ১১২ নম্বরে কল করুন।",
+          "en": "In an emergency please call 112."
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-a1-03-q1",
+          "type": "multiple_choice",
+          "promptBn": "ডাক্তারের চেম্বার সকালে কয়টা থেকে খোলা থাকে?",
+          "promptEn": "When are the morning consultation hours?",
+          "questionDe": "Wann ist die Praxis geöffnet?",
+          "options": ["8 bis 12 Uhr", "9 bis 15 Uhr", "10 bis 18 Uhr"],
+          "correctAnswer": "8 bis 12 Uhr",
+          "explanationBn": "সোমবার থেকে শুক্রবার সকাল ৮টা থেকে ১২টা পর্যন্ত খোলা থাকে।",
+          "explanationEn": "Monday to Friday from 8 to 12 o’clock."
+        },
+        {
+          "id": "h-a1-03-q2",
+          "type": "richtig_falsch",
+          "promptBn": "সঠিক নাকি ভুল?",
+          "promptEn": "True or false?",
+          "questionDe": "Am Mittwoch nachmittags kann man zum Arzt gehen.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "বুধবার বিকেলে চেম্বার বন্ধ থাকে (geschlossen)।",
+          "explanationEn": "The clinic is closed on Wednesday afternoons."
+        }
+      ]
+    },
+    {
+      "id": "h-a1-04",
+      "level": "A1",
+      "format": "dialogue",
+      "titleDe": "Termin beim Bürgeramt",
+      "titleBn": "নাগরিক অফিসে (Bürgeramt) কথোপকথন",
+      "titleEn": "Conversation at the Bürgeramt",
+      "contextBn": "নুসরাত এবং অফিসারের কথোপকথন শুনুন।",
+      "contextEn": "Listen to the dialogue between Nusrat and an officer.",
+      "audioLines": [
+        {
+          "speaker": "Nusrat",
+          "de": "Guten Tag! Ich habe um zehn Uhr einen Termin für die Anmeldung.",
+          "bn": "শুভ দিন! আমার দশটায় ঠিকানা নিবন্ধনের একটি অ্যাপয়েন্টমেন্ট আছে।",
+          "en": "Good day! I have an appointment at ten for address registration."
+        },
+        {
+          "speaker": "Beamter",
+          "de": "Guten Tag! Bitte ziehen Sie eine Wartenummer und gehen Sie in den zweiten Stock, Zimmer zwölf.",
+          "bn": "শুভ দিন! দয়া করে একটি সিরিয়াল নম্বর নিন এবং দোতলায় ১২ নম্বর রুমে যান।",
+          "en": "Good day! Please take a waiting number and go to the second floor, room twelve."
+        },
+        {
+          "speaker": "Nusrat",
+          "de": "Danke! Brauche ich meinen Pass und den Mietvertrag?",
+          "bn": "ধন্যবাদ! আমার কি পাসপোর্ট এবং ভাড়ার চুক্তিপত্র লাগবে?",
+          "en": "Thanks! Do I need my passport and the rental contract?"
+        },
+        {
+          "speaker": "Beamter",
+          "de": "Ja, bitte beides und die Bestätigung vom Vermieter mitbringen.",
+          "bn": "হ্যাঁ, দয়া করে দুটোই এবং বাড়িওয়ালার নিশ্চয়তাপত্র সাথে আনবেন।",
+          "en": "Yes, please bring both plus the landlord confirmation."
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-a1-04-q1",
+          "type": "multiple_choice",
+          "promptBn": "নুসরাতকে কোন রুমে যেতে হবে?",
+          "promptEn": "Which room does Nusrat have to go to?",
+          "questionDe": "Wohin muss Nusrat gehen?",
+          "options": ["2. Stock, Zimmer 12", "1. Stock, Zimmer 2", "Erdgeschoss, Zimmer 10"],
+          "correctAnswer": "2. Stock, Zimmer 12",
+          "explanationBn": "অফিসার বলেছেন: zweiten Stock, Zimmer zwölf।",
+          "explanationEn": "Second floor, room twelve."
+        },
+        {
+          "id": "h-a1-04-q2",
+          "type": "richtig_falsch",
+          "promptBn": "সঠিক নাকি ভুল?",
+          "promptEn": "True or false?",
+          "questionDe": "Nusrat braucht nur ihren Pass.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "পাসপোর্ট ছাড়াও Mietvertrag ও বাড়িওয়ালার Bestätigung লাগবে।",
+          "explanationEn": "She also needs the rental contract and landlord confirmation."
+        }
+      ]
+    },
+    {
+      "id": "h-a1-05",
+      "level": "A1",
+      "format": "dialogue",
+      "titleDe": "Im Café bezahlen",
+      "titleBn": "ক্যাফেতে বিল পরিশোধ",
+      "titleEn": "Paying at the Café",
+      "contextBn": "দুই বন্ধু কফি ও কেক খেয়ে বিল দিচ্ছেন।",
+      "contextEn": "Two friends pay for their coffee and cake.",
+      "audioLines": [
+        {
+          "speaker": "Gast",
+          "de": "Herr Ober, wir möchten bitte bezahlen!",
+          "bn": "ভাই, আমরা দয়া করে বিল দিতে চাই!",
+          "en": "Waiter, we would like to pay, please!"
+        },
+        {
+          "speaker": "Kellner",
+          "de": "Gern! Zahlen Sie zusammen oder getrennt?",
+          "bn": "অবশ্যই! আপনারা কি একসাথে নাকি আলাদা বিল দেবেন?",
+          "en": "Gladly! Are you paying together or separately?"
+        },
+        {
+          "speaker": "Gast",
+          "de": "Getrennt, bitte. Ich hatte eine Tasse Tee und ein Stück Apfelkuchen.",
+          "bn": "আলাদা, দয়া করে। আমার ছিল এক কাপ চা এবং এক টুকরো আপেল কেক।",
+          "en": "Separately, please. I had a cup of tea and a piece of apple cake."
+        },
+        {
+          "speaker": "Kellner",
+          "de": "Das macht dann sechs Euro zwanzig. Leider geht heute nur Barzahlung.",
+          "bn": "তাহলে আপনার ৬ ইউরো ২০ সেন্ট হয়েছে। দুঃখিত, আজ শুধু নগদ টাকা নেওয়া যাচ্ছে।",
+          "en": "That is six euros twenty. Unfortunately only cash payment works today."
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-a1-05-q1",
+          "type": "multiple_choice",
+          "promptBn": "অতিথি কীভাবে বিল দিতে পারেন?",
+          "promptEn": "How can the guest pay today?",
+          "questionDe": "Wie kann man heute bezahlen?",
+          "options": ["nur bar (শুধু নগদ)", "nur mit Kreditkarte", "online"],
+          "correctAnswer": "nur bar (শুধু নগদ)",
+          "explanationBn": "ওয়েটার বলেছেন: Leider geht heute nur Barzahlung (শুধু নগদ টাকা)।",
+          "explanationEn": "Only cash (Barzahlung) is accepted today."
+        },
+        {
+          "id": "h-a1-05-q2",
+          "type": "richtig_falsch",
+          "promptBn": "সঠিক নাকি ভুল?",
+          "promptEn": "True or false?",
+          "questionDe": "Die Freunde bezahlen zusammen.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "অতিথি স্পষ্ট বলেছেন: Getrennt, bitte (আলাদা আলাদা)।",
+          "explanationEn": "They pay separately (getrennt)."
+        }
+      ]
+    }
+  ],
+  "lesen": [
+    {
+      "id": "l-a1-01",
+      "level": "A1",
+      "genre": "email",
+      "titleDe": "Einladung zum Geburtstag",
+      "titleBn": "বন্ধুর জন্মদিনের ইমেইল",
+      "titleEn": "Birthday Invitation Email",
+      "passageTitleDe": "Liebe Grüße von Lukas",
+      "passageDe": "Hallo Rafiq,\nwie geht es dir? Am Samstag werde ich 30 Jahre alt und möchte gern mit dir und unseren Freunden aus dem Deutschkurs feiern!\nDie Party beginnt um 19 Uhr in meiner Wohnung in der Schillerstraße 12 (3. Stock). Du brauchst kein Geschenk mitzubringen — vielleicht nur etwas zu trinken? Ich koche für alle eine große Gemüsesuppe und backe Kuchen.\nBitte schreib mir bis Donnerstag, ob du kommst!\nViele Grüße\nLukas",
+      "passageBn": "হ্যালো রফিক,\nকেমন আছো? শনিবারে আমার ৩০ বছর পূর্ণ হবে এবং আমি তোমার ও জার্মান কোর্সের আমাদের বন্ধুদের সাথে উদযাপন করতে চাই!\nপার্টি সন্ধ্যা ৭টায় আমার বাসায় শিলারস্ট্রাসে ১২ (তিনতলা)-তে শুরু হবে। তোমাকে কোনো উপহার আনতে হবে না — হয়তো শুধু কিছু পানীয়? আমি সবার জন্য বড় করে সবজি স্যুপ রান্না করব আর কেক বানাব।\nতুমি আসছো কিনা তা দয়া করে বৃহস্পতিবারের মধ্যে আমাকে লিখে জানাও!\nঅনেক শুভেচ্ছা,\nলুকাস",
+      "passageEn": "Hi Rafiq,\nHow are you? On Saturday I turn 30 and would love to celebrate with you and our friends from the German course!\nThe party starts at 7 PM at my flat at Schillerstraße 12 (3rd floor). You do not need to bring a gift — maybe just something to drink? I am cooking a big vegetable soup for everyone and baking cake.\nPlease write to me by Thursday if you are coming!\nBest wishes,\nLukas",
+      "questions": [
+        {
+          "id": "l-a1-01-q1",
+          "type": "richtig_falsch",
+          "promptBn": "ইমেইল অনুযায়ী নিচের কথাটি সঠিক নাকি ভুল?",
+          "promptEn": "True or false according to the email?",
+          "questionDe": "Die Party findet am Samstag in einem Restaurant statt.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "পার্টি কোনো রেস্তোরাঁয় নয়, লুকাসের বাসায় (in meiner Wohnung) হবে।",
+          "explanationEn": "The party is in Lukas’s apartment, not a restaurant."
+        },
+        {
+          "id": "l-a1-01-q2",
+          "type": "multiple_choice",
+          "promptBn": "রফিকের কী নিয়ে যাওয়া উচিত?",
+          "promptEn": "What should Rafiq bring?",
+          "questionDe": "Was soll Rafiq mitbringen?",
+          "options": ["etwas zu trinken (পানীয়)", "ein teures Geschenk", "Gemüsesuppe"],
+          "correctAnswer": "etwas zu trinken (পানীয়)",
+          "explanationBn": "লুকাস লিখেছেন উপহার লাগবে না, হয়তো একটু পানীয় (etwas zu trinken) আনতে পারেন।",
+          "explanationEn": "Lukas suggests bringing something to drink."
+        }
+      ]
+    },
+    {
+      "id": "l-a1-02",
+      "level": "A1",
+      "genre": "ad",
+      "titleDe": "Wohnungsanzeige lesen",
+      "titleBn": "বাসা ভাড়ার বিজ্ঞাপন পড়া",
+      "titleEn": "Reading an Apartment Ad",
+      "passageTitleDe": "Helle 2-Zimmer-Wohnung im Zentrum",
+      "passageDe": "Schöne, ruhige Wohnung (54 m²) ab 1. Mai zu vermieten. Im 2. Stock mit Aufzug. Großes Wohnzimmer, Schlafzimmer, Küche mit Herd und Kühlschrank, Bad mit Dusche. Leider kein Balkon und keine Haustiere erlaubt.\nKaltmiete: 680 Euro + Nebenkosten: 140 Euro.\nKaution: 2 Monatsmieten.\nU-Bahn-Station 3 Minuten zu Fuß. Besichtigung am Mittwoch um 17 Uhr. Kontakt: Frau Berg, Tel. 0171 982341.",
+      "passageBn": "সুন্দর ও শান্ত বাসা (৫৪ বর্গমিটার) ১লা মে থেকে ভাড়া দেওয়া হবে। দোতলায়, লিফট আছে। বড় বসার ঘর, শোবার ঘর, চুলা ও ফ্রিজসহ রান্নাঘর, শাওয়ারসহ বাথরুম। দুঃখিত কোনো বারান্দা নেই এবং পোষা প্রাণী অনুমোদিত নয়।\nমূল ভাড়া: ৬৮০ ইউরো + নেবেনকস্টেন: ১৪০ ইউরো।\nজামানত: ২ মাসের ভাড়া।\nমেট্রো স্টেশন হেঁটে ৩ মিনিট। বুধবার বিকেল ৫টায় বাসা দেখা যাবে। যোগাযোগ: মিসেস বের্গ।",
+      "passageEn": "Nice, quiet apartment (54 m²) for rent from May 1. On 2nd floor with elevator. Large living room, bedroom, kitchen with stove & fridge, bath with shower. Unfortunately no balcony and no pets allowed.\nCold rent: 680 euros + utilities: 140 euros.\nDeposit: 2 months’ rent.\nSubway station 3 minutes on foot. Viewing Wednesday at 5 PM. Contact: Ms. Berg.",
+      "questions": [
+        {
+          "id": "l-a1-02-q1",
+          "type": "multiple_choice",
+          "promptBn": "এই বাসার মোট ভাড়া (Warmmiete) কত হবে?",
+          "promptEn": "What is the total monthly rent (Warmmiete)?",
+          "questionDe": "Wie hoch ist die Warmmiete?",
+          "options": ["820 Euro", "680 Euro", "540 Euro"],
+          "correctAnswer": "820 Euro",
+          "explanationBn": "Kaltmiete 680 + Nebenkosten 140 = 820 Euro।",
+          "explanationEn": "680 + 140 = 820 euros."
+        },
+        {
+          "id": "l-a1-02-q2",
+          "type": "richtig_falsch",
+          "promptBn": "সঠিক নাকি ভুল?",
+          "promptEn": "True or false?",
+          "questionDe": "Man darf in der Wohnung eine Katze haben.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "বিজ্ঞাপনে লেখা আছে: keine Haustiere erlaubt (পোষা প্রাণী অনুমোদিত নয়)।",
+          "explanationEn": "No pets are allowed."
+        }
+      ]
+    },
+    {
+      "id": "l-a1-03",
+      "level": "A1",
+      "genre": "notice",
+      "titleDe": "Aushang im Treppenhaus",
+      "titleBn": "ভবনের সিঁড়িঘরের নোটিশ (Hausordnung)",
+      "titleEn": "Building Notice",
+      "passageTitleDe": "Liebe Mieterinnen und Mieter!",
+      "passageDe": "Am Freitag, dem 18. Oktober, von 9:00 bis 13:00 Uhr funktioniert das Wasser im ganzen Haus leider nicht, weil wir eine neue Leitung einbauen.\nBitte füllen Sie am Donnerstagabend genug Wasser in Flaschen ab!\nAußerdem erinnern wir Sie an die Hausordnung: Bitte stellen Sie keine Fahrräder oder Kinderwagen in den Flur vor der Haustür.\nVielen Dank für Ihr Verständnis!\nIhre Hausverwaltung",
+      "passageBn": "প্রিয় ভাড়াটিয়াবৃন্দ!\nশুক্রবার ১৮ই অক্টোবর সকাল ৯টা থেকে দুপুর ১টা পর্যন্ত পুরো ভবনে পানি থাকবে না, কারণ আমরা নতুন পাইপলাইন লাগাচ্ছি।\nদয়া করে বৃহস্পতিবার সন্ধ্যায় বোতলে পর্যাপ্ত পানি ভরে রাখুন!\nএছাড়া বাড়ির নিয়ম মনে করিয়ে দিচ্ছি: দয়া করে সদর দরজার সামনে করিডোরে কোনো সাইকেল বা বেবি স্ট্রলার রাখবেন না।\nসহযোগিতার জন্য ধন্যবাদ!\nআপনার হাউস ম্যানেজমেন্ট",
+      "passageEn": "Dear tenants,\nOn Friday, October 18, from 9:00 AM to 1:00 PM, water will unfortunately not work in the whole building because we are installing a new pipe.\nPlease fill enough water in bottles on Thursday evening!\nAlso a reminder about house rules: please do not leave bicycles or strollers in the front hallway.\nThank you for your understanding! Property Management",
+      "questions": [
+        {
+          "id": "l-a1-03-q1",
+          "type": "richtig_falsch",
+          "promptBn": "সঠিক নাকি ভুল?",
+          "promptEn": "True or false?",
+          "questionDe": "Am Freitagvormittag gibt es vier Stunden kein Wasser.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Richtig",
+          "explanationBn": "৯:০০ থেকে ১৩:০০ পর্যন্ত অর্থাৎ ৪ ঘন্টা পানি থাকবে না।",
+          "explanationEn": "From 9 AM to 1 PM is four hours without water."
+        },
+        {
+          "id": "l-a1-03-q2",
+          "type": "multiple_choice",
+          "promptBn": "করিডোরে কী রাখা নিষেধ?",
+          "promptEn": "What is forbidden in the front hallway?",
+          "questionDe": "Was darf nicht im Flur stehen?",
+          "options": ["Fahrräder und Kinderwagen", "Flaschen mit Wasser", "Briefe"],
+          "correctAnswer": "Fahrräder und Kinderwagen",
+          "explanationBn": "নোটিশে লেখা আছে: keine Fahrräder oder Kinderwagen।",
+          "explanationEn": "No bicycles or strollers in the hallway."
+        }
+      ]
+    },
+    {
+      "id": "l-a1-04",
+      "level": "A1",
+      "genre": "ad",
+      "titleDe": "Jobanzeige in der Bäckerei",
+      "titleBn": "চাকরির বিজ্ঞাপন (বেকারিতে পার্ট-টাইম)",
+      "titleEn": "Part-Time Job Ad",
+      "passageTitleDe": "Bäckerei Sonnenschein sucht Hilfe!",
+      "passageDe": "Wir suchen ab sofort eine freundliche Verkäuferin oder einen Verkäufer in Teilzeit (20 Stunden pro Woche).\nArbeitszeit: Montag bis Freitag, 06:30 bis 10:30 Uhr.\nSie sprechen ein bisschen Deutsch, sind pünktlich und arbeiten gern mit Kunden? Dann bewerben Sie sich! Keine Erfahrung nötig — wir zeigen Ihnen alles.\nKommen Sie einfach mit Ihrem Lebenslauf vorbei oder rufen Sie an: 030 441290.",
+      "passageBn": "আমরা এখনই পার্ট-টাইমে (সপ্তাহে ২০ ঘন্টা) একজন বন্ধুত্বপূর্ণ বিক্রয়কর্মী খুঁজছি।\nকাজের সময়: সোমবার থেকে শুক্রবার, সকাল ৬:৩০ থেকে ১০:৩০।\nআপনি একটু জার্মান বলেন, সময়নিষ্ঠ এবং ক্রেতাদের সাথে কাজ করতে ভালোবাসেন? তাহলে আবেদন করুন! পূর্ব অভিজ্ঞতা জরুরি নয় — আমরা সব শিখিয়ে দেব।\nসরাসরি আপনার সিভি নিয়ে আসুন অথবা ফোন করুন: ০৩০ ৪৪১২৯০।",
+      "passageEn": "We are immediately looking for a friendly salesperson part-time (20 hours/week).\nHours: Monday to Friday, 6:30 to 10:30 AM.\nYou speak a little German, are punctual, and enjoy working with customers? Apply now! No experience needed — we show you everything.\nJust drop by with your CV or call 030 441290.",
+      "questions": [
+        {
+          "id": "l-a1-04-q1",
+          "type": "richtig_falsch",
+          "promptBn": "সঠিক নাকি ভুল?",
+          "promptEn": "True or false?",
+          "questionDe": "Man muss am Wochenende arbeiten.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "কাজের সময় শুধু সোমবার থেকে শুক্রবার (Montag bis Freitag)।",
+          "explanationEn": "Work is Monday to Friday only."
+        },
+        {
+          "id": "l-a1-04-q2",
+          "type": "richtig_falsch",
+          "promptBn": "সঠিক নাকি ভুল?",
+          "promptEn": "True or false?",
+          "questionDe": "Für diesen Job braucht man viel Erfahrung.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "বিজ্ঞাপনে লেখা আছে: Keine Erfahrung nötig (অভিজ্ঞতা প্রয়োজন নেই)।",
+          "explanationEn": "The ad states no experience is needed."
+        }
+      ]
+    },
+    {
+      "id": "l-a1-05",
+      "level": "A1",
+      "genre": "notice",
+      "titleDe": "Schilder in der Stadt zuordnen",
+      "titleBn": "Goethe-স্টাইল ম্যাচিং: শহরের সাইনবোর্ড ও পরিস্থিতি",
+      "titleEn": "Matching Situations to Signs",
+      "passageTitleDe": "Wo finden Sie was?",
+      "passageDe": "Schild A — Stadtbibliothek: Montag–Freitag 10:00–19:00 Uhr. Ausleihe nur mit gültigem Ausweis. Im Lesesaal bitte Handy ausschalten!\nSchild B — Notapotheke am Bahnhof: Heute Nacht geöffnet von 20:00 bis 08:00 Uhr. Medikamente mit und ohne Rezept.\nSchild C — Bürgeramt Mitte: Termine nur nach Online-Buchung. Bitte bringen Sie Ihren Pass und die Wohnungsgeberbestätigung mit.",
+      "passageBn": "সাইন এ — সিটি লাইব্রেরি: সোম–শুক্র ১০:০০–১৯:০০। শুধু বৈধ আইডি কার্ড দিয়ে বই ধার নেওয়া যাবে। পড়ার ঘরে মোবাইল বন্ধ রাখুন!\nসাইন বি — স্টেশন ইমার্জেন্সি ফার্মেসি: আজ রাতে ২০:০০ থেকে ০৮:০০ পর্যন্ত খোলা। প্রেসক্রিপশনসহ বা ছাড়া ওষুধ পাওয়া যায়।\nসাইন সি — বুরগারআম্ট মিটে: শুধুমাত্র অনলাইন বুকিংয়ের মাধ্যমে অ্যাপয়েন্টমেন্ট। পাসপোর্ট ও বাড়িওয়ালার নিশ্চয়তাপত্র সাথে আনুন।",
+      "passageEn": "Sign A — City Library: Mon–Fri 10:00–19:00. Borrowing only with valid ID. Turn off phones in reading room!\nSign B — Emergency Pharmacy at Station: Open tonight 8 PM to 8 AM. Medicine with and without prescription.\nSign C — Bürgeramt Mitte: Appointments only via online booking. Bring passport and landlord confirmation.",
+      "questions": [
+        {
+          "id": "l-a1-05-q1",
+          "type": "matching",
+          "promptBn": "পরিস্থিতি ১: রাত ১১টায় আপনার হঠাৎ জ্বরের ওষুধ দরকার। কোথায় যাবেন?",
+          "promptEn": "Situation 1: At 11 PM you urgently need fever medicine. Where do you go?",
+          "questionDe": "Um 23 Uhr brauchen Sie ein Medikament gegen Fieber:",
+          "options": ["Schild A (Bibliothek)", "Schild B (Notapotheke)", "Schild C (Bürgeramt)"],
+          "correctAnswer": "Schild B (Notapotheke)",
+          "explanationBn": "রাত ৮টা থেকে সকাল ৮টা পর্যন্ত Notapotheke খোলা থাকে।",
+          "explanationEn": "The emergency pharmacy (Notapotheke) is open all night."
+        },
+        {
+          "id": "l-a1-05-q2",
+          "type": "matching",
+          "promptBn": "পরিস্থিতি ২: আপনি নতুন বাসায় উঠেছেন এবং ঠিকানা নিবন্ধন করতে চান। কোনটি প্রযোজ্য?",
+          "promptEn": "Situation 2: You moved and need to register your address. Which applies?",
+          "questionDe": "Sie möchten sich anmelden:",
+          "options": ["Schild A (Bibliothek)", "Schild B (Notapotheke)", "Schild C (Bürgeramt)"],
+          "correctAnswer": "Schild C (Bürgeramt)",
+          "explanationBn": "ঠিকানা নিবন্ধনের জন্য অনলাইন অ্যাপয়েন্টমেন্ট নিয়ে Bürgeramt-এ যেতে হয়।",
+          "explanationEn": "Address registration takes place at the Bürgeramt."
+        }
+      ]
+    }
+  ],
+  "shadowing": [
+    {
+      "id": "sh-a1-01",
+      "level": "A1",
+      "topicBn": "পরিচয়",
+      "topicEn": "Introduction",
+      "sentenceDe": "Guten Tag, ich heiße Tanvir und komme aus Bangladesch.",
+      "meaningBn": "শুভ দিন, আমার নাম তানভীর এবং আমি বাংলাদেশ থেকে এসেছি।",
+      "meaningEn": "Good day, my name is Tanvir and I come from Bangladesh."
+    },
+    {
+      "id": "sh-a1-02",
+      "level": "A1",
+      "topicBn": "ধীর গতি চাওয়া",
+      "topicEn": "Asking to slow down",
+      "sentenceDe": "Entschuldigung, sprechen Sie bitte etwas langsamer!",
+      "meaningBn": "মাফ করবেন, দয়া করে একটু ধীরে কথা বলুন!",
+      "meaningEn": "Excuse me, please speak a bit more slowly!"
+    },
+    {
+      "id": "sh-a1-03",
+      "level": "A1",
+      "topicBn": "নাগরিক অফিস (Anmeldung)",
+      "topicEn": "Bürgeramt",
+      "sentenceDe": "Ich habe heute einen Termin für meine Anmeldung.",
+      "meaningBn": "আজ আমার ঠিকানা নিবন্ধনের জন্য একটি অ্যাপয়েন্টমেন্ট আছে।",
+      "meaningEn": "Today I have an appointment for my registration."
+    },
+    {
+      "id": "sh-a1-04",
+      "level": "A1",
+      "topicBn": "সুপারমার্কেট",
+      "topicEn": "Supermarket",
+      "sentenceDe": "Ich brauche keine Tüte und bezahle mit Karte.",
+      "meaningBn": "আমার কোনো ব্যাগ লাগবে না এবং আমি কার্ডে টাকা দেব।",
+      "meaningEn": "I do not need a bag and will pay by card."
+    },
+    {
+      "id": "sh-a1-05",
+      "level": "A1",
+      "topicBn": "রেল স্টেশন",
+      "topicEn": "Train station",
+      "sentenceDe": "Fährt dieser Zug direkt zum Hauptbahnhof?",
+      "meaningBn": "এই ট্রেনটি কি সরাসরি প্রধান স্টেশনে যায়?",
+      "meaningEn": "Does this train go directly to the main station?"
+    },
+    {
+      "id": "sh-a1-06",
+      "level": "A1",
+      "topicBn": "ডাক্তার",
+      "topicEn": "Doctor",
+      "sentenceDe": "Ich habe Fieber und starke Kopfschmerzen.",
+      "meaningBn": "আমার জ্বর এবং প্রচণ্ড মাথাব্যথা হচ্ছে।",
+      "meaningEn": "I have a fever and bad headaches."
+    },
+    {
+      "id": "sh-a1-07",
+      "level": "A1",
+      "topicBn": "বাসা খোঁজা",
+      "topicEn": "Apartment hunting",
+      "sentenceDe": "Wie hoch sind die Nebenkosten für diese Wohnung?",
+      "meaningBn": "এই বাসাটির আনুষঙ্গিক বিল (নেবেনকস্টেন) কত?",
+      "meaningEn": "How high are the utility costs for this apartment?"
+    },
+    {
+      "id": "sh-a1-08",
+      "level": "A1",
+      "topicBn": "ব্যাংক",
+      "topicEn": "Bank",
+      "sentenceDe": "Ich möchte gern ein kostenloses Girokonto eröffnen.",
+      "meaningBn": "আমি একটি ফ্রি জিরো ব্যাংক অ্যাকাউন্ট খুলতে চাই।",
+      "meaningEn": "I would like to open a free checking account."
+    }
+  ],
+  "speakingCards": [
+    {
+      "id": "sp-a1-01",
+      "level": "A1",
+      "mode": "introduce",
+      "titleDe": "Teil 1: Sich vorstellen",
+      "titleBn": "অংশ ১: নিজের পরিচয় দিন",
+      "titleEn": "Part 1: Introduce Yourself",
+      "situationBn": "পরীক্ষার শুরুতে পরীক্ষক আপনাকে নিজের সম্পর্কে বলতে বলবেন। নিচের সব পয়েন্ট নিয়ে ২–৩টি সহজ বাক্য বলুন।",
+      "situationEn": "At the start of the exam, introduce yourself covering every point below.",
+      "promptsDe": ["Name?", "Alter?", "Land?", "Wohnort?", "Sprachen?", "Beruf?", "Hobby?"],
+      "usefulPhrases": [
+        { "de": "Ich heiße...", "bn": "আমার নাম...", "en": "My name is..." },
+        { "de": "Ich komme aus Bangladesch und wohne in...", "bn": "আমি বাংলাদেশ থেকে এসেছি এবং ...-এ থাকি।", "en": "I am from Bangladesh and live in..." },
+        { "de": "Ich spreche Bengalisch, Englisch und ein bisschen Deutsch.", "bn": "আমি বাংলা, ইংরেজি ও একটু জার্মান বলি।", "en": "I speak Bengali, English and a little German." }
+      ],
+      "modelAnswerDe": "Guten Tag! Ich heiße Tanvir Ahmed. Ich bin dreißig Jahre alt und komme aus Bangladesch. Jetzt wohne ich in Berlin. Ich spreche Bengalisch, Englisch und lerne Deutsch. Von Beruf bin ich Ingenieur. In meiner Freizeit koche ich gern und spiele Fußball.",
+      "modelAnswerBn": "শুভ দিন! আমার নাম তানভীর আহমেদ। আমার বয়স ত্রিশ বছর এবং আমি বাংলাদেশ থেকে এসেছি। এখন আমি বার্লিনে থাকি। আমি বাংলা ও ইংরেজি বলি এবং জার্মান শিখছি। পেশায় আমি একজন ইঞ্জিনিয়ার। অবসরে আমি রান্না করতে ও ফুটবল খেলতে ভালোবাসি।",
+      "modelAnswerEn": "Good day! My name is Tanvir Ahmed. I am 30 years old and come from Bangladesh. Now I live in Berlin. I speak Bengali, English and learn German. By profession I am an engineer. In my free time I like cooking and playing football."
+    },
+    {
+      "id": "sp-a1-02",
+      "level": "A1",
+      "mode": "request",
+      "titleDe": "Teil 2: Bitten formulieren — Im Restaurant",
+      "titleBn": "অংশ ২: ভদ্র অনুরোধ করুন (রেস্তোরাঁ কার্ড)",
+      "titleEn": "Part 2: Make a Request (Restaurant Card)",
+      "situationBn": "কার্ডে লেখা শব্দটি দেখে সঙ্গী বা পরীক্ষকের কাছে ভদ্রভাবে অনুরোধ করুন: 'Die Rechnung' এবং 'Salz'।",
+      "situationEn": "Look at the prompt words and make a polite request to your partner: 'Die Rechnung' / 'Salz'.",
+      "promptsDe": ["Karte: die Rechnung", "Karte: das Salz"],
+      "usefulPhrases": [
+        { "de": "Könnten Sie mir bitte ... geben?", "bn": "আপনি কি দয়া করে আমাকে ... দিতে পারবেন?", "en": "Could you please give me...?" },
+        { "de": "Ich hätte gern die Rechnung, bitte.", "bn": "আমি দয়া করে বিলটি চাই।", "en": "I would like the bill, please." },
+        { "de": "Ja, natürlich! Hier bitte.", "bn": "হ্যাঁ, অবশ্যই! এই নিন।", "en": "Yes, of course! Here you go." }
+      ],
+      "modelAnswerDe": "Entschuldigung, können Sie mir bitte das Salz geben? Und wir möchten gern bezahlen — die Rechnung, bitte!",
+      "modelAnswerBn": "মাফ করবেন, আপনি কি দয়া করে আমাকে লবণটা দিতে পারবেন? আর আমরা বিল দিতে চাই — দয়া করে বিলটা দিন!",
+      "modelAnswerEn": "Excuse me, can you please pass me the salt? And we would like to pay — the bill, please!"
+    },
+    {
+      "id": "sp-a1-03",
+      "level": "A1",
+      "mode": "request",
+      "titleDe": "Teil 2: Bitten formulieren — Im Kursraum",
+      "titleBn": "অংশ ২: ভদ্র অনুরোধ করুন (ক্লাসরুম কার্ড)",
+      "titleEn": "Part 2: Make a Request (Classroom Card)",
+      "situationBn": "ক্লাসে জানালা খোলা এবং কলম ধার চাওয়ার জন্য দুটি অনুরোধ করুন।",
+      "situationEn": "Make polite requests to open the window and borrow a pen.",
+      "promptsDe": ["Karte: das Fenster", "Karte: der Kugelschreiber"],
+      "usefulPhrases": [
+        { "de": "Können Sie bitte das Fenster öffnen?", "bn": "আপনি কি দয়া করে জানালাটি খুলবেন?", "en": "Can you please open the window?" },
+        { "de": "Haben Sie bitte einen Kugelschreiber für mich?", "bn": "আমার জন্য কি আপনার কাছে একটি কলম আছে?", "en": "Do you have a pen for me, please?" }
+      ],
+      "modelAnswerDe": "Entschuldigung, es ist sehr warm hier. Können Sie bitte das Fenster öffnen? Und haben Sie vielleicht einen Kugelschreiber für mich?",
+      "modelAnswerBn": "মাফ করবেন, এখানে খুব গরম। আপনি কি দয়া করে জানালাটি খুলবেন? আর আপনার কাছে কি আমার জন্য একটি কলম আছে?",
+      "modelAnswerEn": "Excuse me, it is very warm here. Can you please open the window? And do you perhaps have a pen for me?"
+    },
+    {
+      "id": "sp-a1-04",
+      "level": "A1",
+      "mode": "plan",
+      "titleDe": "Teil 3: Gemeinsam etwas planen — Wochenende",
+      "titleBn": "অংশ ৩: একসাথে পরিকল্পনা করুন (সপ্তাহান্তে দেখা)",
+      "titleEn": "Part 3: Plan Something Together (Weekend)",
+      "situationBn": "আপনার বন্ধুর সাথে শনিবারে একসাথে রান্না করা বা পার্কে ঘুরতে যাওয়ার সময় ও জায়গা ঠিক করুন।",
+      "situationEn": "Plan with a friend when and where to meet on Saturday for a walk or dinner.",
+      "promptsDe": ["Wann?", "Wo?", "Was machen?", "Was mitbringen?"],
+      "usefulPhrases": [
+        { "de": "Hast du am Samstag Zeit?", "bn": "শনিবারে কি তোমার সময় আছে?", "en": "Do you have time on Saturday?" },
+        { "de": "Wollen wir zusammen kochen?", "bn": "আমরা কি একসাথে রান্না করব?", "en": "Shall we cook together?" },
+        { "de": "Passt es dir um 16 Uhr?", "bn": "বিকেল ৪টা কি তোমার জন্য সুবিধাজনক?", "en": "Does 4 PM suit you?" }
+      ],
+      "modelAnswerDe": "Hallo Lukas, hast du am Samstag um sechzehn Uhr Zeit? Wollen wir einen Spaziergang im Park machen und dann bei mir zusammen Reis und Gemüse kochen? Du kannst gern Saft mitbringen!",
+      "modelAnswerBn": "হ্যালো লুকাস, শনিবার বিকেল ৪টায় কি তোমার সময় আছে? আমরা কি পার্কে হাঁটব এবং তারপর আমার বাসায় একসাথে ভাত আর সবজি রান্না করব? তুমি চাইলে জুস আনতে পারো!",
+      "modelAnswerEn": "Hi Lukas, do you have time on Saturday at 4 PM? Shall we go for a walk in the park and then cook rice and vegetables together at my place? You can bring juice!"
+    },
+    {
+      "id": "sp-a1-05",
+      "level": "A1",
+      "mode": "present",
+      "titleDe": "Teil 4: Ein Thema präsentieren — Mein Alltag",
+      "titleBn": "অংশ ৪: একটি বিষয় উপস্থাপন করুন (আমার দৈনন্দিন জীবন)",
+      "titleEn": "Part 4: Present a Topic (My Everyday Life)",
+      "situationBn": "প্রস্তুতির টাইমার ব্যবহার করে ১–২ মিনিট ধরে জার্মানিতে আপনার প্রতিদিনের রুটিন নিয়ে বলুন।",
+      "situationEn": "Use the points below to present your daily routine in Germany in 4–6 clear sentences.",
+      "promptsDe": ["Wann aufstehen?", "Arbeit oder Deutschkurs?", "Mittagspause?", "Freizeit am Abend?"],
+      "usefulPhrases": [
+        { "de": "Mein Thema heute ist...", "bn": "আজ আমার আলোচনার বিষয়...", "en": "My topic today is..." },
+        { "de": "Zuerst stehe ich um ... Uhr auf.", "bn": "প্রথমে আমি ...-টায় ঘুম থেকে উঠি।", "en": "First I get up at..." },
+        { "de": "Vielen Dank fürs Zuhören!", "bn": "মনোযোগ দিয়ে শোনার জন্য ধন্যবাদ!", "en": "Thank you for listening!" }
+      ],
+      "modelAnswerDe": "Mein Thema heute ist mein Alltag in Deutschland. Morgens stehe ich um sieben Uhr auf und trinke Tee. Um neun Uhr fängt mein Deutschkurs an. Am Nachmittag kaufe ich im Supermarkt ein und lerne zwanzig neue Wörter. Abends telefoniere ich mit meiner Familie. Vielen Dank fürs Zuhören!",
+      "modelAnswerBn": "আজ আমার বিষয় হলো জার্মানিতে আমার দৈনন্দিন জীবন। সকালে আমি সাতটায় উঠি ও চা পান করি। নয়টায় আমার জার্মান কোর্স শুরু হয়। বিকেলে আমি সুপারমার্কেটে বাজার করি এবং বিশটি নতুন শব্দ শিখি। সন্ধ্যায় আমি পরিবারের সাথে ফোনে কথা বলি। শোনার জন্য ধন্যবাদ!",
+      "modelAnswerEn": "My topic today is my everyday life in Germany. In the morning I get up at seven and drink tea. At nine my German course starts. In the afternoon I shop at the supermarket and learn twenty new words. In the evening I call my family. Thank you for listening!"
+    }
+  ],
+  "schreiben": [
+    {
+      "id": "sch-a1-01",
+      "level": "A1",
+      "register": "informal",
+      "titleDe": "Einladung an einen Freund (du)",
+      "titleBn": "বন্ধুকে জন্মদিনের আমন্ত্রণ ইমেইল (du-রূপ)",
+      "titleEn": "Birthday Invitation to a Friend (Informal)",
+      "situationBn": "আপনি আপনার বন্ধু লুকাসকে শনিবারের ডিনার পার্টিতে দাওয়াত দিচ্ছেন। নিচের ৩টি পয়েন্ট অবশ্যই লিখুন:",
+      "situationEn": "Invite your friend Lukas to your dinner party on Saturday. Cover all 3 bullet points:",
+      "situationDe": "Sie möchten Ihren Freund Lukas zu einer Party einladen. Schreiben Sie eine E-Mail: 1. Wann ist die Party? 2. Wo ist die Party? 3. Was soll Lukas mitbringen?",
+      "leitpunkte": [
+        {
+          "de": "Wann ist die Party?",
+          "bn": "পার্টি কবে ও কয়টায়?",
+          "en": "When is the party?",
+          "keywords": ["samstag", "sonntag", "freitag", "uhr", "am "]
+        },
+        {
+          "de": "Wo findet die Party statt?",
+          "bn": "পার্টি কোথায় হচ্ছে?",
+          "en": "Where is the party?",
+          "keywords": ["wohnung", "straße", "bei mir", "haus", "adresse"]
+        },
+        {
+          "de": "Was soll Lukas mitbringen?",
+          "bn": "লুকাস কী আনবে?",
+          "en": "What should Lukas bring?",
+          "keywords": ["mitbringen", "saft", "getränk", "salat", "kuchen", "nichts"]
+        }
+      ],
+      "minWords": 25,
+      "templateDe": "Hallo Lukas,\n\nich lade dich herzlich zu meiner Party ein!\nSie ist am [Tag] um [Uhrzeit] Uhr.\nWir feiern in meiner Wohnung in der [Straße].\nKannst du bitte [Getränk/Essen] mitbringen?\n\nViele Grüße\n[Dein Name]",
+      "usefulPhrases": [
+        { "de": "Ich lade dich herzlich ein!", "bn": "আমি তোমাকে আন্তরিকভাবে আমন্ত্রণ জানাচ্ছি!", "en": "I warmly invite you!" },
+        { "de": "Wir feiern bei mir zu Hause.", "bn": "আমরা আমার বাসায় উদযাপন করছি।", "en": "We are celebrating at my place." },
+        { "de": "Kannst du bitte Saft mitbringen?", "bn": "তুমি কি দয়া করে জুস আনতে পারবে?", "en": "Can you please bring juice?" },
+        { "de": "Bis Samstag! Viele Grüße,", "bn": "শনিবারে দেখা হবে! অনেক শুভেচ্ছা,", "en": "See you Saturday! Best wishes," }
+      ],
+      "modelLetterDe": "Hallo Lukas,\n\nwie geht es dir? Am Samstag habe ich Geburtstag und möchte mit dir feiern! Die Party beginnt um 19 Uhr in meiner Wohnung in der Goethestraße 8. Ich koche Reis und Gemüse. Kannst du bitte eine Flasche Apfelsaft mitbringen? Schreib mir bitte bis Freitag!\n\nViele Grüße\nTanvir"
+    },
+    {
+      "id": "sch-a1-02",
+      "level": "A1",
+      "register": "informal",
+      "titleDe": "Krankmeldung an eine Mitschülerin (du)",
+      "titleBn": "অসুস্থতার কথা জানিয়ে সহপাঠীকে মেসেজ (du-রূপ)",
+      "titleEn": "Sick Note Message to Classmate (Informal)",
+      "situationBn": "আপনার জ্বর এসেছে এবং আজ ক্লাসে যেতে পারবেন না। সহপাঠী আনাকে লিখে জানান:",
+      "situationEn": "You have a fever and cannot attend class today. Write to classmate Anna:",
+      "situationDe": "Sie sind krank und können heute nicht in den Deutschkurs kommen. Schreiben Sie an Anna: 1. Warum kommen Sie nicht? 2. Wann kommen Sie wieder? 3. Fragen Sie nach den Hausaufgaben.",
+      "leitpunkte": [
+        {
+          "de": "Warum können Sie nicht kommen?",
+          "bn": "কেন আসতে পারছেন না?",
+          "en": "Why can’t you come?",
+          "keywords": ["krank", "fieber", "arzt", "schmerzen", "leider"]
+        },
+        {
+          "de": "Wann kommen Sie wieder?",
+          "bn": "কবে আবার ক্লাসে আসবেন?",
+          "en": "When will you return?",
+          "keywords": ["morgen", "montag", "mittwoch", "woche", "wieder"]
+        },
+        {
+          "de": "Fragen Sie nach den Hausaufgaben.",
+          "bn": "হোমওয়ার্ক সম্পর্কে জিজ্ঞাসা করুন।",
+          "en": "Ask about the homework.",
+          "keywords": ["hausaufgabe", "lernen", "heft", "foto", "schicken"]
+        }
+      ],
+      "minWords": 25,
+      "templateDe": "Liebe Anna,\n\nleider kann ich heute nicht zum Kurs kommen, weil ich [krank/Fieber] bin.\nIch gehe zum Arzt, aber am [Tag] komme ich wieder.\nKannst du mir bitte die Hausaufgaben schicken?\n\nVielen Dank und liebe Grüße\n[Dein Name]",
+      "usefulPhrases": [
+        { "de": "Ich habe leider Fieber.", "bn": "দুঃখিত, আমার জ্বর এসেছে।", "en": "Unfortunately I have a fever." },
+        { "de": "Am Donnerstag bin ich wieder da.", "bn": "বৃহস্পতিবারে আমি আবার আসব।", "en": "On Thursday I will be back." },
+        { "de": "Was sind unsere Hausaufgaben?", "bn": "আমাদের হোমওয়ার্ক কী কী?", "en": "What is our homework?" }
+      ],
+      "modelLetterDe": "Liebe Anna,\n\nleider kann ich heute nicht in den Unterricht kommen. Ich bin krank und habe starkes Fieber. Heute Nachmittag gehe ich zum Arzt. Ich glaube, am Donnerstag komme ich wieder in den Kurs. Kannst du mir bitte ein Foto von den Hausaufgaben schicken?\n\nVielen Dank und liebe Grüße\nMitu"
+    },
+    {
+      "id": "sch-a1-03",
+      "level": "A1",
+      "register": "formal",
+      "titleDe": "Wohnungsbesichtigung anfragen (Sie)",
+      "titleBn": "বাড়িওয়ালাকে বাসা দেখার আনুষ্ঠানিক ইমেইল (Sie-রূপ)",
+      "titleEn": "Request Apartment Viewing (Formal)",
+      "situationBn": "আপনি একটি বাসার বিজ্ঞাপন দেখেছেন। বাড়িওয়ালা মিস্টার বেকারকে ভদ্রভাবে ইমেইল লিখুন:",
+      "situationEn": "You saw an apartment ad. Write a formal email to landlord Mr. Becker:",
+      "situationDe": "Sie möchten eine Wohnung besichtigen. Schreiben Sie an Herrn Becker: 1. Stellen Sie sich kurz vor. 2. Warum schreiben Sie? 3. Fragen Sie nach einem Termin.",
+      "leitpunkte": [
+        {
+          "de": "Wer sind Sie? (Name, Beruf)",
+          "bn": "সংক্ষেপে নিজের পরিচয় (নাম, পেশা)",
+          "en": "Brief self-introduction",
+          "keywords": ["heiße", "bin", "arbeite", "beruf", "jahre"]
+        },
+        {
+          "de": "Warum schreiben Sie?",
+          "bn": "কেন ইমেইল লিখছেন?",
+          "en": "Reason for writing",
+          "keywords": ["wohnung", "anzeige", "mieten", "interessiere", "zimmer"]
+        },
+        {
+          "de": "Fragen Sie nach einem Termin.",
+          "bn": "কখন বাসা দেখতে পারেন জিজ্ঞাসা করুন।",
+          "en": "Ask for a viewing appointment",
+          "keywords": ["termin", "besichtigen", "wann", "zeit", "passt"]
+        }
+      ],
+      "minWords": 30,
+      "templateDe": "Sehr geehrter Herr Becker,\n\nich habe Ihre Anzeige gelesen und möchte die Wohnung gern mieten.\nMein Name ist [Name], ich bin [Beruf] und wohne aktuell in [Stadt].\nWann kann ich die Wohnung besichtigen? Ich habe am [Tag] Zeit.\n\nMit freundlichen Grüßen\n[Vor- und Nachname]",
+      "usefulPhrases": [
+        { "de": "Sehr geehrter Herr Becker,", "bn": "সম্মানিত জনাব বেকার,", "en": "Dear Mr. Becker," },
+        { "de": "Ich habe Ihre Anzeige im Internet gelesen.", "bn": "আমি ইন্টারনেটে আপনার বিজ্ঞাপনটি পড়েছি।", "en": "I read your ad on the internet." },
+        { "de": "Wann kann ich die Wohnung besichtigen?", "bn": "আমি কখন বাসাটি দেখতে পারি?", "en": "When can I view the flat?" },
+        { "de": "Mit freundlichen Grüßen", "bn": "বিনীত / শুভেচ্ছান্তে", "en": "Sincerely / Kind regards" }
+      ],
+      "modelLetterDe": "Sehr geehrter Herr Becker,\n\nich habe Ihre Anzeige gelesen und suche ab Mai eine ruhige Zweizimmerwohnung. Ich heiße Karim Hasan, bin 31 Jahre alt und arbeite als Ingenieur bei einer IT-Firma. Wann kann ich die Wohnung besichtigen? Am Mittwoch oder Donnerstag nach 17 Uhr passt es mir sehr gut.\n\nMit freundlichen Grüßen\nKarim Hasan"
+    },
+    {
+      "id": "sch-a1-04",
+      "level": "A1",
+      "register": "formal",
+      "titleDe": "Informationen zum Sprachkurs (Sie)",
+      "titleBn": "ভাষা স্কুলে A2 কোর্স সম্পর্কে ইমেইল (Sie-রূপ)",
+      "titleEn": "Ask About A2 German Course (Formal)",
+      "situationBn": "আপনি ফোল্কসহখশুলে (VHS)-এ এ২ কোর্স করতে চান। অফিসকে ইমেইল লিখুন:",
+      "situationEn": "You want to enroll in an A2 course at VHS. Write to the school office:",
+      "situationDe": "Sie möchten einen A2-Deutschkurs besuchen. Schreiben Sie an die Sprachschule: 1. Wann beginnt der nächste Kurs? 2. Wie viel kostet der Kurs? 3. Wie kann man sich anmelden?",
+      "leitpunkte": [
+        {
+          "de": "Wann beginnt der nächste Kurs?",
+          "bn": "পরের কোর্স কবে শুরু হবে?",
+          "en": "When does the next course start?",
+          "keywords": ["wann", "beginnt", "fängt", "nächste", "kurs", "start"]
+        },
+        {
+          "de": "Wie viel kostet der Kurs?",
+          "bn": "কোর্স ফি কত?",
+          "en": "How much does it cost?",
+          "keywords": ["kostet", "preis", "gebühr", "euro", "viel"]
+        },
+        {
+          "de": "Wie kann man sich anmelden?",
+          "bn": "কীভাবে নিবন্ধন করতে হয়?",
+          "en": "How to register?",
+          "keywords": ["anmelden", "anmeldung", "online", "formular", "büro"]
+        }
+      ],
+      "minWords": 30,
+      "templateDe": "Sehr geehrte Damen und Herren,\n\nich möchte im nächsten Monat einen A2-Kurs bei Ihnen besuchen.\nWann beginnt der neue Kurs und wie viel kostet er?\nWie kann ich mich für den Kurs anmelden?\n\nVielen Dank im Voraus und mit freundlichen Grüßen\n[Ihr Name]",
+      "usefulPhrases": [
+        { "de": "Sehr geehrte Damen und Herren,", "bn": "মহোদয়/মহোদয়াগণ (যখন নাম জানা নেই),", "en": "Dear Sir or Madam," },
+        { "de": "Ich habe schon das A1-Zertifikat.", "bn": "আমার ইতিমধ্যে এ১ সার্টিফিকেট আছে।", "en": "I already have the A1 certificate." },
+        { "de": "Vielen Dank für Ihre Antwort.", "bn": "আপনার উত্তরের জন্য অনেক ধন্যবাদ।", "en": "Thank you very much for your reply." }
+      ],
+      "modelLetterDe": "Sehr geehrte Damen und Herren,\n\nich habe gerade meine A1-Prüfung bestanden und möchte jetzt einen A2-Deutschkurs besuchen. Wann beginnt der nächste Abendkurs? Wie viel kostet der Kurs inklusive Buch? Und kann ich mich online anmelden oder muss ich ins Büro kommen?\n\nMit freundlichen Grüßen\nFarhana Rahman"
+    }
+  ]
+}

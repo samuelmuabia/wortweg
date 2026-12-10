@@ -1,0 +1,189 @@
+[
+  {
+    "id": "artikel",
+    "termDe": "Artikel (der / die / das)",
+    "termLabelBn": "আর্টিকেল (লিঙ্গ-নির্দেশক শব্দ)",
+    "termLabelEn": "Article (Gender Marker)",
+    "plainDefinitionBn": "জার্মান ভাষায় প্রতিটি বিশেষ্য (নাম) শব্দের আগে একটি ছোট শব্দ বসে যা শব্দটির ব্যাকরণগত লিঙ্গ বোঝায়: der (পুংলিঙ্গ/নীল), die (স্ত্রীলিঙ্গ বা বহুবচন/লাল), das (ক্লীবলিঙ্গ/সবুজ)। প্রতিটি নতুন শব্দের সাথে তার আর্টিকেল মুখস্থ করা জরুরি।",
+    "plainDefinitionEn": "In German, every noun has a small word before it showing its grammatical gender: der (masculine, blue), die (feminine or plural, red), das (neuter, green). Always learn the article together with the noun.",
+    "exampleDe": "der Tisch (টেবিল), die Lampe (বাতি), das Buch (বই)",
+    "exampleBn": "প্রতিটি শব্দের রঙ ও আর্টিকেল একসাথে মনে রাখুন।",
+    "exampleEn": "Remember the article and color together with each noun."
+  },
+  {
+    "id": "konjugation",
+    "termDe": "Konjugation (Verbformen)",
+    "termLabelBn": "ক্রিয়ার রূপ পরিবর্তন (Konjugation)",
+    "termLabelEn": "Verb Conjugation",
+    "plainDefinitionBn": "বাক্যের কর্তা (যেমন আমি/ich, তুমি/du, আপনি/Sie, সে/er) অনুযায়ী ক্রিয়ার শেষের অংশ বদলে যায়। যেমন: ich komme (আমি আসি), du kommst (তুমি আসো), er kommt (সে আসে)।",
+    "plainDefinitionEn": "The ending of a German verb changes depending on who is doing the action (ich, du, er/sie/es, wir, ihr, sie/Sie).",
+    "exampleDe": "ich lerne, du lernst, wir lernen",
+    "exampleBn": "কর্তা বদলালে ক্রিয়ার শেষের অক্ষরও বদলায়।",
+    "exampleEn": "When the subject changes, the verb ending changes."
+  },
+  {
+    "id": "w_frage",
+    "termDe": "W-Frage",
+    "termLabelBn": "W-দিয়ে প্রশ্ন (W-Frage)",
+    "termLabelEn": "Wh-Question",
+    "plainDefinitionBn": "যে প্রশ্নগুলো 'W' অক্ষর দিয়ে শুরু হয় (যেমন: Wer = কে, Was = কী, Wo = কোথায়, Wann = কখন, Wie = কেমন/কীভাবে) এবং উত্তর 'হ্যাঁ' বা 'না' দিয়ে দেওয়া যায় না। এখানে ক্রিয়া সবসময় ২য় অবস্থানে থাকে।",
+    "plainDefinitionEn": "An open question starting with a W-word (Wer = who, Was = what, Wo = where, Wann = when, Wie = how). The verb always stays in position 2.",
+    "exampleDe": "Wo wohnen Sie? – Ich wohne in Berlin.",
+    "exampleBn": "আপনি কোথায় থাকেন? – আমি বার্লিনে থাকি।",
+    "exampleEn": "Where do you live? – I live in Berlin."
+  },
+  {
+    "id": "ja_nein_frage",
+    "termDe": "Ja/Nein-Frage",
+    "termLabelBn": "হ্যাঁ/না প্রশ্ন (Ja/Nein-Frage)",
+    "termLabelEn": "Yes/No Question",
+    "plainDefinitionBn": "যে প্রশ্নের উত্তর শুধু 'হ্যাঁ' (Ja) বা 'না' (Nein) দিয়ে দেওয়া যায়। জার্মান ভাষায় এই প্রশ্নে ক্রিয়া (Verb) একদম প্রথম অবস্থানে বসে।",
+    "plainDefinitionEn": "A question answered with Yes (Ja) or No (Nein). In German, the conjugated verb moves to the very first position.",
+    "exampleDe": "Haben Sie heute Zeit? – Ja, gern!",
+    "exampleBn": "আপনার কি আজ সময় আছে? – হ্যাঁ, অবশ্যই!",
+    "exampleEn": "Do you have time today? – Yes, gladly!"
+  },
+  {
+    "id": "nominativ",
+    "termDe": "Nominativ",
+    "termLabelBn": "কর্তা-কারক (Nominativ)",
+    "termLabelEn": "Nominative Case (Subject)",
+    "plainDefinitionBn": "বাক্যে যে কাজটি করে বা যার সম্পর্কে কথা বলা হয়, তাকে Nominativ বলে। 'কে?' বা 'কী?' প্রশ্ন করলে উত্তরটি Nominativ হয় (der, die, das, ein, eine)।",
+    "plainDefinitionEn": "The subject of the sentence—the person or thing doing the action (der, die, das, ein, eine).",
+    "exampleDe": "Der Mann trinkt Kaffee.",
+    "exampleBn": "লোকটি কফি খাচ্ছে। ('কে' খাচ্ছে? -> Der Mann)",
+    "exampleEn": "The man drinks coffee. (Who? -> Der Mann)"
+  },
+  {
+    "id": "akkusativ",
+    "termDe": "Akkusativ",
+    "termLabelBn": "কর্ম-কারক (Akkusativ)",
+    "termLabelEn": "Accusative Case (Direct Object)",
+    "plainDefinitionBn": "কাজের প্রভাব সরাসরি যার ওপর পড়ে (কাকে বা কী?), সেটি Akkusativ। খুব সহজ নিয়ম: শুধু পুংলিঙ্গ (der/ein) বদলে den/einen হয়; die আর das একদম বদলায় না!",
+    "plainDefinitionEn": "The direct object receiving the action (Whom or What?). Simple rule: only masculine changes (der -> den, ein -> einen); die and das stay unchanged!",
+    "exampleDe": "Ich kaufe den Apfel und einen Tisch.",
+    "exampleBn": "আমি আপেলটি এবং একটি টেবিল কিনছি।",
+    "exampleEn": "I am buying the apple and a table."
+  },
+  {
+    "id": "negation",
+    "termDe": "Negation (nicht / kein)",
+    "termLabelBn": "না-বোধক বাক্য (nicht এবং kein)",
+    "termLabelEn": "Negation (nicht / kein)",
+    "plainDefinitionBn": "বিশেষ্য (noun) শব্দের আগে 'একটিও না/কোনো...না' বোঝাতে kein/keine ব্যবহার হয়। আর ক্রিয়া, বিশেষণ বা নির্দিষ্ট শব্দের ক্ষেত্রে nicht বসে।",
+    "plainDefinitionEn": "Use kein/keine to negate nouns (no/not a). Use nicht to negate verbs, adjectives, or specific phrases.",
+    "exampleDe": "Ich habe kein Auto. Ich arbeite heute nicht.",
+    "exampleBn": "আমার কোনো গাড়ি নেই। আমি আজ কাজ করছি না।",
+    "exampleEn": "I have no car. I am not working today."
+  },
+  {
+    "id": "trennbares_verb",
+    "termDe": "Trennbares Verb",
+    "termLabelBn": "বিভাজ্য ক্রিয়া (Trennbares Verb)",
+    "termLabelEn": "Separable Verb",
+    "plainDefinitionBn": "কিছু জার্মান ক্রিয়ার শুরুতে একটি ছোট উপসর্গ থাকে (যেমন auf-, ein-, an-, mit-)। সাধারণ বাক্যে মূল ক্রিয়াটি ২য় অবস্থানে থাকে আর উপসর্গটি বাক্যের একদম শেষে চলে যায়!",
+    "plainDefinitionEn": "Verbs with a prefix like auf-, ein-, an-, or mit-. In a normal sentence, the main verb stays in position 2 and the prefix jumps to the very end!",
+    "exampleDe": "einkaufen -> Ich kaufe heute im Supermarkt ein.",
+    "exampleBn": "আমি আজ সুপারমার্কেটে বাজার করছি ('ein' একদম শেষে গেছে)।",
+    "exampleEn": "I am shopping at the supermarket today ('ein' moves to the end)."
+  },
+  {
+    "id": "modalverb",
+    "termDe": "Modalverb",
+    "termLabelBn": "সহায়ক ক্রিয়া (Modalverb)",
+    "termLabelEn": "Modal Verb",
+    "plainDefinitionBn": "কাজের ইচ্ছা, সামর্থ্য, নিয়ম বা অনুমতি বোঝাতে Modalverb বসে (যেমন können = পারা, müssen = বাধ্য থাকা, wollen = চাওয়া, dürfen = অনুমতি থাকা)। এতে Modalverb ২য় স্থানে বসে এবং মূল ক্রিয়াটি মূল রূপে বাক্যের শেষে যায়।",
+    "plainDefinitionEn": "Helper verbs expressing ability, necessity, permission, or desire (können, müssen, wollen, dürfen, sollen). The modal sits in position 2 and the main verb goes to the end in its base form.",
+    "exampleDe": "Ich muss heute zum Bürgeramt gehen.",
+    "exampleBn": "আমাকে আজ বুরগারআম্টে যেতে হবে।",
+    "exampleEn": "I have to go to the Bürgeramt today."
+  },
+  {
+    "id": "imperativ",
+    "termDe": "Imperativ",
+    "termLabelBn": "আদেশ বা অনুরোধ সূচক রূপ (Imperativ)",
+    "termLabelEn": "Imperative (Requests/Commands)",
+    "plainDefinitionBn": "কাউকে বিনীতভাবে কিছু করতে বলতে বা দিকনির্দেশনা দিতে ব্যবহৃত হয়। ভদ্রভাবে 'Sie'-রূপে: ক্রিয়া প্রথমে, তারপর Sie (যেমন: Nehmen Sie bitte Platz!)।",
+    "plainDefinitionEn": "Used to give directions or make polite requests. For polite 'Sie', put the verb first followed by Sie (e.g., Sprechen Sie bitte langsam!).",
+    "exampleDe": "Gehen Sie hier rechts!",
+    "exampleBn": "এখানে ডানদিকে যান!",
+    "exampleEn": "Go right here!"
+  },
+  {
+    "id": "dativ",
+    "termDe": "Dativ",
+    "termLabelBn": "সম্প্রদান কারক (Dativ)",
+    "termLabelEn": "Dative Case",
+    "plainDefinitionBn": "'কাকে' বা 'কোথায়' বোঝাতে এবং mit, bei, zu, nach-এর মতো শব্দের পরে Dativ বসে। নিয়ম: der/das -> dem, die -> der, বহুবচন die -> den (+n)।",
+    "plainDefinitionEn": "Used for the indirect object ('to whom') or after prepositions like mit, bei, zu, nach. Changes: der/das -> dem, die -> der, plural die -> den (+n).",
+    "exampleDe": "Ich fahre mit dem Zug.",
+    "exampleBn": "আমি ট্রেনে করে যাচ্ছি।",
+    "exampleEn": "I am traveling by train."
+  },
+  {
+    "id": "perfekt",
+    "termDe": "Perfekt",
+    "termLabelBn": "সাধারণ অতীত (Perfekt)",
+    "termLabelEn": "Conversational Past (Perfekt)",
+    "plainDefinitionBn": "জার্মান কথোপকথনে অতীতের কথা বলতে Perfekt সবচেয়ে বেশি ব্যবহার হয়। ২য় স্থানে থাকে haben বা sein, আর বাক্যের শেষে থাকে ক্রিয়ার ge-যুক্ত রূপ (Partizip II)।",
+    "plainDefinitionEn": "The main past tense used in spoken German. Place haben or sein in position 2 and the past participle (Partizip II) at the end.",
+    "exampleDe": "Ich habe gestern Deutsch gelernt.",
+    "exampleBn": "আমি গতকাল জার্মান শিখেছি।",
+    "exampleEn": "I learned German yesterday."
+  },
+  {
+    "id": "wechselpraeposition",
+    "termDe": "Wechselpräposition",
+    "termLabelBn": "দ্বিমুখী অব্যয় (Wechselpräposition)",
+    "termLabelEn": "Two-Way Preposition",
+    "plainDefinitionBn": "in, auf, an, unter, über, vor, hinter, neben, zwischen—এই ৯টি শব্দ অবস্থান ('কোথায়?') বোঝালে Dativ এবং দিক/গতি ('কোথায় যাচ্ছে?') বোঝালে Akkusativ নেয়।",
+    "plainDefinitionEn": "Nine prepositions (in, auf, an, unter, über, vor, hinter, neben, zwischen) take Dative for static location (Wo?) and Accusative for movement/direction (Wohin?).",
+    "exampleDe": "Das Buch liegt auf dem Tisch. / Ich lege das Buch auf den Tisch.",
+    "exampleBn": "বইটি টেবিলের ওপর আছে (Dativ) / আমি বইটি টেবিলের ওপর রাখছি (Akkusativ)।",
+    "exampleEn": "The book lies on the table (Dativ) / I put the book onto the table (Akkusativ)."
+  },
+  {
+    "id": "nebensatz",
+    "termDe": "Nebensatz",
+    "termLabelBn": "অধীন বাক্য (Nebensatz)",
+    "termLabelEn": "Subordinate Clause",
+    "plainDefinitionBn": "weil (কারণ), dass (যে), wenn (যদি/যখন)-এর মতো সংযোগকারী শব্দের পরের বাক্যাংশকে Nebensatz বলে। এখানে ক্রিয়াটি বাক্যের একদম শেষে চলে যায়!",
+    "plainDefinitionEn": "A dependent clause starting with weil, dass, wenn, or obwohl. The conjugated verb moves to the very end of that clause!",
+    "exampleDe": "Ich lerne Deutsch, weil ich in Deutschland arbeite.",
+    "exampleBn": "আমি জার্মান শিখছি, কারণ আমি জার্মানিতে কাজ করি।",
+    "exampleEn": "I am learning German because I work in Germany."
+  },
+  {
+    "id": "konjunktiv_ii",
+    "termDe": "Konjunktiv II",
+    "termLabelBn": "ভদ্র অনুরোধ ও কল্পনার রূপ (Konjunktiv II)",
+    "termLabelEn": "Subjunctive II (Politeness & Hypotheticals)",
+    "plainDefinitionBn": "খুব ভদ্রভাবে অনুরোধ করতে (যেমন: Könnten Sie...?, Ich hätte gern...) বা কল্পনা/ইচ্ছা বোঝাতে (Ich wäre gern...) Konjunktiv II ব্যবহার হয়।",
+    "plainDefinitionEn": "Used for extra-polite requests (Könnten Sie...?, Ich hätte gern...) and hypothetical wishes or advice (Ich würde..., Du solltest...).",
+    "exampleDe": "Könnten Sie mir bitte helfen?",
+    "exampleBn": "আপনি কি দয়া করে আমাকে সাহায্য করতে পারবেন?",
+    "exampleEn": "Could you please help me?"
+  },
+  {
+    "id": "passiv",
+    "termDe": "Passiv",
+    "termLabelBn": "কর্মবাচ্য (Passiv)",
+    "termLabelEn": "Passive Voice",
+    "plainDefinitionBn": "কাজটি কে করছে তার চেয়ে কী কাজ হচ্ছে তা গুরুত্বপূর্ণ হলে Passiv বসে (werden + Partizip II)। যেমন: দরখাস্তটি যাচাই করা হচ্ছে।",
+    "plainDefinitionEn": "Focuses on the action rather than who performs it, formed with werden + Partizip II.",
+    "exampleDe": "Der Antrag wird heute geprüft.",
+    "exampleBn": "আবেদনটি আজ পরীক্ষা করা হচ্ছে।",
+    "exampleEn": "The application is being reviewed today."
+  },
+  {
+    "id": "relativsatz",
+    "termDe": "Relativsatz",
+    "termLabelBn": "সম্বন্ধসূচক বাক্য (Relativsatz)",
+    "termLabelEn": "Relative Clause",
+    "plainDefinitionBn": "কোনো ব্যক্তি বা বস্তুকে অতিরিক্তভাবে বর্ণনা করতে ব্যবহৃত বাক্য (যিনি, যেটি)। এখানে সর্বনাম (der/die/das) বসে এবং ক্রিয়া বাক্যের শেষে যায়।",
+    "plainDefinitionEn": "Adds extra information about a noun (who, which, that). Introduced by a relative pronoun (der/die/das/den/dem) with the verb at the end.",
+    "exampleDe": "Das ist die Wohnung, die ich mieten möchte.",
+    "exampleBn": "এটাই সেই বাসা, যেটি আমি ভাড়া নিতে চাই।",
+    "exampleEn": "That is the apartment that I would like to rent."
+  }
+]

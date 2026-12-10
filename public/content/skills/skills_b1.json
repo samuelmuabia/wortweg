@@ -1,0 +1,690 @@
+{
+  "hoeren": [
+    {
+      "id": "h-b1-01",
+      "level": "B1",
+      "format": "dialogue",
+      "titleDe": "Radiointerview: Homeoffice im Alltag",
+      "titleBn": "রেডিও সাক্ষাৎকার: হোম অফিসের সুবিধা ও অসুবিধা",
+      "titleEn": "Radio Interview: Pros & Cons of Remote Work",
+      "contextBn": "একটি রেডিও অনুষ্ঠানে সঞ্চালিকা ও আইটি বিশেষজ্ঞ হোম অফিস নিয়ে আলোচনা করছেন। শুনুন ও সঠিক উত্তর দিন।",
+      "contextEn": "On a radio show, a host and an IT specialist discuss working from home.",
+      "audioLines": [
+        {
+          "speaker": "Moderatorin",
+          "de": "Willkommen zum Stadtgespräch! Herr Becker, Sie arbeiten seit drei Jahren überwiegend im Homeoffice. Vermissen Sie das Büro nicht?",
+          "bn": "শহরের আলোচনায় স্বাগতম! জনাব বেকার, আপনি তিন বছর ধরে প্রধানত হোম অফিস করছেন। আপনি কি অফিস মিস করেন না?",
+          "en": "Welcome to City Talk! Mr. Becker, you have worked mostly from home for three years. Don't you miss the office?"
+        },
+        {
+          "speaker": "Herr Becker",
+          "de": "Einerseits spare ich täglich fast zwei Stunden Fahrtzeit, andererseits fehlt mir manchmal das spontane Gespräch mit Kollegen beim Kaffee.",
+          "bn": "একদিকে আমি প্রতিদিন প্রায় দুই ঘণ্টা যাতায়াতের সময় বাঁচাই, অন্যদিকে কফির টেবিলে সহকর্মীদের সাথে হঠাৎ আড্ডাটা কখনো মিস করি।",
+          "en": "On the one hand I save almost two hours of commute daily; on the other hand I sometimes miss spontaneous chats over coffee with colleagues."
+        },
+        {
+          "speaker": "Moderatorin",
+          "de": "Welches Modell würden Sie also jungen Familien empfehlen?",
+          "bn": "তাহলে তরুণ পরিবারগুলোর জন্য আপনি কোন মডেলের পরামর্শ দেবেন?",
+          "en": "So which model would you recommend to young families?"
+        },
+        {
+          "speaker": "Herr Becker",
+          "de": "Ideal finde ich zwei Tage im Büro und drei Tage zu Hause – je besser man beides mischt, desto zufriedener bleibt man.",
+          "bn": "দুই দিন অফিস এবং তিন দিন বাসা — এটি আমার কাছে আদর্শ; দুটো যত ভালোভাবে মেলানো যায়, মানুষ তত সন্তুষ্ট থাকে।",
+          "en": "I find two days at the office and three at home ideal – the better you blend both, the happier you stay."
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-b1-01-q1",
+          "type": "richtig_falsch",
+          "promptBn": "জনাব বেকার সপ্তাহের পাঁচ দিনই বাসা থেকে কাজ করার পরামর্শ দেন।",
+          "promptEn": "Mr. Becker recommends working from home all five days of the week.",
+          "questionDe": "Herr Becker empfiehlt, fünf Tage pro Woche ausschließlich zu Hause zu arbeiten.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "তিনি হাইব্রিড মডেলের কথা বলেছেন: ২ দিন অফিস এবং ৩ দিন বাসা।",
+          "explanationEn": "He recommends mixing 2 office days and 3 home days."
+        },
+        {
+          "id": "h-b1-01-q2",
+          "type": "multiple_choice",
+          "promptBn": "হোম অফিসে জনাব বেকারের কোন দিকটি অভাব মনে হয়?",
+          "promptEn": "What does Mr. Becker miss when working from home?",
+          "questionDe": "Was fehlt Herrn Becker im Homeoffice?",
+          "options": ["Das persönliche Gespräch mit Kollegen", "Lange Zugfahrten am Morgen", "Ein eigener Schreibtisch"],
+          "correctAnswer": "Das persönliche Gespräch mit Kollegen",
+          "explanationBn": "তিনি বলেছেন কফি বিরতিতে সহকর্মীদের সাথে সরাসরি কথা বলার সুযোগটি তাঁর মাঝে মাঝে অভাব মনে হয়।",
+          "explanationEn": "He misses spontaneous coffee chats with colleagues."
+        }
+      ]
+    },
+    {
+      "id": "h-b1-02",
+      "level": "B1",
+      "format": "announcement",
+      "titleDe": "Ansage der Verbraucherzentrale im Verbraucherradio",
+      "titleBn": "ভোক্তা অধিকার পরামর্শ: ১৪ দিনের চুক্তি বাতিল (Widerrufsrecht)",
+      "titleEn": "Consumer Advice: 14-Day Right of Withdrawal",
+      "contextBn": "মোবাইল বা অনলাইন চুক্তি নিয়ে ভোক্তা অধিকার কেন্দ্রের একটি টিপস শুনুন।",
+      "contextEn": "Listen to a consumer advice segment about online mobile phone contracts.",
+      "audioLines": [
+        {
+          "speaker": "Beraterin",
+          "de": "Haben Sie gestern online einen teuren Handyvertrag abgeschlossen und es sich heute anders überlegt? Keine Panik!",
+          "bn": "গতকাল কি অনলাইনে কোনো দামি মোবাইল চুক্তি করেছেন এবং আজ মত বদলেছেন? ভয় পাবেন না!",
+          "en": "Did you sign an expensive phone contract online yesterday and change your mind today? Do not panic!"
+        },
+        {
+          "speaker": "Beraterin",
+          "de": "Bei Online-Verträgen gilt in Deutschland ein gesetzliches Widerrufsrecht von vierzehn Tagen. Schreiben Sie eine kurze E-Mail, um den Vertrag zu widerrufen, und bewahren Sie die Sendebestätigung gut auf!",
+          "bn": "অনলাইন চুক্তিতে জার্মানিতে ১৪ দিনের আইনগত বাতিলের অধিকার রয়েছে। চুক্তিটি বাতিল করতে একটি সংক্ষিপ্ত ইমেইল লিখুন এবং পাঠানোর প্রমাণপত্র সংরক্ষণ করুন!",
+          "en": "For online contracts in Germany a 14-day statutory right of withdrawal applies. Write a short email to cancel the contract and keep the confirmation safely!"
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-b1-02-q1",
+          "type": "multiple_choice",
+          "promptBn": "অনলাইনে করা মোবাইল চুক্তি বাতিল করতে কত দিন সময় পাওয়া যায়?",
+          "promptEn": "How many days do you have to withdraw from an online contract?",
+          "questionDe": "Wie lange gilt das gesetzliche Widerrufsrecht bei Online-Verträgen?",
+          "options": ["14 Tage", "24 Stunden", "3 Monate"],
+          "correctAnswer": "14 Tage",
+          "explanationBn": "ঘোষণায় বলা হয়েছে: 'ein gesetzliches Widerrufsrecht von vierzehn Tagen'।",
+          "explanationEn": "The right of withdrawal lasts 14 days."
+        },
+        {
+          "id": "h-b1-02-q2",
+          "type": "richtig_falsch",
+          "promptBn": "চুক্তি বাতিল করার প্রমাণ হিসেবে Sendebestätigung সংরক্ষণ করা উচিত।",
+          "promptEn": "You should save the email send confirmation as proof.",
+          "questionDe": "Man sollte die Sendebestätigung des Widerrufs aufbewahren.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Richtig",
+          "explanationBn": "পরামর্শদাতা বলেছেন: 'bewahren Sie die Sendebestätigung gut auf'!",
+          "explanationEn": "Yes, keep the send confirmation safely."
+        }
+      ]
+    },
+    {
+      "id": "h-b1-03",
+      "level": "B1",
+      "format": "dialogue",
+      "titleDe": "Beratung zur Einbürgerung",
+      "titleBn": "নাগরিকত্ব ও ডিগ্রির স্বীকৃতি নিয়ে পরামর্শ",
+      "titleEn": "Consultation on Citizenship Documents",
+      "contextBn": "হাসান সরকারি অফিসের পরামর্শকেন্দ্র থেকে পাসপোর্ট ও ভাষা সনদ সম্পর্কে জানছেন।",
+      "contextEn": "Hasan asks a counselor about required documents for citizenship.",
+      "audioLines": [
+        {
+          "speaker": "Hasan",
+          "de": "Guten Tag! Seitdem ich meinen unbefristeten Arbeitsvertrag habe, möchte ich die Einbürgerung beantragen. Welche Unterlagen werden gebraucht?",
+          "bn": "শুভ দিন! যখন থেকে আমি স্থায়ী চাকরির চুক্তি পেয়েছি, নাগরিকত্বের আবেদন করতে চাই। কী কী কাগজপত্র লাগবে?",
+          "en": "Good day! Since getting my permanent employment contract, I want to apply for citizenship. Which documents are needed?"
+        },
+        {
+          "speaker": "Berater",
+          "de": "Wichtig sind ein B1-Sprachzertifikat, der bestandene Einbürgerungstest sowie Ihre letzten drei Lohnabrechnungen als Einkommensnachweis.",
+          "bn": "গুরুত্বপূর্ণ হলো B1 ভাষা সনদ, পাস করা নাগরিকত্ব পরীক্ষা এবং আয়ের প্রমাণ হিসেবে শেষ তিন মাসের পে-স্লিপ।",
+          "en": "Important are a B1 certificate, the passed citizenship test, and your last three payslips as proof of income."
+        },
+        {
+          "speaker": "Hasan",
+          "de": "Muss ich bei Abgabe meine Originalzeugnisse dort lassen?",
+          "bn": "জমা দেওয়ার সময় কি আমাকে মূল সনদপত্রগুলো ওখানে রেখে আসতে হবে?",
+          "en": "Do I have to leave my original certificates there when submitting?"
+        },
+        {
+          "speaker": "Berater",
+          "de": "Nein, bringen Sie bitte die Originale nur zum Vorzeigen mit und geben Sie einfache Kopien ab.",
+          "bn": "না, অনুগ্রহ করে মূল কপিগুলো শুধু দেখানোর জন্য আনবেন এবং সাধারণ ফটোকপি জমা দেবেন।",
+          "en": "No, please bring originals only to show, and hand in regular copies."
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-b1-03-q1",
+          "type": "richtig_falsch",
+          "promptBn": "আবেদনকারীকে অবশ্যই মূল সনদপত্রগুলো অফিসে জমা দিয়ে আসতে হবে।",
+          "promptEn": "The applicant must leave original certificates permanently with the office.",
+          "questionDe": "Die Originaldokumente müssen dauerhaft bei der Behörde bleiben.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "মূল কপি শুধু দেখানোর জন্য (zum Vorzeigen), জমা দিতে হবে ফটোকপি।",
+          "explanationEn": "Originals are only shown; copies are submitted."
+        },
+        {
+          "id": "h-b1-03-q2",
+          "type": "multiple_choice",
+          "promptBn": "আয়ের প্রমাণ হিসেবে কী জমা দিতে বলা হয়েছে?",
+          "promptEn": "What proves income according to the counselor?",
+          "questionDe": "Was gilt als Einkommensnachweis?",
+          "options": ["Die letzten drei Lohnabrechnungen", "Ein Führerschein", "Eine Krankmeldung"],
+          "correctAnswer": "Die letzten drei Lohnabrechnungen",
+          "explanationBn": "শেষ তিন মাসের Lohnabrechnungen (বেতনের হিসাবপত্র) দেখাতে হবে।",
+          "explanationEn": "The last three payslips prove income."
+        }
+      ]
+    },
+    {
+      "id": "h-b1-04",
+      "level": "B1",
+      "format": "announcement",
+      "titleDe": "Durchsage im ICE wegen Verspätung",
+      "titleBn": "আইসিই ট্রেনে কানেক্টিং ট্রেন ও ক্ষতিপূরণ সংক্রান্ত ঘোষণা",
+      "titleEn": "ICE Train Connection & Compensation Announcement",
+      "contextBn": "হ্যানোভারের কাছাকাছি চলন্ত ট্রেনে কন্ডাক্টরের গুরুত্বপূর্ণ ঘোষণা শুনুন।",
+      "contextEn": "Listen to the conductor's announcement aboard an ICE nearing Hanover.",
+      "audioLines": [
+        {
+          "speaker": "Zugchefin",
+          "de": "Sehr geehrte Fahrgäste, wegen einer Baustelle erreichen wir Hannover Hauptbahnhof leider mit fünfunddreißig Minuten Verspätung.",
+          "bn": "সম্মানিত যাত্রীবৃন্দ, রেললাইনে নির্মাণকাজের কারণে আমরা দুর্ভাগ্যবশত ৩৫ মিনিট দেরিতে হ্যানোভার প্রধান স্টেশনে পৌঁছাব।",
+          "en": "Dear passengers, due to track work we will unfortunately reach Hanover main station 35 minutes late."
+        },
+        {
+          "speaker": "Zugchefin",
+          "de": "Reisende Richtung Bremen bekommen trotzdem ihren Anschluss: Der Regionalexpress wartet auf Gleis zwölf. Fahrgäste nach Berlin nehmen bitte den nächsten ICE um sechzehn Uhr zwanzig.",
+          "bn": "ব্রেমেনগামী যাত্রীরা তবুও তাঁদের কানেক্টিং ট্রেন পাবেন: ১২ নম্বর প্ল্যাটফর্মে রিজিওনাল এক্সপ্রেস অপেক্ষা করছে। বার্লিনগামী যাত্রীরা অনুগ্রহ করে বিকেল ৪:২০-এর পরবর্তী আইসিই ট্রেন ধরুন।",
+          "en": "Travelers toward Bremen still catch their connection: the regional express waits at platform 12. Passengers to Berlin please take the next ICE at 16:20."
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-b1-04-q1",
+          "type": "richtig_falsch",
+          "promptBn": "ব্রেমেনগামী যাত্রীদের কানেক্টিং ট্রেনটি চলে গেছে।",
+          "promptEn": "Passengers to Bremen missed their connecting train.",
+          "questionDe": "Der Anschluss nach Bremen wartet nicht auf die Fahrgäste.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "ঘোষণায় বলা হয়েছে: ব্রেমেনগামী রিজিওনাল এক্সপ্রেস ১২ নম্বর প্ল্যাটফর্মে অপেক্ষা করছে!",
+          "explanationEn": "The regional express to Bremen IS waiting on platform 12."
+        },
+        {
+          "id": "h-b1-04-q2",
+          "type": "multiple_choice",
+          "promptBn": "বার্লিন যাওয়ার যাত্রীরা কখন পরের আইসিই ট্রেন নেবেন?",
+          "promptEn": "When is the next ICE for passengers heading to Berlin?",
+          "questionDe": "Wann fährt der nächste ICE Richtung Berlin?",
+          "options": ["Um 16:20 Uhr", "In 35 Minuten auf Gleis 12", "Morgen früh"],
+          "correctAnswer": "Um 16:20 Uhr",
+          "explanationBn": "বার্লিনের যাত্রীদের ১৬:২০ মিনিটের পরবর্তী ICE ট্রেন নিতে বলা হয়েছে।",
+          "explanationEn": "Berlin passengers take the next ICE at 16:20."
+        }
+      ]
+    },
+    {
+      "id": "h-b1-05",
+      "level": "B1",
+      "format": "voicemail",
+      "titleDe": "Anrufbeantworter der Personalabteilung",
+      "titleBn": "এইচআর বিভাগ থেকে চাকরির অফার সংক্রান্ত কল",
+      "titleEn": "Voicemail From HR Department",
+      "contextBn": "সাক্ষাৎকারের এক সপ্তাহ পর কোম্পানির এইচআর বিভাগ থেকে আপনার ফোনে বার্তা এসেছে।",
+      "contextEn": "One week after your interview, HR leaves a voicemail.",
+      "audioLines": [
+        {
+          "speaker": "Frau Schuster (HR)",
+          "de": "Guten Tag Herr Chowdhury, hier spricht Katja Schuster von der Personalabteilung der NordTech GmbH.",
+          "bn": "শুভ দিন জনাব চৌধুরী, নর্ডটেক জিএমবিএইচ-এর মানবসম্পদ বিভাগ থেকে কাটিয়া শুস্টার বলছি।",
+          "en": "Good day Mr. Chowdhury, this is Katja Schuster from HR at NordTech GmbH."
+        },
+        {
+          "speaker": "Frau Schuster (HR)",
+          "de": "Wir haben eine tolle Nachricht: Sie haben das Team im Gespräch komplett überzeugt, und wir möchten Ihnen die Stelle anbieten! Könnten Sie morgen zwischen zehn und zwölf Uhr zurückrufen, damit wir den Arbeitsvertrag besprechen?",
+          "bn": "আমাদের কাছে দারুণ খবর আছে: সাক্ষাৎকারে আপনি পুরো দলকে মুগ্ধ করেছেন, এবং আমরা আপনাকে পদটির প্রস্তাব দিতে চাই! আগামীকাল সকাল ১০টা থেকে ১২টার মধ্যে কি কল ব্যাক করতে পারবেন, যাতে আমরা চাকরির চুক্তি নিয়ে আলোচনা করতে পারি?",
+          "en": "We have great news: you completely convinced the team in the interview, and we want to offer you the job! Could you call back tomorrow between 10 and 12 so we can discuss the contract?"
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-b1-05-q1",
+          "type": "multiple_choice",
+          "promptBn": "এইচআর বিভাগ কেন ফোন করেছে?",
+          "promptEn": "Why did the HR department call?",
+          "questionDe": "Warum ruft Frau Schuster an?",
+          "options": ["Sie möchte die Stelle anbieten und über den Vertrag sprechen", "Sie schickt eine Absage", "Sie fragt nach einem Praktikum"],
+          "correctAnswer": "Sie möchte die Stelle anbieten und über den Vertrag sprechen",
+          "explanationBn": "তারা চাকরির অফার (die Stelle anbieten) দিতে এবং চুক্তিপত্র নিয়ে কথা বলতে চান।",
+          "explanationEn": "HR wants to offer the position and discuss the employment contract."
+        }
+      ]
+    }
+  ],
+  "lesen": [
+    {
+      "id": "l-b1-01",
+      "level": "B1",
+      "genre": "text",
+      "titleDe": "Goethe B1 Lesen: Online-Leserbrief zum Thema Handyverbot",
+      "titleBn": "মতামত নিবন্ধ (B1 স্টাইল): ক্লাসে স্মার্টফোন নিষিদ্ধ হওয়া উচিত কি?",
+      "titleEn": "Opinion Article: Should Smartphones Be Banned at School?",
+      "passageTitleDe": "Digitale Pause im Unterricht – pro und contra",
+      "passageDe": "Immer mehr Schulen diskutieren darüber, ob Smartphones auf dem Schulhof verboten werden sollten. Viele Eltern begrüßen ein klares Verbot, weil Kinder in der Pause wieder miteinander reden und spielen, statt still auf den Bildschirm zu starren. Auch Lehrer beobachten, dass sich Schülerinnen und Schüler ohne Handy besser konzentrieren. Auf der anderen Seite argumentieren Jugendliche, dass das Smartphone bei Notfällen Sicherheit gibt und für Recherche im Unterricht nützlich ist. Meiner Ansicht nach wäre ein Kompromiss sinnvoll: In den unteren Klassen bleiben Handys in der Tasche, während ältere Schüler den verantwortungsvollen Umgang lernen.",
+      "passageBn": "আরও বেশি স্কুল এখন আলোচনা করছে স্কুল চত্বরে স্মার্টফোন নিষিদ্ধ করা উচিত কিনা। অনেক অভিভাবক স্পষ্ট নিষেধাজ্ঞাকে স্বাগত জানান, কারণ বিরতিতে শিশুরা স্ক্রিনের দিকে তাকিয়ে না থেকে আবার একে অপরের সাথে কথা বলে ও খেলাধুলা করে। শিক্ষকেরাও লক্ষ্য করছেন ফোন ছাড়া শিক্ষার্থীরা বেশি মনোযোগী। অন্যদিকে তরুণদের যুক্তি হলো জরুরি প্রয়োজনে ফোন নিরাপত্তা দেয় এবং ক্লাসে তথ্য খোঁজার কাজে লাগে। আমার দৃষ্টিতে একটি সমঝোতাই যুক্তিযুক্ত: নিচের শ্রেণিতে ফোন ব্যাগেই থাকবে, আর বড় শিক্ষার্থীরা দায়িত্বশীল ব্যবহার শিখবে।",
+      "passageEn": "More schools are debating banning smartphones in schoolyards. Many parents welcome a clear ban because kids talk and play again during breaks instead of staring at screens. Teachers observe better focus without phones. Conversely, youths argue phones offer safety in emergencies and help with classroom research. In my view a compromise makes sense: younger pupils keep phones in their bags, while older students learn responsible use.",
+      "questions": [
+        {
+          "id": "l-b1-01-q1",
+          "type": "richtig_falsch",
+          "promptBn": "লেখকের মতে সব বয়সের শিক্ষার্থীর জন্যই ফোন পুরোপুরি নিষিদ্ধ হওয়া উচিত।",
+          "promptEn": "The author thinks phones should be banned completely for all ages.",
+          "questionDe": "Die Autorin fordert ein strenges Handyverbot für alle Altersgruppen.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "লেখক একটি সমঝোতা (Kompromiss) চান: ছোটদের ব্যাগে থাকবে, বড়রা দায়িত্বশীল ব্যবহার শিখবে।",
+          "explanationEn": "The author argues for a compromise rather than an absolute ban for older pupils."
+        },
+        {
+          "id": "l-b1-01-q2",
+          "type": "multiple_choice",
+          "promptBn": "অভিভাবকেরা কেন ফোন নিষিদ্ধের পক্ষে?",
+          "promptEn": "Why do many parents support the ban?",
+          "questionDe": "Warum sind viele Eltern für ein Verbot?",
+          "options": ["Damit Kinder in den Pausen wieder miteinander sprechen", "Weil Handys in Notfällen helfen", "Weil Jugendliche im Unterricht recherchieren"],
+          "correctAnswer": "Damit Kinder in den Pausen wieder miteinander sprechen",
+          "explanationBn": "যাতে বিরতিতে বাচ্চারা স্ক্রিন ছেড়ে পরস্পরের সাথে কথা বলে ও খেলে।",
+          "explanationEn": "So children talk and play with each other again during breaks."
+        }
+      ]
+    },
+    {
+      "id": "l-b1-02",
+      "level": "B1",
+      "genre": "notice",
+      "titleDe": "Hausordnung & Mülltrennung im Wohnheim",
+      "titleBn": "অ্যাপার্টমেন্ট ভবনের নোটিশ: বর্জ্য পৃথকীকরণ ও রাতের নীরবতা",
+      "titleEn": "Building Notice: Recycling & Quiet Hours",
+      "passageTitleDe": "Wichtige Informationen für alle Bewohner",
+      "passageDe": "Liebe Hausbewohner, in den letzten Wochen wurden leider häufig Kartons im Restmüll gefunden, obwohl direkt daneben zwei blaue Papiertonnen stehen. Bitte falten Sie alle Kartons klein, bevor Sie sie ins Altpapier werfen, damit genug Platz für alle bleibt. Außerdem erinnern wir daran, dass zwischen 22:00 Uhr abends und 6:00 Uhr morgens Nachtruhe gilt. Waschen oder lautes Staubsaugen sollte außerhalb dieser Zeiten stattfinden. Herzlichen Dank für ein rücksichtsvolles Zusammenleben!",
+      "passageBn": "প্রিয় ভবনবাসী, সাম্প্রতিক সপ্তাহগুলোতে দুর্ভাগ্যবশত সাধারণ ময়লার (Restmüll) মধ্যে প্রায়ই কার্ডবোর্ড পাওয়া গেছে, যদিও পাশেই দুটি নীল কাগজের বিন আছে। সবার জন্য জায়গা রাখতে অনুগ্রহ করে কার্টনগুলো ভাঁজ করে ছোট করে নীল কাগজের বিনে ফেলুন। এছাড়াও মনে করিয়ে দিই যে রাত ১০:০০টা থেকে সকাল ৬:০০টা পর্যন্ত নীরবতার সময় (Nachtruhe) প্রযোজ্য। কাপড় ধোয়া বা জোরে ভ্যাকুয়াম ক্লিনার চালানো এই সময়ের বাইরে করা উচিত। সবার প্রতি শ্রদ্ধাশীল সহাবস্থানের জন্য আন্তরিক ধন্যবাদ!",
+      "passageEn": "Dear residents, recently cardboard boxes were often found in residual waste even though two blue paper bins stand right next to it. Please fold boxes flat before throwing them into paper recycling so there is room for everyone. Also remember quiet hours run 22:00 to 06:00; washing or vacuuming should happen outside those hours. Thank you!",
+      "questions": [
+        {
+          "id": "l-b1-02-q1",
+          "type": "richtig_falsch",
+          "promptBn": "নোটিশে বলা হয়েছে ভবনের কাছে নীল কাগজের বিন নেই।",
+          "promptEn": "The notice says there are no blue paper bins nearby.",
+          "questionDe": "Am Haus fehlen blaue Tonnen für Altpapier.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "পাশেই দুটি নীল কাগজের বিন (zwei blaue Papiertonnen) রয়েছে।",
+          "explanationEn": "The notice explicitly says two blue paper bins stand right next to it."
+        },
+        {
+          "id": "l-b1-02-q2",
+          "type": "multiple_choice",
+          "promptBn": "কখন ভ্যাকুয়াম ক্লিনার বা ওয়াশিং মেশিন চালানো নিষেধ?",
+          "promptEn": "When should you avoid loud vacuuming or washing?",
+          "questionDe": "Wann gilt die Nachtruhe im Haus?",
+          "options": ["Zwischen 22:00 und 06:00 Uhr", "Zwischen 10:00 und 16:00 Uhr", "Nur samstags"],
+          "correctAnswer": "Zwischen 22:00 und 06:00 Uhr",
+          "explanationBn": "রাত ২২:০০ থেকে সকাল ০৬:০০ পর্যন্ত Nachtruhe চলে।",
+          "explanationEn": "Quiet hours run from 10 p.m. to 6 a.m."
+        }
+      ]
+    },
+    {
+      "id": "l-b1-03",
+      "level": "B1",
+      "genre": "email",
+      "titleDe": "Reklamation & Antwort des Kundenservice",
+      "titleBn": "গ্রাহকসেবার উত্তর: ক্ষতিগ্রস্ত ডেলিভারি নিয়ে অভিযোগ",
+      "titleEn": "Customer Service Reply: Damaged Delivery",
+      "passageTitleDe": "Betreff: Ihre Reklamation zur Bestellung #48219",
+      "passageDe": "Sehr geehrter Herr Karim, vielen Dank für Ihre E-Mail und die Fotos des beschädigten Schreibtisches. Wir bedauern sehr, dass das Paket trotz sorgfältiger Verpackung beim Transport gelitten hat. Selbstverständlich greift hier die gesetzliche Gewährleistung. Entweder schicken wir Ihnen bis Freitag kostenlos eine neue Tischplatte, oder Sie erhalten bei leichtem Kratzer 25 Prozent Rabatt auf den Kaufpreis. Bitte teilen Sie uns innerhalb von fünf Tagen mit, welche Lösung Sie bevorzugen. Mit freundlichen Grüßen, Ihr Kundendienst-Team.",
+      "passageBn": "সম্মানিত জনাব করিম, আপনার ইমেইল এবং ক্ষতিগ্রস্ত ডেস্কের ছবির জন্য অনেক ধন্যবাদ। যত্নসহকারে প্যাকেজিং করা সত্ত্বেও পরিবহনে প্যাকেটটি ক্ষতিগ্রস্ত হওয়ায় আমরা আন্তরিকভাবে দুঃখিত। অবশ্যই এখানে আইনগত ওয়ারেন্টি প্রযোজ্য। হয় আমরা শুক্রবারের মধ্যে বিনামূল্যে একটি নতুন টেবিল-টপ পাঠাব, নতুবা সামান্য আঁচড় হলে ক্রয়মূল্যের ওপর ২৫ শতাংশ ছাড় পাবেন। অনুগ্রহ করে পাঁচ দিনের মধ্যে আমাদের জানান আপনি কোন সমাধানটি বেছে নিচ্ছেন। শুভেচ্ছান্তে, আপনার কাস্টমার সার্ভিস টিম।",
+      "passageEn": "Dear Mr. Karim, thank you for your email and photos of the damaged desk. We regret that the parcel suffered in transit. Statutory warranty naturally applies. Either we send a new tabletop free by Friday, or for minor scratches you receive a 25% discount. Please let us know within five days which solution you prefer.",
+      "questions": [
+        {
+          "id": "l-b1-03-q1",
+          "type": "multiple_choice",
+          "promptBn": "কোম্পানি করিমকে কোন দুটি বিকল্প দিয়েছে?",
+          "promptEn": "Which two choices does the company offer Karim?",
+          "questionDe": "Welche Optionen bietet der Kundenservice an?",
+          "options": ["Kostenloser Ersatz bis Freitag oder 25 % Rabatt", "Garantie ablehnen oder Konto kündigen", "Einen Gutschein erst nach einem Jahr"],
+          "correctAnswer": "Kostenloser Ersatz bis Freitag oder 25 % Rabatt",
+          "explanationBn": "'Entweder ... neue Tischplatte ... oder 25 Prozent Rabatt'।",
+          "explanationEn": "Either free replacement by Friday or 25% discount."
+        }
+      ]
+    },
+    {
+      "id": "l-b1-04",
+      "level": "B1",
+      "genre": "ad",
+      "titleDe": "Goethe B1 Lesen Teil 2/4: Weiterbildung auswählen",
+      "titleBn": "চাকরি ও প্রশিক্ষণ বিজ্ঞাপন মিলানো (Matching)",
+      "titleEn": "Matching Training Courses to Learner Goals",
+      "passageTitleDe": "Kurse für berufliche Perspektiven",
+      "passageDe": "Angebot 1: Abendkurs 'Deutsch für Pflege und Medizin (B1/B2)', dienstags & donnerstags 18–20 Uhr, Online mit Live-Lehrkraft.\n\nAngebot 2: Vollzeit-Umschulung 'Kaufmann/frau für Büromanagement', Start im September, gefördert mit Bildungsgutschein der Agentur für Arbeit, inkl. Praktikum.",
+      "passageBn": "অফার ১: সান্ধ্যকালীন কোর্স 'স্বাস্থ্যসেবা ও চিকিৎসার জন্য জার্মান (B1/B2)', প্রতি মঙ্গল ও বৃহস্পতিবার সন্ধ্যা ৬টা–৮টা, লাইভ শিক্ষকের সাথে অনলাইন।\n\nঅফার ২: পূর্ণকালীন পুনঃপ্রশিক্ষণ (Umschulung) 'অফিস ম্যানেজমেন্ট কর্মী', সেপ্টেম্বরে শুরু, এমপ্লয়মেন্ট এজেন্সির ভাউচার (Bildungsgutschein)-এ সম্পূর্ণ খরচ বহনযোগ্য, ইন্টার্নশিপসহ।",
+      "passageEn": "Offer 1: Evening course 'German for Nursing & Medicine (B1/B2)', Tue/Thu 18-20, live online.\n\nOffer 2: Full-time retraining 'Office Management Clerk', starts September, funded via Employment Agency Bildungsgutschein, incl. internship.",
+      "questions": [
+        {
+          "id": "l-b1-04-q1",
+          "type": "matching",
+          "promptBn": "তাসনিম দিনে নার্স হিসেবে কাজ করেন এবং সন্ধ্যায় অনলাইনে মেডিকেল জার্মান শিখতে চান। কোনটি উপযুক্ত?",
+          "promptEn": "Tasnim works days as a nurse and needs an evening online course in medical German.",
+          "questionDe": "Welches Angebot passt für jemanden, der abends online Fachdeutsch für die Pflege lernen will?",
+          "options": ["Angebot 1", "Angebot 2", "Keines der Angebote"],
+          "correctAnswer": "Angebot 1",
+          "explanationBn": "অফার ১ সন্ধ্যায় (18-20 Uhr) অনলাইনে স্বাস্থ্যসেবা বিষয়ক জার্মান শেখায়।",
+          "explanationEn": "Offer 1 is evening online German for care & medicine."
+        }
+      ]
+    },
+    {
+      "id": "l-b1-05",
+      "level": "B1",
+      "genre": "text",
+      "titleDe": "Energiesparen: Warum Stoßlüften hilft",
+      "titleBn": "তথ্যমূলক লেখা: শীতকালে সঠিক বাতাস চলাচল ও হিটিং সাশ্রয়",
+      "titleEn": "Informational Text: Smart Heating & Ventilation",
+      "passageTitleDe": "Richtig heizen ohne Schimmel",
+      "passageDe": "Viele Mieterinnen und Mieter lassen im Winter ein Fenster den ganzen Tag leicht gekippt, um frische Luft zu bekommen. Fachleute raten jedoch dringend davon ab: Durch gekippte Fenster kühlen die Wände stark aus, wodurch Feuchtigkeit entsteht – und Schimmel wächst genau dort, wo Wände kalt bleiben. Zudem verliert man viel Wärme, obwohl die Heizung weiterläuft. Besser ist regelmäßiges Stoßlüften: Drehen Sie die Heizung kurz ab, öffnen Sie zwei Fenster gegenüber weit für fünf Minuten und schließen Sie sie danach wieder. Je konsequenter man so lüftet, desto geringer bleiben Heizkosten und Schimmelrisiko.",
+      "passageBn": "অনেক ভাড়াটিয়া শীতকালে তাজা বাতাস পেতে সারাদিন জানালা একটু কাত করে খোলা রাখেন। তবে বিশেষজ্ঞরা এতে কঠোরভাবে নিষেধ করেন: কাত করা জানালায় দেয়াল বেশি ঠান্ডা হয়ে যায়, যার ফলে আর্দ্রতা জমে — আর ঠান্ডা দেয়ালেই ছত্রাক (Schimmel) জন্মায়। তাছাড়া হিটার চলতে থাকলেও প্রচুর তাপ নষ্ট হয়। এর চেয়ে অনেক ভালো হলো নিয়মিত Stoßlüften: কিছুক্ষণের জন্য হিটার বন্ধ করে মুখোমুখি দুটি জানালা ৫ মিনিট পুরো খুলে দিন এবং তারপর বন্ধ করুন। যত নিয়মিত এভাবে বাতাস খেলানো যায়, হিটিং বিল ও ছত্রাকের ঝুঁকি তত কম থাকে।",
+      "passageEn": "Many tenants leave windows tilted all winter for fresh air. Experts strongly advise against it: tilted windows cool down walls, causing dampness and mold while wasting heat. Better is regular shock ventilation (Stoßlüften): turn off heating briefly, open opposite windows wide for 5 minutes, then close. The more consistently you do this, the lower heating costs and mold risk stay.",
+      "questions": [
+        {
+          "id": "l-b1-05-q1",
+          "type": "richtig_falsch",
+          "promptBn": "শীতকালে সারাদিন জানালা একটু কাত (gekippt) করে রাখা ছত্রাক থেকে বাঁচায়।",
+          "promptEn": "Keeping a window tilted all day prevents mold in winter.",
+          "questionDe": "Dauerhaft gekippte Fenster verhindern Schimmel an den Wänden.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "বিপরীত! কাত করে রাখলে দেয়াল ঠান্ডা হয়ে শিমেল (ছত্রাক) জন্মায়; ৫ মিনিট Stoßlüften করা উচিত।",
+          "explanationEn": "The opposite: tilted windows cool walls and promote mold; brief wide airing is best."
+        }
+      ]
+    }
+  ],
+  "shadowing": [
+    {
+      "id": "sh-b1-01",
+      "level": "B1",
+      "topicBn": "Präteritum (গল্প বলা)",
+      "topicEn": "Simple past narrative",
+      "sentenceDe": "Vor drei Jahren kam ich nach Deutschland und fand nach wenigen Monaten eine gute Stelle.",
+      "meaningBn": "তিন বছর আগে আমি জার্মানিতে এসেছিলাম এবং কয়েক মাস পর একটি ভালো চাকরি পেয়েছিলাম।",
+      "meaningEn": "Three years ago I came to Germany and found a good position after a few months."
+    },
+    {
+      "id": "sh-b1-02",
+      "level": "B1",
+      "topicBn": "Konjunktiv II (ভদ্রতা ও কল্পনা)",
+      "topicEn": "Konjunktiv II",
+      "sentenceDe": "Wenn ich mehr Zeit hätte, würde ich noch öfter deutsche Bücher laut vorlesen.",
+      "meaningBn": "আমার আরও সময় থাকলে আমি আরও বেশি করে জার্মান বই জোরে জোরে পড়তাম।",
+      "meaningEn": "If I had more time, I would read German books aloud even more often."
+    },
+    {
+      "id": "sh-b1-03",
+      "level": "B1",
+      "topicBn": "Passiv (দাপ্তরিক প্রক্রিয়া)",
+      "topicEn": "Passive voice",
+      "sentenceDe": "Jeder eingereichte Antrag wird innerhalb von vier Wochen sorgfältig geprüft.",
+      "meaningBn": "জমা দেওয়া প্রতিটি আবেদন চার সপ্তাহের মধ্যে মনোযোগের সাথে যাচাই করা হয়।",
+      "meaningEn": "Every submitted application is carefully checked within four weeks."
+    },
+    {
+      "id": "sh-b1-04",
+      "level": "B1",
+      "topicBn": "Relativsatz (বর্ণনা)",
+      "topicEn": "Relative clause",
+      "sentenceDe": "Die Kollegin, mit der ich dieses Projekt leite, kommt ursprünglich aus Bremen.",
+      "meaningBn": "যে সহকর্মীর সাথে আমি এই প্রকল্পটি পরিচালনা করছি, তিনি মূলত ব্রেমেনের মানুষ।",
+      "meaningEn": "The colleague with whom I lead this project originally comes from Bremen."
+    },
+    {
+      "id": "sh-b1-05",
+      "level": "B1",
+      "topicBn": "Indirekte Frage (সাক্ষাৎকার)",
+      "topicEn": "Polite indirect question",
+      "sentenceDe": "Darf ich fragen, ob die Weiterbildung vollständig vom Betrieb bezahlt wird?",
+      "meaningBn": "আমি কি জিজ্ঞেস করতে পারি প্রশিক্ষণের পুরো খরচ কোম্পানি বহন করবে কিনা?",
+      "meaningEn": "May I ask whether the further training is fully paid by the company?"
+    },
+    {
+      "id": "sh-b1-06",
+      "level": "B1",
+      "topicBn": "Genitiv (কারণ ও বৈপরীত্য)",
+      "topicEn": "Genitive preposition",
+      "sentenceDe": "Trotz des starken Regens sind alle Teilnehmer pünktlich zur Prüfung erschienen.",
+      "meaningBn": "প্রবল বৃষ্টি সত্ত্বেও সব পরীক্ষার্থী ঠিক সময়ে পরীক্ষায় উপস্থিত হয়েছেন।",
+      "meaningEn": "Despite the heavy rain all participants showed up on time for the exam."
+    },
+    {
+      "id": "sh-b1-07",
+      "level": "B1",
+      "topicBn": "je ... desto (সমানুপাতিক তুলনা)",
+      "topicEn": "Proportional comparison",
+      "sentenceDe": "Je ruhiger man in der Prüfung bleibt, desto besser fallen einem die richtigen Wörter ein.",
+      "meaningBn": "পরীক্ষায় মানুষ যত শান্ত থাকে, সঠিক শব্দগুলো তত ভালোভাবে মনে পড়ে।",
+      "meaningEn": "The calmer you stay in the exam, the better the right words come to mind."
+    },
+    {
+      "id": "sh-b1-08",
+      "level": "B1",
+      "topicBn": "মতামত দেওয়া (Redemittel)",
+      "topicEn": "Opinion phrase",
+      "sentenceDe": "Meiner Meinung nach hat diese Idee einerseits klare Vorteile, andererseits auch kleine Risiken.",
+      "meaningBn": "আমার মতে এই ধারণার একদিকে স্পষ্ট সুবিধা আছে, অন্যদিকে ছোট কিছু ঝুঁকিও আছে।",
+      "meaningEn": "In my opinion this idea has clear advantages on the one hand, yet minor risks on the other."
+    }
+  ],
+  "speakingCards": [
+    {
+      "id": "sp-b1-01",
+      "level": "B1",
+      "mode": "plan",
+      "titleDe": "Goethe B1 Teil 1: Gemeinsam eine Veranstaltung planen",
+      "titleBn": "পরীক্ষার অংশ ১: নতুন প্রতিবেশীদের জন্য স্বাগত অনুষ্ঠান পরিকল্পনা",
+      "titleEn": "Goethe B1 Part 1: Plan a Neighborhood Welcome Event",
+      "situationBn": "আপনার ভবনে নতুন পরিবার উঠেছে। আপনি ও আপনার পরীক্ষার সঙ্গী মিলে একটি ছোট স্বাগত আড্ডার সব দিক (তারিখ, স্থান, খাবার, আমন্ত্রণ, বাজেট) ঠিক করুন।",
+      "situationEn": "A new family moved into your building. Plan a welcome gathering together: date, place, food/drinks, invitations, and tasks.",
+      "promptsDe": [
+        "Wann und wo feiern wir (Wohnung / Innenhof)?",
+        "Wer kocht oder kauft etwas ein?",
+        "Wie laden wir alle Nachbarn ein?",
+        "Wie beachten wir Allergien / vegetarische Gäste?"
+      ],
+      "usefulPhrases": [
+        { "de": "Ich hätte einen Vorschlag: Was hältst du von...?", "bn": "আমার একটি প্রস্তাব আছে: ... সম্পর্কে তোমার কী মত?", "en": "I have a suggestion: what do you think of...?" },
+        { "de": "Da stimme ich dir zu, allerdings sollten wir...", "bn": "এতে আমি একমত, তবে আমাদের উচিত...", "en": "I agree with you, however we should..." },
+        { "de": "Wollen wir es so machen? Einverstanden!", "bn": "আমরা কি এভাবেই করব? রাজি!", "en": "Shall we do it that way? Agreed!" }
+      ],
+      "modelAnswerDe": "Ich schlage vor, dass wir am nächsten Sonntag um 15 Uhr im Innenhof einen kleinen Nachbarschaftskaffee machen – bei Regen können wir mein Wohnzimmer nutzen. Ich hänge gern am Mittwoch einen freundlichen Zettel ins Treppenhaus, damit sich alle rechtzeitig melden können. Könntest du dich um Kaffee und alkoholfreie Getränke kümmern? Dann backe ich einen vegetarischen Kuchen und bereite Tee vor. Abgemacht!",
+      "modelAnswerBn": "আমি প্রস্তাব করছি আগামী রবিবার বিকেল ৩টায় উঠানে একটি ছোট প্রতিবেশী চা-আড্ডার আয়োজন করি — বৃষ্টি হলে আমার ড্রয়িংরুম ব্যবহার করতে পারব। আমি বুধবার সিঁড়িতে একটি আন্তরিক নোটিশ ঝুলিয়ে দেব যাতে সবাই সময়মতো জানাতে পারেন। তুমি কি কফি এবং অ্যালকোহলমুক্ত পানীয়ের দায়িত্ব নেবে? তাহলে আমি একটি নিরামিষ কেক ও চা তৈরি করব। পাকা কথা!",
+      "modelAnswerEn": "I propose hosting a small neighborhood coffee next Sunday at 3 p.m. in the courtyard – if it rains we can use my living room. I will hang a friendly flyer in the hallway Wednesday so everyone can RSVP. Could you take care of coffee and non-alcoholic drinks? Then I'll bake a vegetarian cake and prepare tea. Agreed!"
+    },
+    {
+      "id": "sp-b1-02",
+      "level": "B1",
+      "mode": "present",
+      "titleDe": "Goethe B1 Teil 2: Thema präsentieren – 'Braucht jeder ein Auto?'",
+      "titleBn": "প্রেজেন্টেশন (অংশ ২): 'শহরে প্রত্যেকের কি ব্যক্তিগত গাড়ি থাকা উচিত?'",
+      "titleEn": "B1 Presentation: 'Does Everyone Need a Car in the City?'",
+      "situationBn": "৩ মিনিটের প্রেজেন্টেশনের ৪টি অংশ অবশ্যই বলুন: ১) ব্যক্তিগত অভিজ্ঞতা, ২) দেশে/জার্মানিতে পরিস্থিতি, ৩) সুবিধা ও অসুবিধা, ৪) নিজের মতামত ও উপসংহার।",
+      "situationEn": "Deliver a structured 3-minute B1 talk covering: experience, home country comparison, pros & cons, and your conclusion.",
+      "promptsDe": [
+        "Folie 1: Einleitung & Thema nennen",
+        "Folie 2: Meine persönliche Erfahrung",
+        "Folie 3: Situation in Bangladesch vs. Deutschland",
+        "Folie 4: Vor- und Nachteile",
+        "Folie 5: Meine Meinung & Schluss"
+      ],
+      "usefulPhrases": [
+        { "de": "Mein Thema heute lautet: ...", "bn": "আজ আমার আলোচ্য বিষয় হলো: ...", "en": "My topic today is: ..." },
+        { "de": "Im Vergleich zu meinem Heimatland...", "bn": "আমার নিজ দেশের তুলনায়...", "en": "Compared to my home country..." },
+        { "de": "Vielen Dank für Ihre Aufmerksamkeit! Haben Sie noch Fragen?", "bn": "মনোযোগের জন্য ধন্যবাদ! আপনাদের কি কোনো প্রশ্ন আছে?", "en": "Thank you for your attention! Do you have any questions?" }
+      ],
+      "modelAnswerDe": "Guten Tag! Mein Thema heute lautet: 'Braucht man in der Stadt ein eigenes Auto?' Zuerst erzähle ich kurz von meiner Erfahrung. Seit ich in Berlin lebe, fahre ich täglich mit der S-Bahn und dem Fahrrad, weil man damit keinen Stau hat. In Bangladesch ist der Verkehr auf der Straße ganz anders; dort besitzen viele Menschen ein Motorrad oder Auto für längere Strecken, obwohl es auch viele Busse gibt. Einerseits bietet ein Auto Flexibilität – besonders für Familien mit Kindern auf dem Land. Andererseits verursacht es hohe Kosten für Benzin, Versicherung und Parkplätze und belastet die Umwelt. Meiner Meinung nach brauchen Menschen in Großstädten mit gutem Nahverkehr kein eigenes Auto; Carsharing reicht völlig aus. Vielen Dank für Ihre Aufmerksamkeit!",
+      "modelAnswerBn": "শুভ দিন! আজ আমার বিষয়: 'শহরে কি নিজের গাড়ি থাকা দরকার?' প্রথমে আমার নিজের অভিজ্ঞতা বলি। বার্লিনে থাকার পর থেকে আমি প্রতিদিন এস-বান ও সাইকেলে যাতায়াত করি, কারণ এতে জ্যাম থাকে না। বাংলাদেশে রাস্তার পরিস্থিতি বেশ আলাদা; সেখানে বাস থাকলেও দীর্ঘ পথের জন্য অনেকেই গাড়ি বা মোটরসাইকেল রাখেন। একদিকে গাড়ি স্বাধীনতা দেয় — বিশেষ করে গ্রামে শিশুদের নিয়ে পরিবারের জন্য। অন্যদিকে এতে জ্বালানি, বীমা ও পার্কিংয়ের উচ্চ খরচ হয় এবং পরিবেশ দূষিত হয়। আমার মতে ভালো পাবলিক ট্রান্সপোর্ট আছে এমন বড় শহরে নিজস্ব গাড়ির দরকার নেই; মাঝেমধ্যে কারশেয়ারিংই যথেষ্ট। মনোযোগের জন্য ধন্যবাদ!",
+      "modelAnswerEn": "Good day! My topic today is: 'Do you need your own car in the city?' First my experience: since living in Berlin I use S-Bahn and bike daily to avoid traffic jams. In Bangladesh traffic is different; many own cars or bikes for longer routes despite buses. On one hand a car gives flexibility, especially for rural families; on the other hand fuel, insurance, and parking are costly and harm the environment. In my view city residents with good transit don't need a car; carsharing suffices. Thank you!"
+    },
+    {
+      "id": "sp-b1-03",
+      "level": "B1",
+      "mode": "present",
+      "titleDe": "Goethe B1 Teil 2: Thema präsentieren – 'Online lernen oder im Kursraum?'",
+      "titleBn": "প্রেজেন্টেশন: 'অনলাইনে ভাষা শেখা বনাম ক্লাসরুমে শেখা'",
+      "titleEn": "B1 Presentation: 'Online Learning vs. Classroom'",
+      "situationBn": "ডিজিটাল শিক্ষার সুবিধা ও অসুবিধা নিয়ে ৫ ধাপে আপনার বক্তব্য উপস্থাপন করুন।",
+      "situationEn": "Present pros, cons, your experience with Wortweg / online tools, and your balanced opinion.",
+      "promptsDe": [
+        "Eigene Erfahrung mit Apps & Kursen",
+        "Vorteile von Online-Lernen (flexibel, kein Weg)",
+        "Nachteile (weniger direkter Kontakt)",
+        "Ihr persönliches Fazit"
+      ],
+      "usefulPhrases": [
+        { "de": "Aus eigener Erfahrung weiß ich, dass...", "bn": "নিজের অভিজ্ঞতা থেকে জানি যে...", "en": "From my own experience I know that..." },
+        { "de": "Sowohl das eine als auch das andere hat Stärken.", "bn": "দুটিরই নিজস্ব শক্তির দিক আছে।", "en": "Both have their strengths." }
+      ],
+      "modelAnswerDe": "Mein Thema ist heute 'Online Deutsch lernen oder lieber im Klassenzimmer?' Ich selbst lerne tagsüber flexibel mit einer App auf dem Handy und besuche zusätzlich zweimal pro Woche einen Kurs. Der Vorteil vom Online-Lernen liegt klar darin, dass man jederzeit üben kann – auch im Zug – und keinen langen Fahrweg hat. Allerdings vermissen viele Lernende dabei die echten Gespräche mit einer Gruppe, und manchmal lenkt das Smartphone zu Hause ab. Meiner Ansicht nach ist eine Kombination am erfolgreichsten: Mit einer App trainiert man Wortschatz und Hören täglich, und im Kurs spricht man live miteinander. Vielen Dank fürs Zuhören!",
+      "modelAnswerBn": "আজ আমার বিষয় 'অনলাইনে জার্মান শেখা বনাম ক্লাসরুমে'। আমি নিজে দিনে ফোনে অ্যাপের মাধ্যমে সুবিধামতো পড়ি এবং সপ্তাহে দুই দিন সরাসরি কোর্সেও যাই। অনলাইন শেখার স্পষ্ট সুবিধা হলো যেকোনো সময় — এমনকি ট্রেনেও — অনুশীলন করা যায় এবং যাতায়াতের সময় বাঁচে। তবে এতে অনেকেই দলের সাথে সরাসরি আলাপ মিস করেন এবং বাসায় মাঝেমধ্যে মনোযোগ বিচ্ছিন্ন হয়। আমার দৃষ্টিতে দুটির সমন্বয় সবচেয়ে সফল: অ্যাপে প্রতিদিন শব্দ ও শোনা অনুশীলন, আর ক্লাসে সরাসরি কথা বলা। শোনার জন্য ধন্যবাদ!",
+      "modelAnswerEn": "My topic today is learning German online vs. in class. Personally I practice flexibly with a mobile app and also attend a course twice a week. Online learning lets you study anytime even on trains with zero commute. However, many miss live group interaction and home distractions happen. In my view combining both works best: daily app drills for vocab/listening plus live classroom speaking. Thanks for listening!"
+    },
+    {
+      "id": "sp-b1-04",
+      "level": "B1",
+      "mode": "request",
+      "titleDe": "Reklamation im Laden: Defektes Gerät umtauschen",
+      "titleBn": "বাস্তব পরিস্থিতি: দোকানে গিয়ে নষ্ট পণ্য বদলানো বা টাকা ফেরত চাওয়া",
+      "titleEn": "Roleplay: Exchanging a Defective Appliance",
+      "situationBn": "আপনি তিন দিন আগে একটি ব্লেন্ডার বা কফি মেশিন কিনেছেন, কিন্তু আজ সেটি কাজ করছে না। রসিদ নিয়ে দোকানে গিয়ে ভদ্র কিন্তু দৃঢ়ভাবে সমাধান চান।",
+      "situationEn": "You bought an appliance 3 days ago and it stopped working. Politely request repair, replacement, or refund.",
+      "promptsDe": [
+        "Wann gekauft? Kassenbon zeigen",
+        "Was ist genau defekt?",
+        "Ersatz oder Erstattung verlangen",
+        "Höflich verhandeln"
+      ],
+      "usefulPhrases": [
+        { "de": "Ich habe dieses Gerät vor drei Tagen gekauft, aber es ist leider defekt.", "bn": "আমি তিন দিন আগে এই যন্ত্রটি কিনেছি, কিন্তু এটি দুর্ভাগ্যবশত বিকল।", "en": "I bought this device three days ago, yet it is defective." },
+        { "de": "Könnte ich bitte ein neues Gerät bekommen oder den Kaufpreis erstattet bekommen?", "bn": "আমি কি দয়া করে একটি নতুন যন্ত্র অথবা মূল্য ফেরত পেতে পারি?", "en": "Could I please get a new unit or a refund of the purchase price?" }
+      ],
+      "modelAnswerDe": "Guten Tag! Ich möchte mich kurz an Sie wenden: Am Montag habe ich diese Kaffeemaschine hier gekauft – hier ist mein Kassenbon. Leider heizt das Gerät gar nicht mehr auf. Da noch die gesetzliche Gewährleistung gilt, möchte ich Sie bitten, mir entweder sofort ein neues Gerät zu geben oder das Geld zu erstatten. Vielen Dank für Ihr Verständnis!",
+      "modelAnswerBn": "শুভ দিন! আপনার সাথে একটু কথা বলতে চাই: সোমবার আমি আপনাদের এখান থেকে এই কফি মেশিনটি কিনেছি — এই নিন আমার রসিদ। দুর্ভাগ্যবশত যন্ত্রটি একদমই গরম হচ্ছে না। যেহেতু এখনো আইনগত ওয়ারেন্টি প্রযোজ্য, আমি অনুরোধ করছি হয় আমাকে সাথে সাথে একটি নতুন যন্ত্র দিন নতুবা টাকা ফেরত দিন। বোঝাপড়ার জন্য ধন্যবাদ!",
+      "modelAnswerEn": "Good day! I bought this coffee machine here on Monday – here is my receipt. Unfortunately it no longer heats at all. Since statutory warranty applies, could I please have either an immediate replacement or a refund? Thank you for understanding!"
+    },
+    {
+      "id": "sp-b1-05",
+      "level": "B1",
+      "mode": "introduce",
+      "titleDe": "DTZ B1 Vorstellungsgespräch: Wer sind Sie?",
+      "titleBn": "DTZ B1 শুরুতে আত্মপরিচয় ও জার্মানি আসার গল্প (Präteritum + Pläne)",
+      "titleEn": "DTZ Oral Intro: Background, Life in Germany & Plans",
+      "situationBn": "পরীক্ষকের সামনে ১.৫ মিনিটে আপনার জন্মস্থান, পড়াশোনা/পেশা, জার্মানিতে আগমন, ভাষা ও ভবিষ্যৎ লক্ষ্য তুলে ধরুন।",
+      "situationEn": "Introduce yourself cleanly in 90 seconds: hometown, education/work, arriving in Germany, languages, and future plans.",
+      "promptsDe": ["Name, Herkunft, Familie", "Ausbildung / Berufserfahrung", "Sprachen & Hobbys", "Berufliche Ziele in Deutschland"],
+      "usefulPhrases": [
+        { "de": "Ich stamme aus Bangladesch und wohne seit ... in ...", "bn": "আমি বাংলাদেশ থেকে এসেছি এবং ... বছর ধরে ... শহরে থাকি।", "en": "I originate from Bangladesh and have lived in ... for ..." },
+        { "de": "Mein Ziel ist es, bald eine Anerkennung / einen Arbeitsvertrag zu erhalten.", "bn": "আমার লক্ষ্য হলো শীঘ্রই ডিগ্রি স্বীকৃতি / চাকরির চুক্তি পাওয়া।", "en": "My goal is to soon obtain recognition / an employment contract." }
+      ],
+      "modelAnswerDe": "Mein Name ist Rafi Ahmed und ich bin 31 Jahre alt. Ich komme ursprünglich aus Dhaka in Bangladesch, wo ich Elektrotechnik studiert und vier Jahre gearbeitet habe. Vor anderthalb Jahren zog ich zu meiner Familie nach München um. Zu Hause spreche ich Bengalisch und Englisch, und seit einem Jahr lerne ich intensiv Deutsch. In meiner Freizeit spiele ich gern Schach und gehe schwimmen. Nach der B1-Prüfung möchte ich meinen Beruf anerkennen lassen, um hier als Techniker zu arbeiten.",
+      "modelAnswerBn": "আমার নাম রাফি আহমেদ এবং আমার বয়স ৩১ বছর। আমি মূলত বাংলাদেশের ঢাকা থেকে এসেছি, যেখানে আমি ইলেকট্রিক্যাল ইঞ্জিনিয়ারিং পড়েছি এবং চার বছর কাজ করেছি। দেড় বছর আগে আমি পরিবারের কাছে মিউনিখে চলে আসি। বাসায় আমি বাংলা ও ইংরেজিতে কথা বলি, আর এক বছর ধরে নিবিড়ভাবে জার্মান শিখছি। অবসরে দাবা খেলতে ও সাঁতার কাটতে ভালোবাসি। B1 পরীক্ষার পর আমি আমার ডিগ্রির স্বীকৃতি করিয়ে এখানে টেকনিশিয়ান হিসেবে কাজ করতে চাই।",
+      "modelAnswerEn": "My name is Rafi Ahmed, 31 years old. I originally come from Dhaka, Bangladesh, where I studied electrical engineering and worked four years. A year and a half ago I moved to Munich to join family. At home I speak Bengali and English, and for a year I have studied German intensively. In my free time I play chess and swim. After B1 I want my qualification recognized to work as a technician here."
+    }
+  ],
+  "schreiben": [
+    {
+      "id": "sc-b1-01",
+      "level": "B1",
+      "register": "informal",
+      "titleDe": "Goethe B1 Teil 1: Neue Wohnung – Einladung an eine Freundin",
+      "titleBn": "Goethe B1 Teil 1 (~৮০ শব্দ): নতুন বাসা নিয়ে বন্ধুকে ইমেইল",
+      "titleEn": "Goethe B1 Part 1 (~80 words): Telling a Friend About Your New Flat",
+      "situationBn": "আপনি নতুন বাসায় উঠেছেন! আপনার বান্ধবী ইয়ানাকে ~৮০ শব্দে ইমেইল লিখে নিচের ৩টি বিষয় বর্ণনা করুন এবং দাওয়াত দিন।",
+      "situationEn": "You moved into a new apartment. Write ~80 words to your friend Jana covering all 3 bullet points.",
+      "situationDe": "Sie sind vor Kurzem in eine neue Wohnung umgezogen. Schreiben Sie Ihrer Freundin Jana eine E-Mail.",
+      "leitpunkte": [
+        { "de": "Beschreiben Sie die neue Wohnung (Lage, Größe, Miete).", "bn": "১. নতুন বাসাটি কেমন (এলাকা, আকার, কী কী পছন্দ হয়েছে)?", "en": "Describe the new apartment", "keywords": ["wohnung", "zimmer", "balkon", "hell", "lage"] },
+        { "de": "Begründen Sie, warum Sie umgezogen sind.", "bn": "২. কেন বাসা বদল করলেন তার কারণ লিখুন।", "en": "Give reasons why you moved", "keywords": ["weil", "da", "arbeit", "klein", "umgezogen"] },
+        { "de": "Machen Sie einen Vorschlag für einen Besuch.", "bn": "৩. তাকে বাসায় আসার জন্য একটি তারিখ ও সময়ের প্রস্তাব দিন।", "en": "Suggest a day and time to visit", "keywords": ["einladen", "samstag", "sonntag", "uhr", "besuchen"] }
+      ],
+      "minWords": 75,
+      "templateDe": "Liebe Jana,\nwie geht es dir? Endlich schreibe ich dir aus meiner neuen Wohnung!\nWir sind letzte Woche umgezogen, weil ...\nDie Wohnung liegt ... und hat ... Besonders gefällt mir ...\nHast du am ... gegen ... Uhr Zeit, mich zu besuchen? Dann zeige ich dir alles bei Tee und Kuchen.\nIch freue mich auf deine Antwort!\nLiebe Grüße\n[Dein Name]",
+      "usefulPhrases": [
+        { "de": "Ich habe dir viel zu erzählen!", "bn": "তোমাকে বলার মতো অনেক খবর আছে!", "en": "I have lots to tell you!" },
+        { "de": "Obwohl die Miete etwas höher ist, lohnt es sich.", "bn": "যদিও ভাড়া একটু বেশি, তবুও এটি সার্থক।", "en": "Although the rent is a bit higher, it is worth it." },
+        { "de": "Wie wäre es mit nächstem Samstag um 15 Uhr?", "bn": "আগামী শনিবার দুপুর ৩টায় কেমন হয়?", "en": "How about next Saturday at 3 p.m.?" }
+      ],
+      "modelLetterDe": "Liebe Jana,\nwie geht es dir? Ich habe tolle Neuigkeiten: Seit Samstag wohne ich endlich in meiner neuen Wohnung! Wir sind umgezogen, weil unsere alte Wohnung zu weit von meiner Arbeit entfernt war und wir uns ein ruhigeres Viertel gewünscht haben. Jetzt haben wir drei helle Zimmer, eine große Küche und sogar einen sonnigen Balkon. Obwohl die Miete etwas höher ist, sparen wir jeden Tag eine Stunde Fahrzeit! Hast du nächsten Sonntag ab 15 Uhr Zeit, uns zu besuchen? Ich koche gewürzten Tee für uns.\nBis bald,\ndeine Nadia"
+    },
+    {
+      "id": "sc-b1-02",
+      "level": "B1",
+      "register": "informal",
+      "titleDe": "Goethe B1 Teil 2: Forumsbeitrag 'Handy im Unterricht'",
+      "titleBn": "Goethe B1 Teil 2 (~৮০ শব্দ): অনলাইন ফোরামে নিজের মতামত লেখা",
+      "titleEn": "Goethe B1 Part 2 (~80 words): Online Forum Opinion Post",
+      "situationBn": "একটি অনলাইন আলোচনায় অনেকেই বলছেন স্কুলে স্মার্টফোন সম্পূর্ণ নিষিদ্ধ হওয়া উচিত। প্রায় ৮০ শব্দে যুক্তিসহ নিজের মতামত লিখুন।",
+      "situationEn": "In a school forum, express your opinion (~80 words) on whether smartphones should be banned at school, weighing both sides.",
+      "situationDe": "In einem Internetforum diskutiert man über das Thema 'Smartphones in der Schule'. Schreiben Sie Ihre Meinung.",
+      "leitpunkte": [
+        { "de": "Bezug zum Thema / Erfahrung", "bn": "১. বিষয়টি নিয়ে প্রারম্ভিক কথা বা নিজের অভিজ্ঞতা।", "en": "Reference the topic / personal experience", "keywords": ["thema", "schule", "smartphone", "handy"] },
+        { "de": "Vor- oder Nachteile nennen", "bn": "২. পক্ষে এবং বিপক্ষে যুক্তি লিখুন।", "en": "Give pros and cons", "keywords": ["einerseits", "andererseits", "weil", "vorteil", "konzentration"] },
+        { "de": "Eigene Meinung & Fazit äußern", "bn": "৩. নিজের স্পষ্ট মতামত ও সমাধান লিখুন।", "en": "Express your clear opinion", "keywords": ["meiner meinung", "finde", "kompromiss", "wichtig"] }
+      ],
+      "minWords": 75,
+      "templateDe": "Hallo zusammen,\ndas Thema '...' finde ich sehr spannend, weil es heute fast alle Familien betrifft.\nEinerseits ist es richtig, dass Handys im Unterricht oft ablenken. Andererseits brauchen Kinder das Handy manchmal für den Schulweg oder Notfälle.\nMeiner Meinung nach wäre ein Kompromiss die beste Lösung: Während der Stunden bleiben die Geräte ausgeschaltet in der Tasche, aber für Projekte mit dem Lehrer darf man sie nutzen.\nViele Grüße,\n[Dein Name]",
+      "usefulPhrases": [
+        { "de": "Ich habe diesen Beitrag mit großem Interesse gelesen.", "bn": "আমি লেখাটি অত্যন্ত আগ্রহের সাথে পড়েছি।", "en": "I read this post with great interest." },
+        { "de": "Einerseits ... andererseits ...", "bn": "একদিকে ... অন্যদিকে ...", "en": "On one hand ... on the other hand ..." },
+        { "de": "Meiner Ansicht nach sollten Regeln klar sein.", "bn": "আমার দৃষ্টিতে নিয়মগুলো স্পষ্ট হওয়া উচিত।", "en": "In my view rules should be clear." }
+      ],
+      "modelLetterDe": "Hallo zusammen,\nich habe die Diskussion über Smartphones in der Schule mit großem Interesse gelesen. Einerseits verstehe ich die Sorge vieler Eltern, weil Kinder und Jugendliche ständig auf den Bildschirm schauen und dadurch im Unterricht unkonzentriert sind. Andererseits darf man nicht vergessen, dass das Handy in Notfällen sehr hilfreich ist – besonders auf dem Heimweg im Winter. Meiner Meinung nach braucht man kein komplettes Verbot, sondern klare Regeln: Im Klassenraum bleiben Handys ausgeschaltet im Rucksack, und nur für Aufgaben mit der Lehrkraft werden sie herausgeholt.\nHerzliche Grüße\nRafi"
+    },
+    {
+      "id": "sc-b1-03",
+      "level": "B1",
+      "register": "formal",
+      "titleDe": "Goethe B1 Teil 3 / DTZ: Entschuldigung beim Elternabend / Chef",
+      "titleBn": "Goethe B1 Teil 3 (~৪০-৬০ শব্দ): কর্মস্থল বা স্কুলে জরুরি কারণে অনুপস্থিতির আনুষ্ঠানিক চিঠি",
+      "titleEn": "Formal Email (~50 words): Polite Apology & Request to School/Boss",
+      "situationBn": "আগামী বৃহস্পতিবার সন্তানের স্কুলের অভিভাবক সভায় (Elternabend) আপনার কাজের শিফটের কারণে যেতে পারবেন না। শ্রেণিশিক্ষক জনাব ব্রাউনকে ভদ্রভাবে জানিয়ে নোট চেয়ে ইমেইল লিখুন।",
+      "situationEn": "You cannot attend Thursday's parent-teacher evening due to shift work. Write politely (~50 words) to Mr. Braun asking for notes.",
+      "situationDe": "Am Donnerstag ist Elternabend in der Schule Ihres Kindes, aber Sie haben Spätschicht. Schreiben Sie dem Lehrer Herrn Braun.",
+      "leitpunkte": [
+        { "de": "Höfliche Absage und Grund", "bn": "১. কেন আসতে পারবেন না (শিফট কাজের কারণ ও দুঃখপ্রকাশ)।", "en": "Polite cancellation and reason", "keywords": ["tut mir leid", "elternabend", "leider", "arbeiten", "schicht"] },
+        { "de": "Bitte um Informationen / Termin", "bn": "২. সভার গুরুত্বপূর্ণ তথ্য পাঠানো বা সংক্ষিপ্ত আলোচনার অনুরোধ।", "en": "Ask for info / brief chat", "keywords": ["informationen", "könnten sie", "telefonat", "termin"] }
+      ],
+      "minWords": 40,
+      "templateDe": "Sehr geehrter Herr Braun,\nvielen Dank für Ihre Einladung zum Elternabend am ...\nLeider kann ich an diesem Abend nicht teilnehmen, da ich ...\nIch möchte aber auf keinen Fall wichtige Infos verpassen. Könnten Sie mir bitte die Unterlagen über mein Kind mitgeben oder nächste Woche kurz telefonieren?\nVielen Dank für Ihr Verständnis!\nMit freundlichen Grüßen\n[Vorname Nachname]",
+      "usefulPhrases": [
+        { "de": "Da ich Spätschicht habe, schaffe ich es leider nicht.", "bn": "যেহেতু আমার বিকেলের শিফট আছে, দুর্ভাগ্যবশত আমি পারব না।", "en": "Since I have the late shift, I unfortunately cannot make it." },
+        { "de": "Hätten Sie nächste Woche zehn Minuten Zeit für mich?", "bn": "আগামী সপ্তাহে কি আমার জন্য দশ মিনিট সময় দিতে পারবেন?", "en": "Would you have ten minutes for me next week?" }
+      ],
+      "modelLetterDe": "Sehr geehrter Herr Braun,\nvielen Dank für die Einladung zum Elternabend am Donnerstag um 19:00 Uhr. Es tut mir sehr leid, aber ich kann diesmal leider nicht kommen, da ich in dieser Woche Spätschicht bis 21:00 Uhr habe und niemanden zum Tauschen gefunden habe. Könnten Sie mir die wichtigsten Informationen einfach per E-Mail schicken oder über meine Tochter mitgeben? Falls es Fragen gibt, freue ich mich über ein kurzes Telefonat nächste Woche.\nMit freundlichen Grüßen\nTania Islam"
+    },
+    {
+      "id": "sc-b1-04",
+      "level": "B1",
+      "register": "formal",
+      "titleDe": "DTZ / B1 Beschwerde: Heizung in der Wohnung defekt",
+      "titleBn": "আনুষ্ঠানিক অভিযোগপত্র (Beschwerde): বাসার হিটার কাজ করছে না",
+      "titleEn": "Formal Complaint: Heating Broken in Apartment",
+      "situationBn": "শীতকালে তিন দিন ধরে আপনার শোবার ঘর ও বাথরুমের হিটার ঠান্ডা হয়ে আছে। হাউস ম্যানেজমেন্ট (Hausverwaltung)-কে আনুষ্ঠানিক চিঠি লিখে দ্রুত মেরামতের সময়সীমা (Frist) দিন।",
+      "situationEn": "Your apartment heating has been broken for three winter days. Write a formal complaint setting a repair deadline.",
+      "situationDe": "Seit drei Tagen wird Ihre Heizung nicht warm. Schreiben Sie an Ihre Hausverwaltung und bitten Sie um schnelle Reparatur.",
+      "leitpunkte": [
+        { "de": "Problem genau beschreiben (seit wann, welche Zimmer)", "bn": "১. সমস্যা কী ও কবে থেকে (কোন ঘরে হিটার চলছে না)?", "en": "Describe the defect", "keywords": ["heizung", "seit drei tagen", "kalt", "defekt", "wohnung"] },
+        { "de": "Folgen nennen (Kälte, Schimmelgefahr)", "bn": "২. কী অসুবিধা হচ্ছে (শীত ও ছত্রাকের ঝুঁকি)?", "en": "State consequences", "keywords": ["zimmer", "schimmel", "frieren", "grad"] },
+        { "de": "Frist für Handwerker setzen & Erreichbarkeit", "bn": "৩. টেকনিশিয়ান পাঠানোর সময়সীমা ও আপনার ফোন নম্বর দিন।", "en": "Set deadline & contact", "keywords": ["frist", "techniker", "handwerker", "telefon", "bis"] }
+      ],
+      "minWords": 75,
+      "templateDe": "Sehr geehrte Damen und Herren,\nich wohne in der ... Straße ..., Wohnung Nr. ...\nIch schreibe Ihnen, weil seit ... die Heizung in ... komplett ausgefallen ist.\nObwohl wir draußen nur ... Grad haben, bleibt das Zimmer kalt. Wegen der Kälte fürchte ich auch, dass Schimmel entsteht.\nDaher bitte ich Sie dringend, bis spätestens ... einen Handwerker zu schicken. Sie erreichen mich tagsüber unter ...\nMit freundlichen Grüßen\n[Vorname Nachname]",
+      "usefulPhrases": [
+        { "de": "Trotz voll aufgedrehtem Thermostat bleibt der Heizkörper eiskalt.", "bn": "থার্মোস্ট্যাট পুরো ঘুরিয়ে দেওয়ার পরও হিটার বরফ-ঠান্ডা থাকছে।", "en": "Despite turning the thermostat all the way up, the radiator stays ice cold." },
+        { "de": "Ich bitte um eine Rückmeldung bis morgen Nachmittag.", "bn": "আগামীকাল বিকেলের মধ্যে উত্তরের অনুরোধ করছি।", "en": "I ask for a response by tomorrow afternoon." }
+      ],
+      "modelLetterDe": "Sehr geehrte Damen und Herren,\nich bin Mieter in der Berliner Straße 18, 2. Etage links. Leider muss ich mich heute mit einem dringenden Problem an Sie wenden: Seit drei Tagen funktionieren die Heizkörper im Wohnzimmer und im Bad überhaupt nicht mehr. Obwohl draußen Minusgrade herrschen, sinkt die Temperatur in der Wohnung unter 15 Grad. Außerdem mache ich mir Sorgen, dass sich wegen der fehlenden Wärme Feuchtigkeit und Schimmel bilden. Ich bitte Sie daher höflich, mir bis spätestens übermorgen einen Handwerker zu schicken. Telefonisch erreichen Sie mich täglich ab 8 Uhr unter 0176 1234567.\nMit freundlichen Grüßen\nArif Chowdhury"
+    }
+  ]
+}

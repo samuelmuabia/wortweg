@@ -1,0 +1,894 @@
+{
+  "guides": [
+    {
+      "level": "A1",
+      "examTitleDe": "Goethe-Zertifikat A1: Start Deutsch 1 / telc Deutsch A1",
+      "passingRuleBn": "Goethe Start Deutsch 1: মোট ১০০ নম্বরের মধ্যে কমপক্ষে ৬০ নম্বর পেলে পাস। (দ্রষ্টব্য: telc A1 এবং DTZ পরীক্ষার পাসিং ও স্কেলিং নিয়ম ভিন্ন হতে পারে।)",
+      "passingRuleEn": "Goethe Start Deutsch 1: 60/100 total across all 4 parts passes. (Note: telc Deutsch and DTZ use different scoring/pass rules.)",
+      "tips": [
+        {
+          "moduleDe": "Hören",
+          "durationBn": "প্রায় ২০ মিনিট",
+          "durationEn": "Approx. 20 min",
+          "weightPoints": 25,
+          "partsBn": [
+            "Teil 1: দৈনন্দিন ছোট সংলাপ (২ বার শোনানো হয়) — বহুনির্বাচনি।",
+            "Teil 2: স্টেশন, সুপারমার্কেট বা অফিসের ঘোষণা (১ বার শোনানো হয়!) — Richtig / Falsch।",
+            "Teil 3: ফোনের ভয়েস মেসেজ / আনসারিং মেশিন (২ বার) — সংখ্যা, সময় ও দাম মনোযোগ দিয়ে শুনুন।"
+          ],
+          "partsEn": [
+            "Part 1: Short everyday dialogues (played twice) — multiple choice.",
+            "Part 2: Announcements (played ONCE only!) — True / False.",
+            "Part 3: Phone voicemails (played twice) — listen for numbers, times, prices."
+          ],
+          "examinerExpectsBn": [
+            "Teil 2 শুধু একবার বাজবে — তাই প্রশ্নগুলো অডিও শুরুর আগেই দ্রুত পড়ে নিন।",
+            "সংখ্যা (যেমন 15 বনাম 50), প্ল্যাটফর্ম নম্বর ও দিন-তারিখের দিকে বাড়তি নজর দিন।"
+          ],
+          "examinerExpectsEn": [
+            "Part 2 plays only once — read statements before audio begins.",
+            "Watch out for numbers (15 vs 50), platform numbers, and weekdays."
+          ]
+        },
+        {
+          "moduleDe": "Lesen",
+          "durationBn": "২৫ মিনিট",
+          "durationEn": "25 min",
+          "weightPoints": 25,
+          "partsBn": [
+            "Teil 1: দুটি ছোট ইমেইল বা নোট পড়ে Richtig / Falsch।",
+            "Teil 2: দুটি ওয়েবসাইট বা বিজ্ঞাপন থেকে সঠিকটি বেছে নেওয়া।",
+            "Teil 3: দোকানের দরজার নোটিশ বা সময়সূচি পড়ে Richtig / Falsch।"
+          ],
+          "partsEn": [
+            "Part 1: Two short notes/emails — True / False.",
+            "Part 2: Choose between two websites/ads matching a need.",
+            "Part 3: Door signs and notices — True / False."
+          ],
+          "examinerExpectsBn": [
+            "'geschlossen' (বন্ধ) বনাম 'geöffnet' (খোলা) এবং সপ্তাহের দিন ('montags' vs 'samstags') যাচাই করুন।",
+            "অচেনা শব্দ দেখে ভয় পাবেন না — শুধু প্রশ্নের উত্তর অংশটি খুঁজুন।"
+          ],
+          "examinerExpectsEn": [
+            "Check 'closed' vs 'open' and exact days/times.",
+            "Don't translate every word — scan for the answer clue."
+          ]
+        },
+        {
+          "moduleDe": "Schreiben",
+          "durationBn": "২০ মিনিট",
+          "durationEn": "20 min",
+          "weightPoints": 25,
+          "partsBn": [
+            "Teil 1: একটি ফর্মে ৫টি তথ্য (নাম, ঠিকানা, ভ্রমণের তারিখ, পেমেন্ট, স্বাক্ষর) পূরণ করা।",
+            "Teil 2: বন্ধুকে বা অফিসকে ৩০ শব্দের একটি ছোট ইমেইল বা চিঠি (৩টি পয়েন্টসহ) লেখা।"
+          ],
+          "partsEn": [
+            "Part 1: Fill in 5 missing details in a form (travel/hotel/registration).",
+            "Part 2: Write a short 30-word email covering all 3 bullet points."
+          ],
+          "examinerExpectsBn": [
+            "সম্বোধন (Liebe... / Sehr geehrte...), ৩টি বুলেট পয়েন্ট ও শেষে শুভেচ্ছা (Viele Grüße / Mit freundlichen Grüßen) থাকতেই হবে!",
+            "'du' এবং 'Sie' গুলিয়ে ফেলবেন না।"
+          ],
+          "examinerExpectsEn": [
+            "Must include greeting, all 3 bullet points, and sign-off.",
+            "Keep 'du' (informal) and 'Sie' (formal) consistent."
+          ]
+        },
+        {
+          "moduleDe": "Sprechen",
+          "durationBn": "১৫ মিনিট (৪ জনের গ্রুপে)",
+          "durationEn": "15 min (group of 4)",
+          "weightPoints": 25,
+          "partsBn": [
+            "Teil 1: নিজের পরিচয় (নাম, বয়স, দেশ, বাসস্থান, ভাষা, পেশা, শখ) + জন্মস্থান/নাম বানান ও ফোন নম্বর বলা।",
+            "Teil 2: কার্ড দেখে তথ্য জানতে চাওয়া ও উত্তর দেওয়া।",
+            "Teil 3: ছবির কার্ড দেখে ভদ্রভাবে অনুরোধ করা ('Können Sie mir bitte ... geben?') ও উত্তর দেওয়া।"
+          ],
+          "partsEn": [
+            "Part 1: Self-introduction + spelling one word & saying a number.",
+            "Part 2: Ask and answer a question based on a topic word card.",
+            "Part 3: Make a polite request from a picture card and respond."
+          ],
+          "examinerExpectsBn": [
+            "ভুল হলেও চুপ থাকবেন না — স্পষ্ট স্বরে বলুন। বানান (Buchstabieren) ও ০–৯ সংখ্যা ঝালিয়ে যান।",
+            "অন্যকে উত্তর দিতে না পারলে 'Entschuldigung, noch einmal bitte!' বলুন।"
+          ],
+          "examinerExpectsEn": [
+            "Never go silent — speak clearly and memorize German spelling + digits.",
+            "If you didn't understand, say 'Wie bitte? Noch einmal, bitte!'."
+          ]
+        }
+      ]
+    },
+    {
+      "level": "A2",
+      "examTitleDe": "Goethe-Zertifikat A2 / telc Deutsch A2",
+      "passingRuleBn": "Goethe A2: মোট ৬০/১০০ নম্বরে পাস, যেখানে লিখিত অংশে (Hören+Lesen+Schreiben) কমপক্ষে ৪৫/৭৫ এবং মৌখিক Sprechen-এ কমপক্ষে ১৫/২৫ থাকতে হবে। (দ্রষ্টব্য: telc A2 এবং DTZ পরীক্ষার নিয়ম ভিন্ন।)",
+      "passingRuleEn": "Goethe A2: Requires 60/100 total, with at least 45/75 in the written parts and 15/25 in Sprechen. (Note: telc A2 and DTZ differ.)",
+      "tips": [
+        {
+          "moduleDe": "Hören",
+          "durationBn": "৩০ মিনিট (৪ অংশ)",
+          "durationEn": "30 min (4 parts)",
+          "weightPoints": 25,
+          "partsBn": [
+            "Teil 1: ৫টি ছোট ভয়েস মেসেজ বা ঘোষণা (প্রতিটি ২ বার) — সঠিক তথ্য বাছাই।",
+            "Teil 2: একটি দীর্ঘ কথোপকথন (১ বার) — চিত্র বা কার্যক্রমের সাথে মিলানো।",
+            "Teil 3: ৫টি ছোট সংলাপ (১ বার) — প্রতিটি পরিস্থিতি অনুযায়ী উত্তর।",
+            "Teil 4: রেডিও সাক্ষাৎকার (২ বার) — Ja / Nein।"
+          ],
+          "partsEn": [
+            "Part 1: 5 short announcements/messages (twice).",
+            "Part 2: Longer conversation (once) — picture matching.",
+            "Part 3: 5 short dialogues (once).",
+            "Part 4: Radio interview (twice) — Yes / No."
+          ],
+          "examinerExpectsBn": [
+            "সংলাপে বক্তারা প্রথমে একটি মত বলে, পরে 'aber / doch / leider' বলে মত বদলায় — শেষ সিদ্ধান্তটিই আসল উত্তর!",
+            "Perfekt ক্রিয়াগুলো (gekauft, verschoben, abgesagt) খেয়াল করে শুনুন।"
+          ],
+          "examinerExpectsEn": [
+            "Speakers often change their mind after 'aber/leider' — listen until the final decision.",
+            "Pay close attention to past-tense Prefixes (verschoben vs abgesagt)."
+          ]
+        },
+        {
+          "moduleDe": "Lesen",
+          "durationBn": "৩০ মিনিট (৪ অংশ)",
+          "durationEn": "30 min (4 parts)",
+          "weightPoints": 25,
+          "partsBn": [
+            "Teil 1: সংবাদপত্র বা ম্যাগাজিনের ছোট খবর পড়ে সঠিক শিরোনাম বা তথ্য বাছাই।",
+            "Teil 2: দোকানের বা জাদুঘরের নির্দেশিকা থেকে তথ্য মিলানো।",
+            "Teil 3: দীর্ঘ ইমেইল পড়ে নির্দিষ্ট প্রশ্নের উত্তর।",
+            "Teil 4: ৬ জন মানুষের চাহিদা অনুযায়ী অনলাইন বিজ্ঞাপন মিলানো (অতিরিক্ত ২টি বিভ্রান্তিকর বিজ্ঞাপন থাকে)।"
+          ],
+          "partsEn": [
+            "Part 1: Short magazine/news item multiple choice.",
+            "Part 2: Directory / department store sign lookup.",
+            "Part 3: Longer email reading comprehension.",
+            "Part 4: Match people to classified ads (with distractors)."
+          ],
+          "examinerExpectsBn": [
+            "বিজ্ঞাপন মিলানোর সময় সব শর্ত (দাম, সময়, শিশুদের সুবিধা) মিলছে কিনা দেখুন।",
+            "কোনো ব্যক্তির উপযুক্ত বিজ্ঞাপন না থাকলে '0 / keines' হয়!"
+          ],
+          "examinerExpectsEn": [
+            "Check ALL constraints in Part 4 ads (time, cost, age); 'none fits' is sometimes right.",
+            "Read questions first to avoid rereading long emails."
+          ]
+        },
+        {
+          "moduleDe": "Schreiben",
+          "durationBn": "৩০ মিনিট (২ অংশ)",
+          "durationEn": "30 min (2 parts)",
+          "weightPoints": 25,
+          "partsBn": [
+            "Teil 1: দেরি, ধন্যবাদ বা সমস্যার ওপর বন্ধুকে ২০–৩০ শব্দের ছোট মেসেজ (SMS)।",
+            "Teil 2: বস বা প্রতিবেশীর কাছে আনুষ্ঠানিক/অর্ধ-আনুষ্ঠানিক ৩০–৪০+ শব্দের চিঠি।"
+          ],
+          "partsEn": [
+            "Part 1: Short SMS/chat message (20–30 words).",
+            "Part 2: Formal or semi-formal email (30–40+ words)."
+          ],
+          "examinerExpectsBn": [
+            "প্রতিটি প্রশ্নে ৩টি বুলেট পয়েন্টই লিখুন এবং কারণ বোঝাতে 'weil' বা 'deshalb' ব্যবহার করুন।",
+            "Perfekt দিয়ে আগের ঘটনা লিখলে ভালো নম্বর পাওয়া যায়।"
+          ],
+          "examinerExpectsEn": [
+            "Cover all 3 bullet points and join ideas with 'weil' / 'deshalb'.",
+            "Use proper salutation and sign-off."
+          ]
+        },
+        {
+          "moduleDe": "Sprechen",
+          "durationBn": "১৫ মিনিট (পেয়ারে / ২ জনে)",
+          "durationEn": "15 min (in pairs)",
+          "weightPoints": 25,
+          "partsBn": [
+            "Teil 1: ব্যক্তিগত প্রশ্ন (পাসপোর্টে যেসব সাধারণ বিষয় থাকে যেমন অবসর, পরিবার, শহর) নিয়ে সঙ্গীকে প্রশ্ন ও উত্তর।",
+            "Teil 2: এককভাবে নিজের জীবনের একটি বিষয় (কাজ, বাসা, ছুটি) নিয়ে ৪টি প্রশ্ন-কার্ড অনুযায়ী ২ মিনিট বলা।",
+            "Teil 3: সঙ্গীর সাথে মিলে একটি অনুষ্ঠান বা ভ্রমণের পরিকল্পনা ও সমঝোতা করা।"
+          ],
+          "partsEn": [
+            "Part 1: Ask & answer 4 personal Qs with partner.",
+            "Part 2: Monologue on a personal topic card (4 bullet points).",
+            "Part 3: Plan a shared activity together using a timetable/schedule."
+          ],
+          "examinerExpectsBn": [
+            "Teil 3-এ 'Hast du am Samstag Zeit?', 'Einverstanden!', 'Leider kann ich um 14 Uhr nicht' ব্যবহার করুন।",
+            "শুধু হ্যাঁ/না নয়, অন্তত ২-৩টি পূর্ণ বাক্যে উত্তর দিন।"
+          ],
+          "examinerExpectsEn": [
+            "Respond to partner suggestions in Part 3 instead of speaking in isolated sentences.",
+            "Use polite connectors ('weil', 'aber', 'dann')."
+          ]
+        }
+      ]
+    },
+    {
+      "level": "B1",
+      "examTitleDe": "Goethe-Zertifikat B1 / Deutsch-Test für Zuwanderer (DTZ)",
+      "passingRuleBn": "Goethe B1 মডিউলভিত্তিক: Lesen, Hören, Schreiben ও Sprechen প্রতিটি অংশে ৬০%+ পেলে সেই মডিউল পাস। (দ্রষ্টব্য: telc B1 ও DTZ-এ মডিউল পাসিং ও নম্বর বণ্টন ভিন্ন।)",
+      "passingRuleEn": "Goethe B1 is modular: each module (Lesen, Hören, Schreiben, Sprechen) passes independently at 60%+. (Note: telc B1 and DTZ scoring/pass rules differ.)",
+      "tips": [
+        {
+          "moduleDe": "Hören",
+          "durationBn": "৪০ মিনিট (৪ অংশ)",
+          "durationEn": "40 min (4 parts)",
+          "weightPoints": 25,
+          "partsBn": [
+            "Teil 1: ৫টি ছোট বার্তা/ঘোষণা (১ বার শোনানো হয়!) — Richtig/Falsch ও MCQ।",
+            "Teil 2: গাইডেড ট্যুর বা তথ্যবহুল ভাষণ (১ বার) — বহুনির্বাচনি।",
+            "Teil 3: দুটি ব্যক্তির কথোপকথন (১ বার) — Richtig/Falsch।",
+            "Teil 4: প্যানেল ডিসকাশন বা রেডিও আলোচনা (২ বার) — কোন বক্তা কোন মত দেন?"
+          ],
+          "partsEn": [
+            "Part 1: 5 short announcements/voicemails (once) — True/False + MCQ.",
+            "Part 2: Tour guide / presentation (once) — MCQ.",
+            "Part 3: Informal conversation (once) — True/False.",
+            "Part 4: Radio discussion among 3 speakers (twice) — attribute opinions."
+          ],
+          "examinerExpectsBn": [
+            "Teil 1–3 মাত্র একবার বাজানো হয়! প্রশ্ন পড়া শেষ করে কী-ওয়ার্ড মনে রাখুন।",
+            "সমার্থক শব্দ (যেমন অডিওতে 'wenig Geld' = প্রশ্নে 'günstig') ধরতে শিখুন।"
+          ],
+          "examinerExpectsEn": [
+            "Parts 1–3 play ONCE only! Focus on synonyms ('preiswert' = 'nicht teuer').",
+            "In Part 4 distinguish speaker voices carefully (moderator vs two guests)."
+          ]
+        },
+        {
+          "moduleDe": "Lesen",
+          "durationBn": "৬৫ মিনিট (৫ অংশ)",
+          "durationEn": "65 min (5 parts)",
+          "weightPoints": 25,
+          "partsBn": [
+            "Teil 1: ব্যক্তিগত ব্লগ লেখা — ৬টি Richtig/Falsch।",
+            "Teil 2: দুটি সংবাদপত্রের প্রবন্ধ — ৩টি করে বহুনির্বাচনি প্রশ্ন।",
+            "Teil 3: ৭ জনের চাহিদা ও ১২টি বিজ্ঞাপন মিলানো (১টি প্রায়ই 'kein passendes' = X হয়!)।",
+            "Teil 4: অনলাইন ফোরামে ৭ জনের মতামত — কারা পক্ষে (Ja) কারা বিপক্ষে (Nein)?",
+            "Teil 5: অফিসিয়াল নিয়মকানুন বা হাউস রুলস — ৪টি প্রশ্ন।"
+          ],
+          "partsEn": [
+            "Part 1: Blog entry — 6 True/False items.",
+            "Part 2: Two newspaper articles — multiple choice.",
+            "Part 3: 7 people vs classified ads matching (incl. '0' none matches).",
+            "Part 4: 7 forum opinions — For (Ja) vs Against (Nein).",
+            "Part 5: Official house rules / consumer terms."
+          ],
+          "examinerExpectsBn": [
+            "সময় খুব জরুরি: ৬৫ মিনিটের শেষ ৫ মিনিট উত্তরপত্রে (Antwortbogen) গোল্লা ভরাটের জন্য রাখুন।",
+            "নেতিবাচক শব্দ ('kaum', 'nicht mehr', 'nur', 'außer') নিচে দাগ দিয়ে পড়ুন।"
+          ],
+          "examinerExpectsEn": [
+            "Keep 5 minutes at the end solely for transferring answers onto the answer sheet.",
+            "Underline negations ('kaum', 'nie', 'ohne') so you don't flip True/False."
+          ]
+        },
+        {
+          "moduleDe": "Schreiben",
+          "durationBn": "৬০ মিনিট (৩ অংশ)",
+          "durationEn": "60 min (3 parts)",
+          "weightPoints": 25,
+          "partsBn": [
+            "Teil 1 (২০ মি., ~৮০ শব্দ): বন্ধুকে অনানুষ্ঠানিক ইমেইল (৩টি পয়েন্ট)।",
+            "Teil 2 (২৫ মি., ~৮০ শব্দ): সামাজিক বিষয়ে অনলাইন ফোরামে মতামত / Leserbrief।",
+            "Teil 3 (১৫ মি., ~৪০ শব্দ): অফিস/শিক্ষককে সংক্ষিপ্ত আনুষ্ঠানিক অনুপস্থিতি বা অনুরোধ।"
+          ],
+          "partsEn": [
+            "Part 1 (~80 words, 20 min): Personal email to a friend.",
+            "Part 2 (~80 words, 25 min): Online opinion post arguing a position.",
+            "Part 3 (~40 words, 15 min): Brief formal note/apology."
+          ],
+          "examinerExpectsBn": [
+            "সমান্তরাল বাক্য নয় — 'obwohl', 'deshalb', 'damit', 'einerseits...andererseits' ব্যবহার করুন!",
+            "সব কটি Leitpunkte পূর্ণ করুন এবং শেষে Verb অবস্থান ও বড় অক্ষরের Noun যাচাই করুন।"
+          ],
+          "examinerExpectsEn": [
+            "Include B1 connectors (obwohl, deshalb, damit, meiner Meinung nach).",
+            "Address EVERY bullet point clearly and leave 3 minutes for proofreading."
+          ]
+        },
+        {
+          "moduleDe": "Sprechen",
+          "durationBn": "১৫ মিনিট (২ জনে)",
+          "durationEn": "15 min (pairs)",
+          "weightPoints": 25,
+          "partsBn": [
+            "Teil 1 (~৩ মি.): সঙ্গীর সাথে মিলে একটি অনুষ্ঠান/ভ্রমণ/সমস্যার সমাধান পরিকল্পনা (৫-৬টি পয়েন্ট)।",
+            "Teil 2 (~৩-৪ মি. প্রতিজন): নির্বাচিত একটি বিষয়ের ওপর ৫টি স্লাইড দেখে প্রেজেন্টেশন (অভিজ্ঞতা -> দেশের তুলনা -> সুবিধা/অসুবিধা -> মতামত ও উপসংহার)।",
+            "Teil 3 (~১-২ মি.): সঙ্গীর প্রেজেন্টেশন নিয়ে ফিডব্যাক ও একটি প্রশ্ন করা ও উত্তর দেওয়া।"
+          ],
+          "partsEn": [
+            "Part 1: Collaborative planning (5–6 bullet points).",
+            "Part 2: Structured 3-minute monologue presentation on 5 prompt slides.",
+            "Part 3: Feedback + 1 follow-up question for partner & answering their Q."
+          ],
+          "examinerExpectsBn": [
+            "নোট কাগজে শুধু বুলেট পয়েন্ট লিখুন — পুরো বাক্য লিখে দেখে পড়লে নম্বর কাটা হয়!",
+            "সঙ্গী ও পরীক্ষকদের চোখের দিকে তাকিয়ে কথা বলুন; Redemittel ('Meiner Meinung nach...', 'Vielen Dank für Ihre Aufmerksamkeit!') ব্যবহার করুন।"
+          ],
+          "examinerExpectsEn": [
+            "Write only bullet keywords during prep — reading full sentences hurts fluency score.",
+            "Engage your partner actively and use clear transition phrases."
+          ]
+        }
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "mock-a1",
+      "level": "A1",
+      "titleDe": "Goethe-Zertifikat A1: Start Deutsch 1 — Volltest",
+      "titleBn": "A1 পূর্ণাঙ্গ মক পরীক্ষা (সময়ভিত্তিক)",
+      "titleEn": "Full Timed Mock Exam: A1 Start Deutsch 1",
+      "durationsMinutes": { "hoeren": 20, "lesen": 25, "schreiben": 20, "sprechen": 15 },
+      "hoeren": [
+        {
+          "id": "ma1-h1",
+          "partLabelDe": "Teil 1: Alltagsgespräch",
+          "titleBn": "সুপারমার্কেটে কথোপকথন",
+          "titleEn": "Supermarket dialogue",
+          "playLimit": 2,
+          "audioLines": [
+            { "speaker": "Kundin", "de": "Entschuldigung, wie viel kosten heute die Tomaten und die Äpfel?" },
+            { "speaker": "Verkäufer", "de": "Die Tomaten kosten zwei Euro fünfzig, und ein Kilo Äpfel kostet zwei Euro zehn." },
+            { "speaker": "Kundin", "de": "Gut, dann nehme ich zwei Kilo Äpfel, bitte." },
+            { "speaker": "Verkäufer", "de": "Gern! Das macht vier Euro zwanzig." }
+          ],
+          "questions": [
+            {
+              "id": "ma1-h1-q1",
+              "promptDe": "Wie viel zahlt die Kundin für zwei Kilo Äpfel?",
+              "promptBn": "ক্রেতা দুই কেজি আপেলের জন্য কত টাকা দেন?",
+              "promptEn": "How much does the customer pay for 2 kg of apples?",
+              "options": ["2,10 Euro", "4,20 Euro", "2,50 Euro"],
+              "correctAnswer": "4,20 Euro",
+              "weakTopicBn": "সংখ্যা ও কেনাকাটার দাম (Supermarkt & Zahlen)",
+              "weakTopicEn": "Numbers & shopping prices",
+              "recommendedUnitId": "a1-u06",
+              "explanationBn": "বিক্রেতা শেষে বলেছেন: 'Das macht vier Euro zwanzig (4,20 €)'।",
+              "explanationEn": "The clerk says: 'That makes four euros twenty'."
+            }
+          ]
+        },
+        {
+          "id": "ma1-h2",
+          "partLabelDe": "Teil 2: Durchsage (nur 1x hören!)",
+          "titleBn": "রেলস্টেশনে ঘোষণা (শুধু ১ বার)",
+          "titleEn": "Train announcement (1 play)",
+          "playLimit": 1,
+          "audioLines": [
+            { "speaker": "Durchsage", "de": "Achtung am Gleis drei! Der Zug nach Frankfurt fährt heute pünktlich um zehn Uhr fünfzehn ab. Bitte einsteigen!" }
+          ],
+          "questions": [
+            {
+              "id": "ma1-h2-q1",
+              "promptDe": "Der Zug nach Frankfurt hat heute zwanzig Minuten Verspätung.",
+              "promptBn": "ঘোষণা অনুযায়ী বাক্যটি কি Richtig না Falsch?",
+              "promptEn": "True or False: The train to Frankfurt is 20 minutes late.",
+              "options": ["Richtig", "Falsch"],
+              "correctAnswer": "Falsch",
+              "weakTopicBn": "রেলস্টেশন ও সময় (Bahn & Uhrzeit)",
+              "weakTopicEn": "Trains & telling time",
+              "recommendedUnitId": "a1-u16",
+              "explanationBn": "ঘোষণায় স্পষ্ট বলা হয়েছে 'fährt heute pünktlich ab' (ঠিক সময়ে ছাড়ছে)।",
+              "explanationEn": "The announcement says it departs on time ('pünktlich')."
+            }
+          ]
+        },
+        {
+          "id": "ma1-h3",
+          "partLabelDe": "Teil 3: Telefonnachricht",
+          "titleBn": "ফোনে বন্ধুর মেসেজ",
+          "titleEn": "Voicemail from a friend",
+          "playLimit": 2,
+          "audioLines": [
+            { "speaker": "Lukas", "de": "Hallo Rafi, hier ist Lukas. Morgen am Freitag kann ich leider nicht um sechs Uhr kommen, mein Bus kommt erst später. Treffen wir uns um neunzehn Uhr vor dem Kino? Ruf mich bitte auf 0176 48291 zurück!" }
+          ],
+          "questions": [
+            {
+              "id": "ma1-h3-q1",
+              "promptDe": "Wann treffen sich Lukas und Rafi morgen?",
+              "promptBn": "লুকাস ও রাফি আগামীকাল কয়টায় দেখা করবেন?",
+              "promptEn": "What time do Lukas and Rafi meet tomorrow?",
+              "options": ["Um 18:00 Uhr", "Um 19:00 Uhr", "Am Montag"],
+              "correctAnswer": "Um 19:00 Uhr",
+              "weakTopicBn": "সময় ও অ্যাপয়েন্টমেন্ট (Termine & Uhrzeit)",
+              "weakTopicEn": "Times & appointments",
+              "recommendedUnitId": "a1-u09",
+              "explanationBn": "সে বলেছে সন্ধ্যা ৬টায় পারবে না, বরং ১৯:০০ (সন্ধ্যা ৭টায়) সিনেমার সামনে দেখা হবে।",
+              "explanationEn": "He asks to meet at 19:00 ('neunzehn Uhr')."
+            },
+            {
+              "id": "ma1-h3-q2",
+              "promptDe": "Wo treffen sie sich?",
+              "promptBn": "তারা কোথায় দেখা করবেন?",
+              "promptEn": "Where are they meeting?",
+              "options": ["Vor dem Kino", "Auf der Bank", "Im Supermarkt"],
+              "correctAnswer": "Vor dem Kino",
+              "weakTopicBn": "স্থান ও দিকনির্দেশ (Orte in der Stadt)",
+              "weakTopicEn": "City places & directions",
+              "recommendedUnitId": "a1-u14",
+              "explanationBn": "সংলাপে আছে: 'vor dem Kino'।",
+              "explanationEn": "'vor dem Kino' (in front of the cinema)."
+            }
+          ]
+        }
+      ],
+      "lesen": [
+        {
+          "id": "ma1-l1",
+          "partLabelDe": "Teil 1: Kurze E-Mail",
+          "passageTitleDe": "Einladung von Sara",
+          "passageDe": "Hallo Mita, am Samstag habe ich Geburtstag! Ich feiere ab 17 Uhr bei mir zu Hause in der Hauptstraße 12. Bring bitte keinen Kuchen mit – mein Bruder backt schon einen. Hast du Zeit? Viele Grüße, Sara.",
+          "questions": [
+            {
+              "id": "ma1-l1-q1",
+              "promptDe": "Mita soll am Samstag einen Kuchen mitbringen.",
+              "promptBn": "ইমেইল অনুযায়ী মিতার কেক নিয়ে যাওয়া উচিত — সঠিক না ভুল?",
+              "promptEn": "True or False: Mita should bring a cake on Saturday.",
+              "options": ["Richtig", "Falsch"],
+              "correctAnswer": "Falsch",
+              "weakTopicBn": "কে/না-বোধক ও ইমপারেটিভ (kein / Imperativ)",
+              "weakTopicEn": "Negation (kein/nicht) & invitations",
+              "recommendedUnitId": "a1-u21",
+              "explanationBn": "সারা লিখেছে 'Bring bitte keinen Kuchen mit' (দয়া করে কোনো কেক এনো না)।",
+              "explanationEn": "Sara wrote 'Bring bitte keinen Kuchen mit' (do not bring a cake)."
+            }
+          ]
+        },
+        {
+          "id": "ma1-l2",
+          "partLabelDe": "Teil 2: Anzeigen vergleichen",
+          "passageTitleDe": "Wo finde ich Informationen?",
+          "passageDe": "Webseite A (www.bahn-reisen.example): ICE- und Zugtickets nach München, Berlin und Köln buchen, Fahrpläne prüfen.\n\nWebseite B (www.wetter-aktuell.example): Regen, Schnee und Temperaturen für ganz Deutschland heute und am Wochenende.",
+          "questions": [
+            {
+              "id": "ma1-l2-q1",
+              "promptDe": "Sie möchten wissen, ob es morgen in Hamburg regnet. Welche Seite hilft?",
+              "promptBn": "আগামীকাল হামবুর্গে বৃষ্টি হবে কিনা জানতে কোন ওয়েবসাইট দেখবেন?",
+              "promptEn": "You want tomorrow's rain forecast for Hamburg. Which website?",
+              "options": ["Webseite A", "Webseite B"],
+              "correctAnswer": "Webseite B",
+              "weakTopicBn": "আবহাওয়া ও দৈনন্দিন শব্দভান্ডার (Wetter)",
+              "weakTopicEn": "Weather & everyday reading",
+              "recommendedUnitId": "a1-u23",
+              "explanationBn": "আবহাওয়া (Regen, Schnee, Temperaturen) সম্পর্কে Webseite B-তে তথ্য আছে।",
+              "explanationEn": "Webseite B covers rain, snow, and temperatures."
+            }
+          ]
+        },
+        {
+          "id": "ma1-l3",
+          "partLabelDe": "Teil 3: Schild an der Tür",
+          "passageTitleDe": "Öffnungszeiten der Postfiliale",
+          "passageDe": "Deutsche Post Filiale Nord:\nMontag – Freitag: 09:00 – 18:00 Uhr\nSamstag: 09:00 – 12:30 Uhr\nSonntag: geschlossen",
+          "questions": [
+            {
+              "id": "ma1-l3-q1",
+              "promptDe": "Am Samstagnachmittag um 15 Uhr können Sie hier Briefmarken kaufen.",
+              "promptBn": "শনিবার দুপুর ৩টায় এখান থেকে ডাকটিকিট কেনা যাবে — Richtig না Falsch?",
+              "promptEn": "True or False: On Saturday at 15:00 you can buy stamps here.",
+              "options": ["Richtig", "Falsch"],
+              "correctAnswer": "Falsch",
+              "weakTopicBn": "ডাকঘর ও অফিস সময়সূচি (Post & Öffnungszeiten)",
+              "weakTopicEn": "Opening hours & post office",
+              "recommendedUnitId": "a1-u17",
+              "explanationBn": "শনিবার পোস্ট অফিস মাত্র দুপুর ১২:৩০ পর্যন্ত খোলা থাকে, ১৫:০০-তে বন্ধ।",
+              "explanationEn": "On Saturdays it closes at 12:30."
+            },
+            {
+              "id": "ma1-l3-q2",
+              "promptDe": "Am Dienstag um 10 Uhr ist die Post geöffnet.",
+              "promptBn": "মঙ্গলবার সকাল ১০টায় পোস্ট অফিস খোলা থাকে।",
+              "promptEn": "True or False: On Tuesday at 10:00 the post office is open.",
+              "options": ["Richtig", "Falsch"],
+              "correctAnswer": "Richtig",
+              "weakTopicBn": "সপ্তাহের দিন ও সময় (Wochentage)",
+              "weakTopicEn": "Days of the week",
+              "recommendedUnitId": "a1-u08",
+              "explanationBn": "সোম–শুক্র সকাল ০৯:০০ থেকে ১৮:০০ পর্যন্ত খোলা।",
+              "explanationEn": "Monday to Friday it is open 09:00–18:00."
+            }
+          ]
+        }
+      ],
+      "schreiben": {
+        "id": "ma1-sc",
+        "titleDe": "Goethe A1 Teil 2: Kurze E-Mail schreiben",
+        "titleBn": "হোটেল বুকিং বাতিল করে আনুষ্ঠানিক চিঠি (~৩০ শব্দ)",
+        "titleEn": "A1 Writing: Cancel a Hotel Reservation (~30 words)",
+        "register": "formal",
+        "situationDe": "Sie haben ein Zimmer in Berlin reserviert, können aber leider nicht reisen. Schreiben Sie dem Hotel.",
+        "situationBn": "আপনি বার্লিনের একটি হোটেলে রুম বুক করেছিলেন, কিন্তু এখন যেতে পারছেন না। হোটেলকে ৩টি পয়েন্ট উল্লেখ করে ৩০+ শব্দে লিখুন।",
+        "situationEn": "Write ~30 words to Hotel Sonnenschein canceling your booking with all 3 points.",
+        "leitpunkte": [
+          { "de": "Warum schreiben Sie?", "bn": "১. কেন লিখছেন (বুকিং বাতিলের কথা ও দুঃখপ্রকাশ)?", "en": "Why you write", "keywords": ["tut mir leid", "zimmer", "nicht kommen", "stornieren"] },
+          { "de": "Wann wollten Sie kommen?", "bn": "২. কবে আসার কথা ছিল?", "en": "Planned arrival date", "keywords": ["wochenende", "samstag", "freitag", "reservierung"] },
+          { "de": "Frage nach nächstem Monat", "bn": "৩. পরের মাসে খালি রুম সম্পর্কে প্রশ্ন করুন।", "en": "Ask about next month", "keywords": ["nächsten monat", "frei", "preis", "bitte"] }
+        ],
+        "minWords": 30,
+        "recommendedUnitId": "a1-u24"
+      },
+      "sprechen": [
+        {
+          "id": "ma1-sp1",
+          "mode": "introduce",
+          "titleDe": "Teil 1: Sich vorstellen & Buchstabieren",
+          "titleBn": "A1 স্পিকিং ১: নিজের পরিচয় ও নাম বানান",
+          "titleEn": "Part 1: Introduce Yourself",
+          "promptsDe": ["Name?", "Alter?", "Land?", "Wohnort?", "Sprachen?", "Beruf?", "Hobby?"],
+          "sampleExpectedDe": "Guten Tag! Ich heiße Rafi und bin 28 Jahre alt. Ich komme aus Bangladesch und wohne jetzt in Berlin. Ich spreche Bengalisch, Englisch und ein bisschen Deutsch. Von Beruf bin ich Techniker und mein Hobby ist Kochen.",
+          "checklistBn": ["নাম ও বয়স বলেছেন", "বাংলাদেশ ও জার্মান শহরের নাম বলেছেন", "ক্রিয়া (heiße, komme, wohne) ঠিক আছে"],
+          "checklistEn": ["Said name and age", "Mentioned Bangladesh and German city", "Correct verb endings"],
+          "recommendedUnitId": "a1-u01"
+        },
+        {
+          "id": "ma1-sp2",
+          "mode": "request",
+          "titleDe": "Teil 3: Bitte formulieren",
+          "titleBn": "A1 স্পিকিং ৩: ভদ্র অনুরোধ (দয়া করে আমাকে একটি কলম দেবেন কি?)",
+          "titleEn": "Part 3: Make a Polite Request",
+          "promptsDe": ["Karte: Kugelschreiber / Fenster öffnen / Rechnung"],
+          "sampleExpectedDe": "Entschuldigung, können Sie mir bitte einen Kugelschreiber geben? Vielen Dank!",
+          "checklistBn": ["'bitte' ও 'Entschuldigung' ব্যবহার করেছেন", "'können Sie' দিয়ে প্রশ্ন করেছেন"],
+          "checklistEn": ["Used 'bitte' politely", "Formed a question with 'können Sie'"],
+          "recommendedUnitId": "a1-u18"
+        }
+      ]
+    },
+    {
+      "id": "mock-a2",
+      "level": "A2",
+      "titleDe": "Goethe-Zertifikat A2 — Volltest",
+      "titleBn": "A2 পূর্ণাঙ্গ মক পরীক্ষা (সময়ভিত্তিক)",
+      "titleEn": "Full Timed Mock Exam: A2 Goethe-Zertifikat",
+      "durationsMinutes": { "hoeren": 30, "lesen": 30, "schreiben": 30, "sprechen": 15 },
+      "hoeren": [
+        {
+          "id": "ma2-h1",
+          "partLabelDe": "Teil 1: Nachricht auf dem Anrufbeantworter",
+          "titleBn": "কোর্স অফিসে কল ব্যাকের বার্তা",
+          "titleEn": "Voicemail from the language institute",
+          "playLimit": 2,
+          "audioLines": [
+            { "speaker": "Frau Kurz", "de": "Guten Tag Herr Islam, hier spricht Frau Kurz von der Sprachschule. Ihr A2-Kurs am Dienstag fällt aus, weil die Heizung kaputt ist. Der Unterricht findet stattdessen am Donnerstag um 18 Uhr in Raum 305 statt. Danke!" }
+          ],
+          "questions": [
+            {
+              "id": "ma2-h1-q1",
+              "promptDe": "Warum gibt es am Dienstag keinen Unterricht?",
+              "promptBn": "মঙ্গলবার ক্লাস না হওয়ার কারণ কী?",
+              "promptEn": "Why is there no class on Tuesday?",
+              "options": ["Die Heizung ist kaputt", "Frau Kurz hat Urlaub", "Die Prüfung ist vorbei"],
+              "correctAnswer": "Die Heizung ist kaputt",
+              "weakTopicBn": "weil + Nebensatz ও কারণ বোঝা",
+              "weakTopicEn": "Causal clauses with 'weil'",
+              "recommendedUnitId": "a2-u11",
+              "explanationBn": "'weil die Heizung kaputt ist' (কারণ হিটার নষ্ট)।",
+              "explanationEn": "Because the heating is broken."
+            },
+            {
+              "id": "ma2-h1-q2",
+              "promptDe": "In welchem Raum ist der Kurs am Donnerstag?",
+              "promptBn": "বৃহস্পতিবার কোন রুমে ক্লাস হবে?",
+              "promptEn": "In which room is the class on Thursday?",
+              "options": ["Raum 305", "Raum 18", "Im Erdgeschoss"],
+              "correctAnswer": "Raum 305",
+              "weakTopicBn": "স্থান ও কোর্সের ঘোষণা",
+              "weakTopicEn": "Listening for locations",
+              "recommendedUnitId": "a2-u05",
+              "explanationBn": "স্পষ্ট বলা হয়েছে: 'am Donnerstag um 18 Uhr in Raum 305' (রুম ৩০৫)।",
+              "explanationEn": "In Raum 305 at 18:00 on Thursday."
+            }
+          ]
+        },
+        {
+          "id": "ma2-h2",
+          "partLabelDe": "Teil 4: Radiointerview",
+          "titleBn": "চাকরি ও যাতায়াত নিয়ে সাক্ষাৎকার",
+          "titleEn": "Radio interview about commuting",
+          "playLimit": 2,
+          "audioLines": [
+            { "speaker": "Reporter", "de": "Frau Demir, fahren Sie immer noch jeden Morgen mit dem Auto nach München?" },
+            { "speaker": "Frau Demir", "de": "Nein, nicht mehr! Seit dem Frühling nehme ich den Regionalzug, obwohl mein Auto noch neu ist. Im Zug kann ich in Ruhe Kaffee trinken und lesen, statt im Stau zu stehen." }
+          ],
+          "questions": [
+            {
+              "id": "ma2-h2-q1",
+              "promptDe": "Fährt Frau Demir jetzt lieber mit dem Zug als mit dem Auto?",
+              "promptBn": "ফ্রাউ দেমির কি এখন গাড়ির চেয়ে ট্রেনে যেতে বেশি পছন্দ করেন?",
+              "promptEn": "Does Ms. Demir now prefer the train over the car?",
+              "options": ["Ja", "Nein"],
+              "correctAnswer": "Ja",
+              "weakTopicBn": "তুলনামূলক বিশেষণ ও ট্রেন যাতায়াত (Komparativ)",
+              "weakTopicEn": "Comparatives & commuting",
+              "recommendedUnitId": "a2-u14",
+              "explanationBn": "তিনি বলেছেন 'Seit dem Frühling nehme ich den Regionalzug' যাতে ট্রেনে বই পড়তে পারেন।",
+              "explanationEn": "Yes, since spring she takes the regional train to read instead of sitting in traffic."
+            }
+          ]
+        }
+      ],
+      "lesen": [
+        {
+          "id": "ma2-l1",
+          "partLabelDe": "Teil 1: Kurzmeldung",
+          "passageTitleDe": "Neue Öffnungszeiten in der Bibliothek",
+          "passageDe": "Seit diesem Monat öffnet die Stadtbibliothek auch sonntags von 13:00 bis 17:00 Uhr. Familien und Studierende können Bücher kostenlos lesen und im ruhigen Lesesaal lernen. Nur die Ausleihe am Schalter ist sonntags geschlossen; dafür gibt es aber moderne Automaten am Eingang.",
+          "questions": [
+            {
+              "id": "ma2-l1-q1",
+              "promptDe": "Was kann man sonntags in der Bibliothek NICHT benutzen?",
+              "promptBn": "রবিবার লাইব্রেরিতে কোন সেবাটি বন্ধ থাকে?",
+              "promptEn": "What is NOT available on Sundays at the library?",
+              "options": ["Den ruhigen Lesesaal", "Die Ausleihe am Schalter", "Die Automaten am Eingang"],
+              "correctAnswer": "Die Ausleihe am Schalter",
+              "weakTopicBn": "পাবলিক সেবা ও নেতিবাচক শর্ত পড়া",
+              "weakTopicEn": "Reading notices & exceptions",
+              "recommendedUnitId": "a2-u08",
+              "explanationBn": "'Nur die Ausleihe am Schalter ist sonntags geschlossen' — কাউন্টারে ধার দেওয়া বন্ধ, তবে অটোমেট চালু!",
+              "explanationEn": "Counter lending is closed on Sundays (machines remain open)."
+            }
+          ]
+        },
+        {
+          "id": "ma2-l2",
+          "partLabelDe": "Teil 4: Wohnungs- & Kursanzeigen",
+          "passageTitleDe": "Freizeitangebote am Wochenende",
+          "passageDe": "Anzeige A: Kochkurs 'Gesundes Abendessen' für Anfänger, samstags 18–21 Uhr, 25 € inkl. Zutaten.\nAnzeige B: Fahrrad-Reparaturkurs am Sonntagvormittag, kostenlos, im Jugendzentrum.\nAnzeige C: Schwimmkurs für Kinder von 5–8 Jahren, freitags 15 Uhr.",
+          "questions": [
+            {
+              "id": "ma2-l2-q1",
+              "promptDe": "Tanvir arbeitet samstags bis 20 Uhr, hat aber am Sonntagmorgen frei und möchte lernen, sein Fahrrad selbst zu reparieren. Was passt?",
+              "promptBn": "তানভীর রবিবার সকালে নিজের সাইকেল মেরামত শিখতে চান। কোন বিজ্ঞাপন সঠিক?",
+              "promptEn": "Tanvir is free Sunday morning to learn bike repair. Which ad matches?",
+              "options": ["Anzeige A", "Anzeige B", "Anzeige C"],
+              "correctAnswer": "Anzeige B",
+              "weakTopicBn": "বিজ্ঞাপন মিলানো (Anzeigen zuordnen)",
+              "weakTopicEn": "Matching classified ads",
+              "recommendedUnitId": "a2-u19",
+              "explanationBn": "Anzeige B হলো রবিবার সকালে বিনামূল্যের সাইকেল মেরামত কোর্স।",
+              "explanationEn": "Anzeige B fits Sunday morning + bicycle repair."
+            },
+            {
+              "id": "ma2-l2-q2",
+              "promptDe": "Was kostet der Kochkurs inklusive Zutaten?",
+              "promptBn": "উপকরণসহ রান্নার কোর্সের ফি কত?",
+              "promptEn": "How much is the cooking class including ingredients?",
+              "options": ["Kostenlos", "25 Euro", "58 Euro"],
+              "correctAnswer": "25 Euro",
+              "weakTopicBn": "কেনাকাটা ও খরচ পড়া",
+              "weakTopicEn": "Reading costs & details",
+              "recommendedUnitId": "a2-u06",
+              "explanationBn": "বিজ্ঞাপন A-তে লেখা আছে: '25 € inkl. Zutaten'।",
+              "explanationEn": "25 € including ingredients."
+            }
+          ]
+        }
+      ],
+      "schreiben": {
+        "id": "ma2-sc",
+        "titleDe": "Goethe A2 Teil 2: Entschuldigung an den Vermieter / die Schule",
+        "titleBn": "অর্ধ-আনুষ্ঠানিক ইমেইল: বাসায় পানির কল নষ্ট (~৪০ শব্দ)",
+        "titleEn": "A2 Writing: Report a Broken Tap to Landlord (~40 words)",
+        "register": "formal",
+        "situationDe": "Seit gestern tropft der Wasserhahn in Ihrem Bad stark. Schreiben Sie Ihrem Vermieter Herrn Braun.",
+        "situationBn": "গতকাল থেকে আপনার বাথরুমের পানির কল থেকে খুব পানি পড়ছে। বাড়িওয়ালা জনাব ব্রাউনকে ৪০+ শব্দে ইমেইল লিখুন।",
+        "situationEn": "Write a formal email (40+ words) to your landlord Mr. Braun about a leaking bathroom tap.",
+        "leitpunkte": [
+          { "de": "Was ist passiert?", "bn": "১. কী সমস্যা হয়েছে (Perfekt দিয়ে বর্ণনা করুন)?", "en": "What happened", "keywords": ["wasserhahn", "bad", "kaputt", "gestern"] },
+          { "de": "Warum ist es dringend?", "bn": "২. কেন দ্রুত সমাধান জরুরি?", "en": "Why urgent", "keywords": ["weil", "viel wasser", "boden", "nass"] },
+          { "de": "Wann kann der Handwerker kommen?", "bn": "৩. কবে টেকনিশিয়ান আসতে পারেন?", "en": "When you are home", "keywords": ["handwerker", "uhr", "zu hause", "termin"] }
+        ],
+        "minWords": 38,
+        "recommendedUnitId": "a2-u09"
+      },
+      "sprechen": [
+        {
+          "id": "ma2-sp1",
+          "mode": "present",
+          "titleDe": "Teil 2: Über meinen Alltag sprechen",
+          "titleBn": "A2 স্পিকিং ২: জার্মানিতে আমার দৈনন্দিন রুটিন",
+          "titleEn": "Part 2: Talk About Your Daily Life",
+          "promptsDe": ["Wann aufstehen?", "Arbeit oder Deutschkurs?", "Mittagspause?", "Abends zu Hause?"],
+          "sampleExpectedDe": "Ich stehe jeden Tag um sechs Uhr dreißig auf und frühstücke schnell. Danach fahre ich mit der S-Bahn zum Deutschkurs. Am Nachmittag habe ich eingekauft und gekocht. Abends übe ich zwanzig Minuten Grammatik, weil ich bald A2 machen möchte.",
+          "checklistBn": ["অতীতকাল (Perfekt) ব্যবহার করেছেন", "কারণ বলতে 'weil' বা 'deshalb' বলেছেন", "প্রশ্ন-কার্ডের ৪টি পয়েন্টই বলেছেন"],
+          "checklistEn": ["Used Perfekt past tense accurately", "Used 'weil' or 'deshalb'", "Covered all 4 prompts"],
+          "recommendedUnitId": "a2-u03"
+        },
+        {
+          "id": "ma2-sp2",
+          "mode": "plan",
+          "titleDe": "Teil 3: Gemeinsam eine Feier planen",
+          "titleBn": "A2 স্পিকিং ৩: কোর্স শেষে ছোট পার্টি পরিকল্পনা",
+          "titleEn": "Part 3: Plan a Class Party Together",
+          "promptsDe": ["Welcher Tag?", "Wo feiern?", "Wer kauft Getränke?", "Was essen?"],
+          "sampleExpectedDe": "Hast du am Freitag nach dem Kurs Zeit? Ich schlage vor, dass wir im Klassenraum feiern. Du könntest alkoholfreie Getränke mitbringen, und ich mache ein leckeres Curry mit Reis. Bist du damit einverstanden?",
+          "checklistBn": ["প্রস্তাব দিয়েছেন ('Ich schlage vor...')", "সঙ্গীর মতামত চেয়েছেন ('Hast du Zeit? / Einverstanden?')"],
+          "checklistEn": ["Made a clear suggestion", "Asked partner for agreement"],
+          "recommendedUnitId": "a2-u16"
+        }
+      ]
+    },
+    {
+      "id": "mock-b1",
+      "level": "B1",
+      "titleDe": "Goethe-Zertifikat B1 / DTZ — Volltest",
+      "titleBn": "B1 পূর্ণাঙ্গ মক পরীক্ষা (Goethe B1 / DTZ স্ট্যান্ডার্ড)",
+      "titleEn": "Full Timed Mock Exam: Goethe B1 / DTZ",
+      "durationsMinutes": { "hoeren": 40, "lesen": 65, "schreiben": 60, "sprechen": 15 },
+      "hoeren": [
+        {
+          "id": "mb1-h1",
+          "partLabelDe": "Teil 1: Durchsage (nur 1x hören!)",
+          "titleBn": "সিটি অফিস থেকে পাসপোর্ট সংগ্রহের বার্তা",
+          "titleEn": "City office voicemail (1 play)",
+          "playLimit": 1,
+          "audioLines": [
+            { "speaker": "Bürgeramt", "de": "Guten Tag Herr Ahmed, hier ist das Bürgeramt Mitte. Ihr neuer Aufenthaltstitel liegt ab sofort zur Abholung bereit. Bitte bringen Sie Ihren alten Ausweis sowie Ihren Reisepass mit, bevor Sie an Schalter vier vorsprechen." }
+          ],
+          "questions": [
+            {
+              "id": "mb1-h1-q1",
+              "promptDe": "Der Aufenthaltstitel muss per Post bestellt werden.",
+              "promptBn": "রেসিডেন্স কার্ডটি ডাকযোগে অর্ডার করতে হবে — Richtig না Falsch?",
+              "promptEn": "True or False: The residence card must be ordered by mail.",
+              "options": ["Richtig", "Falsch"],
+              "correctAnswer": "Falsch",
+              "weakTopicBn": "দাপ্তরিক ঘোষণা ও 'bevor' (Bürgeramt)",
+              "weakTopicEn": "Official voicemails & 'bevor'",
+              "recommendedUnitId": "b1-u16",
+              "explanationBn": "কার্ডটি ইতিমধ্যেই তৈরি ('zur Abholung bereit') — ৪ নম্বর কাউন্টারে গিয়ে আনতে হবে।",
+              "explanationEn": "The card is ready for pickup at window 4."
+            },
+            {
+              "id": "mb1-h1-q2",
+              "promptDe": "Was muss Herr Ahmed mitbringen?",
+              "promptBn": "জনাব আহমেদকে সাথে কী নিয়ে যেতে হবে?",
+              "promptEn": "What must Mr. Ahmed bring along?",
+              "options": ["Den alten Ausweis und den Reisepass", "Nur eine E-Mail", "Drei Lohnabrechnungen"],
+              "correctAnswer": "Den alten Ausweis und den Reisepass",
+              "weakTopicBn": "সরকারি কাগজপত্র (Behörden)",
+              "weakTopicEn": "Official documents",
+              "recommendedUnitId": "b1-u05",
+              "explanationBn": "বলা হয়েছে: 'Ihren alten Ausweis sowie Ihren Reisepass' আনতে হবে।",
+              "explanationEn": "Old ID card as well as his passport."
+            }
+          ]
+        },
+        {
+          "id": "mb1-h2",
+          "partLabelDe": "Teil 4: Diskussion im Radio",
+          "titleBn": "চাকরির বাজারে B1 ও অনলাইন প্রশিক্ষণ নিয়ে বিতর্ক",
+          "titleEn": "Radio panel on digital upskilling",
+          "playLimit": 2,
+          "audioLines": [
+            { "speaker": "Moderatorin", "de": "Herr Weber, helfen digitale Kurse berufstätigen Eltern beim Deutschlernen?" },
+            { "speaker": "Herr Weber", "de": "Unbedingt! Je flexibler ein Kurs ist, desto eher bleiben Menschen mit Schichtarbeit motiviert. Wichtig ist allerdings, dass regelmäßig gesprochen wird – sei es in Apps mit Sprachprüfung oder in Lerngruppen." }
+          ],
+          "questions": [
+            {
+              "id": "mb1-h2-q1",
+              "promptDe": "Warum hält Herr Weber flexible Apps für hilfreich?",
+              "promptBn": "জনাব ভেবার কেন নমনীয় অ্যাপকে সহায়ক মনে করেন?",
+              "promptEn": "Why does Mr. Weber consider flexible apps helpful?",
+              "options": ["Weil Schichtarbeiter und Eltern dadurch motiviert bleiben", "Weil niemand mehr sprechen muss", "Weil Kurse zehn Jahre dauern"],
+              "correctAnswer": "Weil Schichtarbeiter und Eltern dadurch motiviert bleiben",
+              "weakTopicBn": "je ... desto এবং কর্মজীবনের আলোচনা",
+              "weakTopicEn": "'je ... desto' & workplace discussions",
+              "recommendedUnitId": "b1-u19",
+              "explanationBn": "তিনি বলেছেন: যত নমনীয় হয়, শিফট-কর্মীদের উৎসাহ তত টিকে থাকে ('je flexibler..., desto eher...')।",
+              "explanationEn": "Shift workers stay motivated thanks to flexibility."
+            }
+          ]
+        }
+      ],
+      "lesen": [
+        {
+          "id": "mb1-l1",
+          "partLabelDe": "Teil 1: Erfahrungsbericht",
+          "passageTitleDe": "Anerkennung meines Ingenieurabschlusses",
+          "passageDe": "Nachdem ich vor zwei Jahren nach Stuttgart gezogen war, arbeitete ich zunächst in einem Lager, obwohl ich in meiner Heimat Elektrotechnik studiert hatte. Am Anfang fehlten mir beglaubigte Übersetzungen meiner Zeugnisse, weshalb das Verfahren lange dauerte. Dank einer kostenlosen Beratung wurden schließlich alle Unterlagen anerkannt. Seitdem arbeite ich als Projektingenieur und besuche abends einen B2-Kurs.",
+          "questions": [
+            {
+              "id": "mb1-l1-q1",
+              "promptDe": "Das Anerkennungsverfahren ging sofort ohne Probleme zu Ende.",
+              "promptBn": "ডিগ্রির স্বীকৃতি প্রক্রিয়া কোনো সমস্যা ছাড়াই সাথে সাথে শেষ হয়েছিল।",
+              "promptEn": "True or False: The qualification recognition finished immediately without problems.",
+              "options": ["Richtig", "Falsch"],
+              "correctAnswer": "Falsch",
+              "weakTopicBn": "nachdem / obwohl এবং ডিগ্রি স্বীকৃতি",
+              "weakTopicEn": "'nachdem' / 'obwohl' & recognition texts",
+              "recommendedUnitId": "b1-u17",
+              "explanationBn": "শুরুতে সত্যায়িত অনুবাদ না থাকায় প্রক্রিয়াটি দীর্ঘ সময় নিয়েছিল ('lange dauerte')।",
+              "explanationEn": "Because certified translations were missing, the procedure took a long time."
+            }
+          ]
+        },
+        {
+          "id": "mb1-l2",
+          "partLabelDe": "Teil 5: Hausordnung & Recht",
+          "passageTitleDe": "Widerruf bei Online-Käufen",
+          "passageDe": "Bei Online-Bestellungen haben Verbraucher in Deutschland meist ein 14-tägiges Widerrufsrecht. Sie dürfen gekaufte Ware zurückschicken, ohne einen Grund anzugeben. Ausgenommen sind jedoch individuell angefertigte Produkte oder schnell verderbliche Lebensmittel sowie geöffnete Hygieneartikel.",
+          "questions": [
+            {
+              "id": "mb1-l2-q1",
+              "promptDe": "Welchen Artikel kann man in der Regel NICHT einfach nach dem Öffnen zurückschicken?",
+              "promptBn": "খোলা বা ব্যবহার করার পর নিচের কোন জিনিসটি সাধারণত ফেরত পাঠানো যায় না?",
+              "promptEn": "Which item normally CANNOT be returned after opening?",
+              "options": ["Geöffnete Hygieneartikel", "Ein ungeöffnetes Buch", "Ein Paar zu große Schuhe"],
+              "correctAnswer": "Geöffnete Hygieneartikel",
+              "weakTopicBn": "ভোক্তা অধিকার ও 'ohne...zu' (Konsum & Reklamation)",
+              "weakTopicEn": "Consumer law & 'ohne...zu'",
+              "recommendedUnitId": "b1-u20",
+              "explanationBn": "'Ausgenommen sind ... geöffnete Hygieneartikel' (খোলা হাইজিন পণ্য ফেরতযোগ্য নয়)।",
+              "explanationEn": "Opened hygiene items are excluded."
+            },
+            {
+              "id": "mb1-l2-q2",
+              "promptDe": "Muss man beim regulären Widerruf immer einen Grund erklären?",
+              "promptBn": "সাধারণ ১৪ দিনের বাতিলে কি সবসময় কারণ জানাতে হয়?",
+              "promptEn": "Must you give a reason during standard 14-day withdrawal?",
+              "options": ["Nein, man darf ohne Grund widerrufen", "Ja, nur mit ärztlichem Attest"],
+              "correctAnswer": "Nein, man darf ohne Grund widerrufen",
+              "weakTopicBn": "ব্যাংক ও অনলাইন চুক্তি (Widerrufsrecht)",
+              "weakTopicEn": "Contracts & consumer rights",
+              "recommendedUnitId": "b1-u15",
+              "explanationBn": "'ohne einen Grund anzugeben' (কোনো কারণ না জানিয়েই ফেরত পাঠানো যায়)।",
+              "explanationEn": "'ohne einen Grund anzugeben' = without giving a reason."
+            }
+          ]
+        }
+      ],
+      "schreiben": {
+        "id": "mb1-sc",
+        "titleDe": "Goethe B1 Teil 2: Leserbrief im Forum (~80 Wörter)",
+        "titleBn": "B1 রাইটিং: 'বিনামূল্যে গণপরিবহন (Bus & Bahn kostenlos?)' নিয়ে ফোরামে মতামত (~৮০ শব্দ)",
+        "titleEn": "B1 Writing: Opinion Post on Free Public Transit (~80 words)",
+        "register": "informal",
+        "situationDe": "In einem Forum diskutiert man, ob Busse und Bahnen in Deutschland komplett kostenlos sein sollten. Schreiben Sie Ihre Meinung.",
+        "situationBn": "অনলাইন ফোরামে আলোচনা হচ্ছে জার্মানিতে বাস-ট্রেন সম্পূর্ণ ফ্রি হওয়া উচিত কিনা। পক্ষে-বিপক্ষে যুক্তিসহ ~৮০ শব্দে লিখুন।",
+        "situationEn": "Write ~80 words in an online forum giving pros, cons, and your stance on free public transport.",
+        "leitpunkte": [
+          { "de": "Eigene Erfahrung mit Bus und Bahn", "bn": "১. গণপরিবহন নিয়ে আপনার ব্যক্তিগত অভিজ্ঞতা।", "en": "Personal transit experience", "keywords": ["bahn", "bus", "ticket", "arbeit", "fahre"] },
+          { "de": "Vorteile & Nachteile abwägen", "bn": "২. পক্ষে ও বিপক্ষে যুক্তি ('einerseits...andererseits')।", "en": "Weigh pros and cons", "keywords": ["einerseits", "andererseits", "umwelt", "steuern", "kosten"] },
+          { "de": "Eigene Meinung & Fazit begründen", "bn": "৩. আপনার নিজের মতামত কারণসহ ('meiner meinung nach / weil')।", "en": "State and justify opinion", "keywords": ["meiner meinung", "finde", "weil", "deshalb"] }
+        ],
+        "minWords": 75,
+        "recommendedUnitId": "b1-u24"
+      },
+      "sprechen": [
+        {
+          "id": "mb1-sp1",
+          "mode": "plan",
+          "titleDe": "Goethe B1 Teil 1: Ausflug im Kurs planen",
+          "titleBn": "B1 স্পিকিং ১: ক্লাসের সবাই মিলে ডে-ট্রিপ পরিকল্পনা",
+          "titleEn": "Part 1: Plan a Class Excursion Together",
+          "promptsDe": ["Wohin?", "Wann?", "Deutschlandticket?", "Essen / Kosten?", "Was bei Regen?"],
+          "sampleExpectedDe": "Ich schlage vor, dass wir nächsten Samstag nach Potsdam fahren, weil wir dort das Deutschlandticket nutzen können. Falls es regnet, gehen wir zuerst ins Museum und danach zusammen Tee trinken. Bist du einverstanden?",
+          "checklistBn": ["অন্তত ৩টি B1 কানেক্টর (weil, falls, deshalb) বলেছেন", "সঙ্গীর প্রশ্নের উত্তর ও সমঝোতা করেছেন"],
+          "checklistEn": ["Used B1 connectors accurately", "Negotiated a compromise with partner"],
+          "recommendedUnitId": "b1-u23"
+        },
+        {
+          "id": "mb1-sp2",
+          "mode": "present",
+          "titleDe": "Goethe B1 Teil 2: Kurze Präsentation",
+          "titleBn": "B1 স্পিকিং ২: 'পরিবেশ রক্ষা ও Mülltrennung' নিয়ে ৩ মিনিটের বক্তব্য",
+          "titleEn": "Part 2: Mini Presentation on Recycling",
+          "promptsDe": ["Einleitung", "Erfahrung zu Hause", "Situation im Heimatland", "Vor- und Nachteile", "Fazit & Dank"],
+          "sampleExpectedDe": "Mein Thema heute ist Umweltschutz im Alltag. Seitdem ich in Deutschland lebe, trenne ich täglich Altpapier, Biomüll und Pfandflaschen. Je sorgfältiger wir trennen, desto besser schützen wir das Klima. Vielen Dank für Ihre Aufmerksamkeit!",
+          "checklistBn": ["শুরু, অভিজ্ঞতা, দেশের তুলনা, মতামত ও সমাপ্তি বলেছেন", "'Vielen Dank für Ihre Aufmerksamkeit' বলেছেন"],
+          "checklistEn": ["Included intro, experience, comparison, opinion, closing", "Ended cleanly with thanks"],
+          "recommendedUnitId": "b1-u19"
+        }
+      ]
+    }
+  ]
+}

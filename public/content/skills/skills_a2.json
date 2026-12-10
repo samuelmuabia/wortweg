@@ -1,0 +1,691 @@
+{
+  "hoeren": [
+    {
+      "id": "h-a2-01",
+      "level": "A2",
+      "format": "voicemail",
+      "titleDe": "Nachricht von der Zahnarztpraxis",
+      "titleBn": "ডেন্টাল ক্লিনিক থেকে ভয়েস মেসেজ",
+      "titleEn": "Voicemail from the Dental Practice",
+      "contextBn": "আপনার ফোনে ডাক্তারের চেম্বার থেকে একটি ভয়েস মেসেজ এসেছে। সময় পরিবর্তন সম্পর্কে শুনুন।",
+      "contextEn": "You received a voicemail from your dental clinic about a schedule change.",
+      "audioLines": [
+        {
+          "speaker": "Praxis Dr. Klein",
+          "de": "Guten Tag, hier ist die Zahnarztpraxis Dr. Klein für Herrn Islam. Es geht um Ihren Termin am Mittwoch um neun Uhr dreißig.",
+          "bn": "শুভ দিন, ডক্টর ক্লাইনের ডেন্টাল ক্লিনিক থেকে জনাব ইসলামের জন্য বলছি। বুধবার সকাল নয়টা ত্রিশের অ্যাপয়েন্টমেন্টের ব্যাপারে।",
+          "en": "Good day, this is Dr. Klein's dental practice calling for Mr. Islam. It is about your appointment on Wednesday at 9:30."
+        },
+        {
+          "speaker": "Praxis Dr. Klein",
+          "de": "Frau Dr. Klein ist leider krank geworden. Deshalb müssen wir den Termin auf Donnerstag um elf Uhr fünfzehn verschieben.",
+          "bn": "ডক্টর ক্লাইন দুর্ভাগ্যবশত অসুস্থ হয়ে পড়েছেন। তাই আমাদের অ্যাপয়েন্টমেন্টটি বৃহস্পতিবার সকাল এগারোটা পনেরোয় পিছিয়ে দিতে হচ্ছে।",
+          "en": "Dr. Klein has unfortunately fallen ill. Therefore we have to move the appointment to Thursday at 11:15."
+        },
+        {
+          "speaker": "Praxis Dr. Klein",
+          "de": "Bitte rufen Sie uns bis heute Nachmittag um sechzehn Uhr zurück, falls Ihnen die neue Zeit nicht passt. Vielen Dank!",
+          "bn": "নতুন সময়টি আপনার সুবিধাজনক না হলে অনুগ্রহ করে আজ বিকেল চারটার মধ্যে আমাদের ফিরতি কল করুন। ধন্যবাদ!",
+          "en": "Please call us back by 4 p.m. today if the new time does not suit you. Thank you!"
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-a2-01-q1",
+          "type": "richtig_falsch",
+          "promptBn": "ডাক্তার অসুস্থ হওয়ার কারণে অ্যাপয়েন্টমেন্ট বাতিল নয়, পিছিয়ে দেওয়া হয়েছে।",
+          "promptEn": "True or false: Because the doctor is ill, the appointment is postponed.",
+          "questionDe": "Der Termin wird auf Donnerstag verschoben, weil die Ärztin krank ist.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Richtig",
+          "explanationBn": "ক্লিনিক থেকে বলা হয়েছে ডক্টর ক্লাইন অসুস্থ, তাই বুধবারের বদলে বৃহস্পতিবার সময় দেওয়া হয়েছে।",
+          "explanationEn": "The clinic states Dr. Klein fell ill, so the appointment moves to Thursday."
+        },
+        {
+          "id": "h-a2-01-q2",
+          "type": "multiple_choice",
+          "promptBn": "নতুন অ্যাপয়েন্টমেন্টটি কখন দেওয়া হয়েছে?",
+          "promptEn": "When is the new appointment scheduled?",
+          "questionDe": "Wann ist der neue Termin?",
+          "options": ["Donnerstag um 11:15 Uhr", "Mittwoch um 09:30 Uhr", "Heute um 16:00 Uhr"],
+          "correctAnswer": "Donnerstag um 11:15 Uhr",
+          "explanationBn": "নতুন সময় বৃহস্পতিবার ১১:১৫ (elf Uhr fünfzehn)। বিকেল ১৬:০০ হলো ফোন ব্যাক করার শেষ সময়।",
+          "explanationEn": "New appointment: Thursday at 11:15. 16:00 is the callback deadline."
+        }
+      ]
+    },
+    {
+      "id": "h-a2-02",
+      "level": "A2",
+      "format": "dialogue",
+      "titleDe": "Gespräch auf dem Bürgeramt",
+      "titleBn": "বুরগারঅ্যাম্টে (সিটি অফিসে) ঠিকানা নিবন্ধন",
+      "titleEn": "Conversation at the Citizens' Office",
+      "contextBn": "তানিয়া নতুন বাসায় ওঠার পর বুরগারঅ্যাম্টে ঠিকানা নিবন্ধন (Anmeldung) করছেন।",
+      "contextEn": "Tania is registering her new address at the Bürgeramt after moving.",
+      "audioLines": [
+        {
+          "speaker": "Tania",
+          "de": "Guten Morgen! Ich bin letzte Woche nach Hamburg umgezogen und möchte mich heute anmelden.",
+          "bn": "শুভ সকাল! আমি গত সপ্তাহে হামবুর্গে এসেছি এবং আজ নিবন্ধন করতে চাই।",
+          "en": "Good morning! I moved to Hamburg last week and would like to register today."
+        },
+        {
+          "speaker": "Sachbearbeiter",
+          "de": "Gern. Haben Sie Ihren Reisepass, Ihren Aufenthaltstitel und die Wohnungsgeberbestätigung dabei?",
+          "bn": "অবশ্যই। আপনার সাথে কি পাসপোর্ট, রেসিডেন্স কার্ড এবং বাড়িওয়ালার স্বাক্ষরিত নিশ্চিতকরণ ফর্ম (Wohnungsgeberbestätigung) আছে?",
+          "en": "Gladly. Do you have your passport, residence permit, and landlord confirmation with you?"
+        },
+        {
+          "speaker": "Tania",
+          "de": "Ja, hier ist alles. Brauchen Sie auch den ganzen Mietvertrag?",
+          "bn": "জি, এখানে সবই আছে। আপনার কি পুরো বাসাভাড়ার চুক্তিপত্রও দরকার?",
+          "en": "Yes, here is everything. Do you also need the full rental contract?"
+        },
+        {
+          "speaker": "Sachbearbeiter",
+          "de": "Nein, die Bestätigung vom Vermieter reicht völlig aus. Einen Moment bitte – hier ist Ihre Meldebestätigung!",
+          "bn": "না, বাড়িওয়ালার নিশ্চিতকরণ ফর্মটিই যথেষ্ট। একটু অপেক্ষা করুন — এই নিন আপনার নিবন্ধন সনদ!",
+          "en": "No, the landlord confirmation is completely enough. One moment please – here is your registration certificate!"
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-a2-02-q1",
+          "type": "richtig_falsch",
+          "promptBn": "অফিসার পুরো বাসাভাড়ার চুক্তিপত্র চেয়েছেন।",
+          "promptEn": "The clerk asked to keep the entire rental contract.",
+          "questionDe": "Der Mitarbeiter braucht unbedingt den ganzen Mietvertrag.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "কর্মকর্তা স্পষ্ট বলেছেন: শুধু বাড়িওয়ালার Wohnungsgeberbestätigung-ই যথেষ্ট, পুরো চুক্তি লাগবে না।",
+          "explanationEn": "The clerk explains the landlord confirmation is enough."
+        },
+        {
+          "id": "h-a2-02-q2",
+          "type": "multiple_choice",
+          "promptBn": "শেষ পর্যন্ত তানিয়া কী পেলেন?",
+          "promptEn": "What did Tania receive at the end?",
+          "questionDe": "Was bekommt Tania am Schluss?",
+          "options": ["die Meldebestätigung", "einen neuen Pass", "den Schlüssel für die Wohnung"],
+          "correctAnswer": "die Meldebestätigung",
+          "explanationBn": "নিবন্ধন শেষ হলে অফিস থেকে Meldebestätigung দেওয়া হয়।",
+          "explanationEn": "After registration, the office hands out the Meldebestätigung."
+        }
+      ]
+    },
+    {
+      "id": "h-a2-03",
+      "level": "A2",
+      "format": "announcement",
+      "titleDe": "Ansage im Kaufhaus vor Feierabend",
+      "titleBn": "ডিপার্টমেন্টাল স্টোরে বন্ধের আগে ঘোষণা",
+      "titleEn": "Department Store Closing Announcement",
+      "contextBn": "আপনি শনিবার সন্ধ্যায় একটি বড় দোকানে কেনাকাটা করছেন।",
+      "contextEn": "You are shopping in a large store on Saturday evening.",
+      "audioLines": [
+        {
+          "speaker": "Durchsage",
+          "de": "Sehr geehrte Kundinnen und Kunden, es ist jetzt neunzehn Uhr fünfundvierzig. Unser Haus schließt in fünfzehn Minuten um zwanzig Uhr.",
+          "bn": "সম্মানিত ক্রেতাবৃন্দ, এখন সন্ধ্যা ৭:৪৫। আমাদের দোকানটি ১৫ মিনিট পর রাত ৮টায় বন্ধ হবে।",
+          "en": "Dear customers, it is now 7:45 p.m. Our store closes in fifteen minutes at 8 p.m."
+        },
+        {
+          "speaker": "Durchsage",
+          "de": "Bitte gehen Sie langsam zu den Kassen im Erdgeschoss. Vergessen Sie nicht Ihre Jacke an der Garderobe!",
+          "bn": "অনুগ্রহ করে নিচতলার ক্যাশ কাউন্টারের দিকে এগিয়ে আসুন। কোট র‍্যাক থেকে আপনার জ্যাকেট নিতে ভুলবেন না!",
+          "en": "Please proceed to the checkouts on the ground floor. Do not forget your jacket at the coat check!"
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-a2-03-q1",
+          "type": "multiple_choice",
+          "promptBn": "দোকানটি কয়টায় বন্ধ হয়?",
+          "promptEn": "What time does the store close?",
+          "questionDe": "Wann schließt das Kaufhaus?",
+          "options": ["Um 20:00 Uhr", "Um 19:45 Uhr", "Um 21:00 Uhr"],
+          "correctAnswer": "Um 20:00 Uhr",
+          "explanationBn": "এখন ১৯:৪৫ এবং ১৫ মিনিট পর অর্থাৎ ২০:০০ টায় দোকান বন্ধ হবে।",
+          "explanationEn": "It closes at 20:00 (in 15 minutes from 19:45)."
+        },
+        {
+          "id": "h-a2-03-q2",
+          "type": "multiple_choice",
+          "promptBn": "ক্যাশ কাউন্টার কোথায় অবস্থিত?",
+          "promptEn": "Where are the checkouts located?",
+          "questionDe": "Wo sind die Kassen?",
+          "options": ["Im Erdgeschoss", "Im dritten Stock", "Auf dem Parkplatz"],
+          "correctAnswer": "Im Erdgeschoss",
+          "explanationBn": "ঘোষণায় বলা হয়েছে: 'zu den Kassen im Erdgeschoss' (নিচতলায়)।",
+          "explanationEn": "Im Erdgeschoss = on the ground floor."
+        }
+      ]
+    },
+    {
+      "id": "h-a2-04",
+      "level": "A2",
+      "format": "dialogue",
+      "titleDe": "Gemeinsam ein Wochenende planen",
+      "titleBn": "দুই বন্ধুর সপ্তাহান্তের ভ্রমণ পরিকল্পনা",
+      "titleEn": "Planning a Weekend Together",
+      "contextBn": "রাফি ও লেনা রোববার কোথায় ঘুরতে যাবেন তা ঠিক করছেন।",
+      "contextEn": "Rafi and Lena decide where to go on Sunday.",
+      "audioLines": [
+        {
+          "speaker": "Lena",
+          "de": "Wollen wir am Sonntag eine Fahrradtour an den See machen? Das Wetter soll sonnig sein.",
+          "bn": "রবিবার কি আমরা সাইকেল চালিয়ে লেকে ঘুরতে যাব? আবহাওয়া নাকি রোদেলা থাকবে।",
+          "en": "Shall we do a bike tour to the lake on Sunday? The weather is supposed to be sunny."
+        },
+        {
+          "speaker": "Rafi",
+          "de": "Gute Idee, aber mein Fahrrad hat leider einen platten Reifen. Könnten wir stattdessen mit der S-Bahn fahren und dort wandern?",
+          "bn": "ভালো বুদ্ধি, কিন্তু আমার সাইকেলের টায়ার দুর্ভাগ্যবশত পাংচার। তার বদলে আমরা কি এস-বানে গিয়ে ওখানে হাঁটতে পারি?",
+          "en": "Good idea, yet my bike unfortunately has a flat tire. Could we take the S-Bahn instead and hike there?"
+        },
+        {
+          "speaker": "Lena",
+          "de": "Ja klar! Dann nehme ich Sandwiches und Wasser mit, und du bringst Äpfel für alle mit. Treffpunkt um zehn am Bahnhof?",
+          "bn": "অবশ্যই! তাহলে আমি স্যান্ডউইচ আর পানি নেব, আর তুমি সবার জন্য আপেল আনবে। সকাল দশটায় স্টেশনে দেখা?",
+          "en": "Sure! Then I will bring sandwiches and water, and you bring apples for everyone. Meet at ten at the station?"
+        },
+        {
+          "speaker": "Rafi",
+          "de": "Abgemacht! Bis Sonntag um zehn am Gleis eins.",
+          "bn": "পাকা কথা! রবিবার সকাল দশটায় ১ নম্বর প্ল্যাটফর্মে দেখা হবে।",
+          "en": "Agreed! See you Sunday at ten at platform one."
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-a2-04-q1",
+          "type": "richtig_falsch",
+          "promptBn": "রাফি ও লেনা সাইকেলে করে লেকে যাচ্ছে।",
+          "promptEn": "Rafi and Lena are going to the lake by bicycle.",
+          "questionDe": "Sie fahren mit dem Fahrrad an den See.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "রাফির সাইকেলের চাকা নষ্ট, তাই তারা সাইকেলে না গিয়ে এস-বানে (S-Bahn) যাবে।",
+          "explanationEn": "Rafi's bike has a flat tire, so they take the S-Bahn instead."
+        },
+        {
+          "id": "h-a2-04-q2",
+          "type": "multiple_choice",
+          "promptBn": "রাফি সাথে কী নিয়ে আসবে?",
+          "promptEn": "What will Rafi bring along?",
+          "questionDe": "Was bringt Rafi mit?",
+          "options": ["Äpfel", "Sandwiches", "Ein Zelt"],
+          "correctAnswer": "Äpfel",
+          "explanationBn": "লেনা স্যান্ডউইচ ও পানি আনবেন, আর রাফি সবার জন্য আপেল (Äpfel) আনবেন।",
+          "explanationEn": "Lena says: 'und du bringst Äpfel für alle mit'."
+        }
+      ]
+    },
+    {
+      "id": "h-a2-05",
+      "level": "A2",
+      "format": "voicemail",
+      "titleDe": "Radiobericht über das Wochenende",
+      "titleBn": "শহরের সপ্তাহান্তের উৎসব নিয়ে রেডিও ঘোষণা",
+      "titleEn": "Radio Notice About the City Festival",
+      "contextBn": "রেডিওতে শহরের বার্ষিক উৎসব ও রাস্তার ট্রাফিক নিয়ে তথ্য শুনুন।",
+      "contextEn": "Listen to a local radio notice about a city festival and street closures.",
+      "audioLines": [
+        {
+          "speaker": "Radio",
+          "de": "Am kommenden Samstag findet in der Innenstadt das große Sommerfest statt. Von elf bis zweiundzwanzig Uhr gibt es Musik und Essen aus zwanzig Ländern.",
+          "bn": "আগামী শনিবার শহরের কেন্দ্রস্থলে বিশাল গ্রীষ্ম উৎসব অনুষ্ঠিত হবে। সকাল ১১টা থেকে রাত ১০টা পর্যন্ত ২০টি দেশের গান ও খাবার থাকবে।",
+          "en": "This coming Saturday the big summer festival takes place downtown. From 11 a.m. to 10 p.m. there is music and food from twenty countries."
+        },
+        {
+          "speaker": "Radio",
+          "de": "Wegen des Festes ist der Marktplatz für Autos gesperrt. Kommen Sie am besten mit dem Bus oder der Straßenbahn!",
+          "bn": "উৎসবের কারণে মার্কেট স্কয়ারে গাড়ি চলাচল বন্ধ থাকবে। সবচেয়ে ভালো হয় বাস বা ট্রামে করে আসলে!",
+          "en": "Because of the festival the market square is closed to cars. Best come by bus or tram!"
+        }
+      ],
+      "questions": [
+        {
+          "id": "h-a2-05-q1",
+          "type": "multiple_choice",
+          "promptBn": "দর্শকদের কীভাবে উৎসবে আসতে বলা হয়েছে?",
+          "promptEn": "How should visitors travel to the festival?",
+          "questionDe": "Wie sollen Besucher zum Sommerfest kommen?",
+          "options": ["Mit dem Bus oder der Straßenbahn", "Mit dem Auto zum Marktplatz", "Mit dem Flugzeug"],
+          "correctAnswer": "Mit dem Bus oder der Straßenbahn",
+          "explanationBn": "বাজার চত্বর গাড়ির জন্য বন্ধ, তাই বাস বা ট্রামে আসতে পরামর্শ দেওয়া হয়েছে।",
+          "explanationEn": "Cars are barred at Marktplatz; the announcement recommends bus or tram."
+        }
+      ]
+    }
+  ],
+  "lesen": [
+    {
+      "id": "l-a2-01",
+      "level": "A2",
+      "genre": "email",
+      "titleDe": "E-Mail vom Vermieter: Heizungswartung",
+      "titleBn": "বাড়িওয়ালার ইমেইল: হিটার সার্ভিসিং",
+      "titleEn": "Email from Landlord: Heating Check",
+      "passageTitleDe": "Betreff: Wichtiger Termin für die Heizungsprüfung",
+      "passageDe": "Liebe Mieterinnen und Mieter, am Dienstag, den 14. November, kommt zwischen 8:00 und 12:00 Uhr der Techniker zu uns ins Haus, um die Heizungen vor dem Winter zu prüfen. Bitte sorgen Sie dafür, dass jemand die Wohnungstür öffnet. Falls Sie arbeiten müssen, können Sie Ihren Schlüssel gern bei Ihrem Nachbarn Herrn Becker im Erdgeschoss lassen. Vielen Dank für Ihre Mithilfe! Mit freundlichen Grüßen, Ihre Hausverwaltung.",
+      "passageBn": "প্রিয় ভাড়াটিয়াবৃন্দ, আগামী ১৪ই নভেম্বর মঙ্গলবার সকাল ৮:০০ থেকে দুপুর ১২:০০টার মধ্যে টেকনিশিয়ান আমাদের ভবনে আসবেন শীতের আগে হিটারগুলো পরীক্ষা করতে। অনুগ্রহ করে কেউ যেন বাসার দরজা খুলে দিতে পারেন তা নিশ্চিত করুন। আপনার অফিস থাকলে চাইলে আপনার চাবিটি নিচতলার প্রতিবেশী জনাব বেকারের কাছে রেখে যেতে পারেন। সহায়তার জন্য ধন্যবাদ! শুভেচ্ছান্তে, আপনার হাউস ম্যানেজমেন্ট।",
+      "passageEn": "Dear tenants, on Tuesday Nov 14 between 8:00 and 12:00 a technician is coming to check the heating before winter. Please make sure someone opens the door. If you have to work, you can leave your key with your neighbor Mr. Becker on the ground floor. Thank you! Best regards, Property Management.",
+      "questions": [
+        {
+          "id": "l-a2-01-q1",
+          "type": "richtig_falsch",
+          "promptBn": "চিঠি অনুযায়ী নিচের বাক্যটি সঠিক নাকি ভুল?",
+          "promptEn": "According to the letter, true or false?",
+          "questionDe": "Der Techniker kommt am Nachmittag um 15 Uhr.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "টেকনিশিয়ান আসবেন সকাল ৮:০০ থেকে দুপুর ১২:০০টার মধ্যে।",
+          "explanationEn": "He arrives between 8:00 and 12:00, not at 15:00."
+        },
+        {
+          "id": "l-a2-01-q2",
+          "type": "multiple_choice",
+          "promptBn": "আপনি অফিসে থাকলে চাবি কার কাছে রাখতে পারেন?",
+          "promptEn": "With whom can you leave your key if you are at work?",
+          "questionDe": "Wo können berufstätige Mieter ihren Schlüssel lassen?",
+          "options": ["Bei Herrn Becker im Erdgeschoss", "Bei der Postfiliale", "Vor der Haustür auf dem Boden"],
+          "correctAnswer": "Bei Herrn Becker im Erdgeschoss",
+          "explanationBn": "নিচতলার প্রতিবেশী জনাব বেকারের কাছে চাবি রাখা যাবে।",
+          "explanationEn": "With neighbor Mr. Becker on the ground floor."
+        }
+      ]
+    },
+    {
+      "id": "l-a2-02",
+      "level": "A2",
+      "genre": "notice",
+      "titleDe": "Aushang in der Sprachschule",
+      "titleBn": "ভাষা স্কুলের নোটিশ বোর্ড",
+      "titleEn": "Language School Notice",
+      "passageTitleDe": "Bücherflohmarkt & Lerncafé am Freitag",
+      "passageDe": "Liebe Kursteilnehmer! Am Freitag findet ab 14:30 Uhr in Raum 204 unser kostenloses Lerncafé statt. Sie können alte Wörterbücher tauschen, Tee trinken und gemeinsam für die A2-Prüfung üben. Eine Lehrerin hilft bei Fragen zu Perfekt und Dativ. Eine Anmeldung ist nicht nötig – kommen Sie einfach vorbei!",
+      "passageBn": "প্রিয় কোর্সের শিক্ষার্থীবৃন্দ! শুক্রবার দুপুর ২:৩০ থেকে ২০৪ নম্বর রুমে আমাদের বিনামূল্যের লার্নিং ক্যাফে অনুষ্ঠিত হবে। আপনারা পুরোনো অভিধান বদল করতে, চা পান করতে এবং একসাথে A2 পরীক্ষার অনুশীলন করতে পারেন। একজন শিক্ষিকা Perfekt ও Dativ সংক্রান্ত প্রশ্নে সাহায্য করবেন। নিবন্ধনের দরকার নেই — সরাসরি চলে আসুন!",
+      "passageEn": "Dear participants! On Friday from 14:30 in Room 204 our free study café takes place. You can swap old dictionaries, drink tea, and practice for A2 together. A teacher helps with questions about Perfekt and Dativ. No registration is needed – just drop by!",
+      "questions": [
+        {
+          "id": "l-a2-02-q1",
+          "type": "richtig_falsch",
+          "promptBn": "লার্নিং ক্যাফেতে যাওয়ার জন্য আগে থেকে নিবন্ধন করতে হবে।",
+          "promptEn": "You must register in advance for the study café.",
+          "questionDe": "Für das Lerncafé muss man sich vorher schriftlich anmelden.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "নোটিশে স্পষ্ট লেখা আছে: 'Eine Anmeldung ist nicht nötig' (নিবন্ধনের দরকার নেই)।",
+          "explanationEn": "The notice says: 'Eine Anmeldung ist nicht nötig'."
+        },
+        {
+          "id": "l-a2-02-q2",
+          "type": "multiple_choice",
+          "promptBn": "লার্নিং ক্যাফেতে অংশ নিতে কত টাকা লাগবে?",
+          "promptEn": "How much does attending the study café cost?",
+          "questionDe": "Was kostet die Teilnahme am Lerncafé?",
+          "options": ["Nichts (kostenlos)", "5 Euro", "10 Euro pro Stunde"],
+          "correctAnswer": "Nichts (kostenlos)",
+          "explanationBn": "এটি সম্পূর্ণ বিনামূল্যে ('unser kostenloses Lerncafé')।",
+          "explanationEn": "It is free of charge ('kostenloses Lerncafé')."
+        }
+      ]
+    },
+    {
+      "id": "l-a2-03",
+      "level": "A2",
+      "genre": "ad",
+      "titleDe": "Wohnungsanzeigen vergleichen",
+      "titleBn": "বাসা ভাড়ার বিজ্ঞাপন যাচাই",
+      "titleEn": "Matching Apartment Ads",
+      "passageTitleDe": "Wohnungsmarkt in Frankfurt",
+      "passageDe": "Anzeige A: Helle 2-Zimmer-Wohnung in Bornheim, 52 m², Balkon, Einbauküche vorhanden, 3. Stock ohne Aufzug, 780 € warm, Haustiere nach Absprache. U-Bahn 3 Min.\n\nAnzeige B: Ruhige 1-Zimmer-Wohnung nahe Hauptbahnhof, 34 m², 1. Stock mit Aufzug, möbliert, 650 € kalt + 150 € Nebenkosten, ab sofort frei, nur Nichtraucher.",
+      "passageBn": "বিজ্ঞাপন A: বর্নহাইমে আলোকিত ২-রুমের বাসা, ৫২ বর্গমিটার, ব্যালকনি, রান্নাঘর সেট করা আছে, ৪র্থ তলা লিফট ছাড়া, ৭৮০ ইউরো (ওয়ার্ম/বিলসহ), আলোচনা সাপেক্ষে পোষা প্রাণী অনুমোদিত। মেট্রো ৩ মিনিট।\n\nবিজ্ঞাপন B: প্রধান স্টেশনের কাছে শান্ত ১-রুমের বাসা, ৩৪ বর্গমিটার, ২য় তলা লিফটসহ, আসবাবপত্রসহ, ৬৫০ ইউরো মূল ভাড়া + ১৫০ ইউরো ইউটিলিটি, এখনই খালি, শুধু অধূমপায়ীদের জন্য।",
+      "passageEn": "Ad A: Bright 2-room flat in Bornheim, 52 sqm, balcony, fitted kitchen, 3rd floor no elevator, 780 € warm, pets by agreement. Subway 3 min.\n\nAd B: Quiet 1-room flat near main station, 34 sqm, 1st floor with elevator, furnished, 650 € cold + 150 € utilities, available immediately, non-smokers only.",
+      "questions": [
+        {
+          "id": "l-a2-03-q1",
+          "type": "matching",
+          "promptBn": "শফিক একটি শিশু ও স্ত্রীকে নিয়ে থাকেন এবং আসবাবপত্র ছাড়া নিজের রান্নাঘরসহ বড় বাসা খুঁজছেন। কোনটি মানানসই?",
+          "promptEn": "Shafik lives with his spouse and needs 2 rooms + fitted kitchen (steps are fine). Which ad fits?",
+          "questionDe": "Welche Wohnung passt für eine Familie, die zwei Zimmer und eine Einbauküche braucht?",
+          "options": ["Anzeige A", "Anzeige B", "Keine der beiden"],
+          "correctAnswer": "Anzeige A",
+          "explanationBn": "বিজ্ঞাপন A-তে ২টি রুম ও Einbauküche আছে এবং ৭৮০ ইউরো বিলসহ (warm)।",
+          "explanationEn": "Ad A offers 2 rooms and a fitted kitchen."
+        },
+        {
+          "id": "l-a2-03-q2",
+          "type": "multiple_choice",
+          "promptBn": "বিজ্ঞাপন B-তে মোট মাসিক ভাড়া (Warmmiete) কত?",
+          "promptEn": "What is the total monthly warm rent for Ad B?",
+          "questionDe": "Wie hoch ist die Warmmiete bei Anzeige B?",
+          "options": ["800 Euro", "650 Euro", "150 Euro"],
+          "correctAnswer": "800 Euro",
+          "explanationBn": "৬৫০ ইউরো (kalt) + ১৫০ ইউরো (Nebenkosten) = ৮০০ ইউরো মোট।",
+          "explanationEn": "650 € cold rent + 150 € utilities = 800 € total."
+        }
+      ]
+    },
+    {
+      "id": "l-a2-04",
+      "level": "A2",
+      "genre": "text",
+      "titleDe": "Artikel: Ehrenamt im Sportverein",
+      "titleBn": "ছোট প্রবন্ধ: স্পোর্টস ক্লাবে স্বেচ্ছাসেবা",
+      "titleEn": "Short Article: Volunteering in Sports Clubs",
+      "passageTitleDe": "Warum so viele Deutsche im Verein sind",
+      "passageDe": "In Deutschland gibt es über 85.000 Sportvereine – vom kleinen Fußballclub im Dorf bis zum großen Schwimmverein in der Stadt. Viele Kinder lernen hier Teamgeist, und Erwachsene bleiben fit. Weil ein Verein nicht teuer ist, können fast alle mitmachen. Viele Mitglieder helfen am Wochenende freiwillig als Trainer oder backen Kuchen für Turniere.",
+      "passageBn": "জার্মানিতে ৮৫,০০০-এর বেশি স্পোর্টস ক্লাব আছে — গ্রামের ছোট ফুটবল ক্লাব থেকে শহরের বড় সাঁতার ক্লাব পর্যন্ত। অনেক শিশু এখানে দলগত মানসিকতা শেখে এবং বড়রা সুস্থ থাকেন। যেহেতু ক্লাবের ফি বেশি নয়, তাই প্রায় সবাই অংশ নিতে পারেন। অনেক সদস্য সপ্তাহান্তে স্বেচ্ছায় কোচ হিসেবে সাহায্য করেন বা টুর্নামেন্টের জন্য কেক বানান।",
+      "passageEn": "In Germany there are over 85,000 sports clubs – from small village football clubs to big city swim clubs. Many children learn team spirit here, and adults stay fit. Because a club is not expensive, almost everyone can join. Many members volunteer as coaches on weekends or bake cakes for tournaments.",
+      "questions": [
+        {
+          "id": "l-a2-04-q1",
+          "type": "richtig_falsch",
+          "promptBn": "প্রবন্ধ অনুযায়ী স্পোর্টস ক্লাবের সদস্যপদ অনেক ব্যয়বহুল।",
+          "promptEn": "According to the text, sports club membership is very expensive.",
+          "questionDe": "Nur sehr reiche Leute können sich einen Sportverein leisten.",
+          "options": ["Richtig", "Falsch"],
+          "correctAnswer": "Falsch",
+          "explanationBn": "লেখায় আছে: 'Weil ein Verein nicht teuer ist, können fast alle mitmachen.'",
+          "explanationEn": "The article says clubs are not expensive so almost anyone can join."
+        }
+      ]
+    },
+    {
+      "id": "l-a2-05",
+      "level": "A2",
+      "genre": "email",
+      "titleDe": "Einladung zum Abschiedsfest",
+      "titleBn": "বন্ধুর ইমেইল: বিদায় অনুষ্ঠানে দাওয়াত",
+      "titleEn": "Email: Invitation to Farewell Party",
+      "passageTitleDe": "Betreff: Mein Umzug nach Köln – Feier am Samstag!",
+      "passageDe": "Liebe Freunde, ich habe endlich meine Traumstelle in Köln bekommen! Bevor ich nächste Woche umziehe, möchte ich noch einmal mit euch feiern. Deshalb lade ich euch am Samstag ab 18:00 Uhr in meine alte Wohnung ein. Für Getränke und Grillgemüse sorge ich. Es wäre schön, wenn jemand einen Salat oder ein Dessert mitbringen könnte. Bitte schreibt mir bis Donnerstag kurz, ob ihr kommt. Liebe Grüße, euer Karim.",
+      "passageBn": "প্রিয় বন্ধুরা, আমি অবশেষে কোলনে আমার স্বপ্নের চাকরিটি পেয়েছি! আগামী সপ্তাহে বাসা বদলানোর আগে আমি তোমাদের সাথে আরেকবার উদযাপন করতে চাই। তাই শনিবার সন্ধ্যা ৬:০০টা থেকে আমার পুরোনো বাসায় তোমাদের আমন্ত্রণ জানাচ্ছি। পানীয় ও ভাজা সবজির ব্যবস্থা আমি করব। কেউ যদি একটি সালাদ বা মিষ্টি আনতে পারো খুব ভালো হয়। তোমরা আসবে কিনা দয়া করে বৃহস্পতিবারের মধ্যে ছোট করে লিখে জানিও। শুভেচ্ছাসহ, তোমাদের করিম।",
+      "passageEn": "Dear friends, I finally got my dream job in Cologne! Before moving next week I want to celebrate with you once more. I invite you on Saturday from 6 p.m. to my old flat. I will provide drinks and grilled vegetables. It would be nice if someone could bring a salad or dessert. Please write by Thursday if you can come. Best, Karim.",
+      "questions": [
+        {
+          "id": "l-a2-05-q1",
+          "type": "multiple_choice",
+          "promptBn": "করিম কেন পার্টির আয়োজন করছেন?",
+          "promptEn": "Why is Karim throwing a party?",
+          "questionDe": "Warum gibt Karim eine Feier?",
+          "options": ["Er zieht wegen eines neuen Jobs nach Köln um", "Er hat Geburtstag", "Er hat eine neue Wohnung gekauft"],
+          "correctAnswer": "Er zieht wegen eines neuen Jobs nach Köln um",
+          "explanationBn": "সে কোলনে নতুন চাকরি পেয়েছে এবং আগামী সপ্তাহে বাসা বদলে চলে যাচ্ছে।",
+          "explanationEn": "He got a new job in Cologne and is moving there next week."
+        }
+      ]
+    }
+  ],
+  "shadowing": [
+    {
+      "id": "sh-a2-01",
+      "level": "A2",
+      "topicBn": "Perfekt (অতীত কাল)",
+      "topicEn": "Perfekt past tense",
+      "sentenceDe": "Gestern habe ich meinen neuen Nachbarn geholfen und dann lange geschlafen.",
+      "meaningBn": "গতকাল আমি আমার নতুন প্রতিবেশীদের সাহায্য করেছি এবং তারপর দীর্ঘক্ষণ ঘুমিয়েছি।",
+      "meaningEn": "Yesterday I helped my new neighbors and then slept for a long time."
+    },
+    {
+      "id": "sh-a2-02",
+      "level": "A2",
+      "topicBn": "weil (কারণ বলা)",
+      "topicEn": "Subordinate clause with weil",
+      "sentenceDe": "Ich lerne jeden Abend zwanzig Minuten, weil ich mich sicher unterhalten möchte.",
+      "meaningBn": "আমি প্রতিদিন সন্ধ্যায় বিশ মিনিট শিখি, কারণ আমি আত্মবিশ্বাসের সাথে কথা বলতে চাই।",
+      "meaningEn": "I study twenty minutes every evening because I want to converse confidently."
+    },
+    {
+      "id": "sh-a2-03",
+      "level": "A2",
+      "topicBn": "Dativ (সহকর্মীকে সাহায্য)",
+      "topicEn": "Dative verbs",
+      "sentenceDe": "Könnten Sie mir bitte erklären, wie dieses Gerät funktioniert?",
+      "meaningBn": "আপনি কি দয়া করে আমাকে বুঝিয়ে দেবেন এই যন্ত্রটি কীভাবে কাজ করে?",
+      "meaningEn": "Could you please explain to me how this device works?"
+    },
+    {
+      "id": "sh-a2-04",
+      "level": "A2",
+      "topicBn": "Wechselpräposition (কোথায়? / কোথায় যাচ্ছে?)",
+      "topicEn": "Two-way prepositions",
+      "sentenceDe": "Ich lege die wichtige Rechnung auf den Schreibtisch neben dem Fenster.",
+      "meaningBn": "আমি গুরুত্বপূর্ণ বিলটি জানালার পাশের ডেস্কের ওপর রাখছি।",
+      "meaningEn": "I am placing the important bill onto the desk next to the window."
+    },
+    {
+      "id": "sh-a2-05",
+      "level": "A2",
+      "topicBn": "অসুস্থতার ছুটি",
+      "topicEn": "Calling in sick",
+      "sentenceDe": "Guten Morgen, ich habe leider starkes Fieber und kann heute nicht kommen.",
+      "meaningBn": "শুভ সকাল, দুর্ভাগ্যবশত আমার প্রবল জ্বর হয়েছে এবং আজ আসতে পারব না।",
+      "meaningEn": "Good morning, I unfortunately have a high fever and cannot come today."
+    },
+    {
+      "id": "sh-a2-06",
+      "level": "A2",
+      "topicBn": "তুলনা (Komparativ)",
+      "topicEn": "Comparative",
+      "sentenceDe": "Mit dem Schnellzug fahren wir deutlich schneller, aber das Ticket ist etwas teurer.",
+      "meaningBn": "দ্রুতগতির ট্রেনে আমরা স্পষ্টতই দ্রুত পৌঁছাই, তবে টিকিটের দাম একটু বেশি।",
+      "meaningEn": "By express train we travel clearly faster, though the ticket is a bit pricier."
+    },
+    {
+      "id": "sh-a2-07",
+      "level": "A2",
+      "topicBn": "Reflexiv (অভ্যাস)",
+      "topicEn": "Reflexive verbs",
+      "sentenceDe": "Am Sonntag erhole ich mich im Park und freue mich auf meine Familie.",
+      "meaningBn": "রবিবার আমি পার্কে বিশ্রাম নিই এবং পরিবারের সাথে সময় কাটানোর আনন্দে থাকি।",
+      "meaningEn": "On Sunday I relax in the park and look forward to my family."
+    },
+    {
+      "id": "sh-a2-08",
+      "level": "A2",
+      "topicBn": "অনুরোধ (Könnten Sie...)",
+      "topicEn": "Polite request",
+      "sentenceDe": "Es tut mir leid, könnten wir unseren Termin auf Freitag verschieben?",
+      "meaningBn": "আমি দুঃখিত, আমরা কি আমাদের অ্যাপয়েন্টমেন্টটি শুক্রবারে সরাতে পারি?",
+      "meaningEn": "I am sorry, could we reschedule our appointment to Friday?"
+    }
+  ],
+  "speakingCards": [
+    {
+      "id": "sp-a2-01",
+      "level": "A2",
+      "mode": "plan",
+      "titleDe": "Teil 3 Goethe A2: Gemeinsam etwas planen",
+      "titleBn": "একসাথে পরিকল্পনা করা: অসুস্থ সহকর্মীকে দেখতে যাওয়া",
+      "titleEn": "Plan Together: Visiting a Sick Colleague",
+      "situationBn": "আপনার এক সহকর্মী হাসপাতালে বা বাসায় অসুস্থ। আপনি এবং আপনার পরীক্ষার পার্টনার মিলে একটি সাক্ষাৎ ও ছোট উপহারের পরিকল্পনা করুন।",
+      "situationEn": "A colleague is ill at home. Plan together when to visit, how to get there, and what gift to bring.",
+      "promptsDe": [
+        "Wann besuchen wir ihn/sie?",
+        "Wie fahren wir dorthin?",
+        "Was bringen wir mit (Blumen, Obst, Karte)?",
+        "Wer informiert das Team?"
+      ],
+      "usefulPhrases": [
+        { "de": "Hast du am Samstagvormittag Zeit?", "bn": "শনিবার সকালে তোমার কি সময় আছে?", "en": "Do you have time Saturday morning?" },
+        { "de": "Ich schlage vor, dass wir zusammen fahren.", "bn": "আমি প্রস্তাব করছি আমরা একসাথে যাই।", "en": "I suggest that we go together." },
+        { "de": "Einverstanden! Dann kaufe ich den Obstkorb.", "bn": "রাজি! তাহলে আমি ফলের ঝুড়ি কিনব।", "en": "Agreed! Then I will buy the fruit basket." }
+      ],
+      "modelAnswerDe": "Hallo! Hast du am Samstag um elf Uhr Zeit? Ich schlage vor, wir besuchen unseren Kollegen Markus. Wir können mit der U-Bahn fahren. Ich bringe eine schöne Karte und Blumen mit – könntest du vielleicht frisches Obst besorgen? Super, dann treffen wir uns um zehn Uhr vierzig am Ausgang!",
+      "modelAnswerBn": "হ্যালো! শনিবার সকাল ১১টায় তোমার কি সময় আছে? আমি প্রস্তাব করছি আমরা আমাদের সহকর্মী মার্কাসকে দেখতে যাই। আমরা মেট্রোতে যেতে পারি। আমি একটি সুন্দর কার্ড ও ফুল নিয়ে আসব — তুমি কি তাজা ফল কিনতে পারবে? দারুণ, তাহলে ১০:৪০-এ গেটের সামনে দেখা হচ্ছে!",
+      "modelAnswerEn": "Hi! Do you have time Saturday at 11? I suggest we visit Markus. We can take the subway. I will bring a card and flowers – could you get fresh fruit? Great, let's meet at 10:40!"
+    },
+    {
+      "id": "sp-a2-02",
+      "level": "A2",
+      "mode": "introduce",
+      "titleDe": "Teil 1 Goethe A2: Über sich sprechen",
+      "titleBn": "নিজের শখ, দৈনন্দিন রুটিন ও সাপ্তাহিক ছুটি নিয়ে কথা বলা",
+      "titleEn": "Talk About Hobbies & Free Time",
+      "situationBn": "পরীক্ষায় ৪টি শব্দ-কার্ড থেকে ২-৩টি প্রশ্নের উত্তর দিন ও সঙ্গীকেও একটি প্রশ্ন করুন।",
+      "situationEn": "Answer prompts about free time, weekend, hobbies, and favorite food, then ask your partner.",
+      "promptsDe": ["Wochenende?", "Sport oder Musik?", "Lieblingsessen?", "Mit wem verbringen Sie Freizeit?"],
+      "usefulPhrases": [
+        { "de": "In meiner Freizeit koche ich sehr gern.", "bn": "অবসরে আমি খুব আনন্দের সাথে রান্না করি।", "en": "In my free time I really enjoy cooking." },
+        { "de": "Am Wochenende gehe ich oft spazieren.", "bn": "সপ্তাহান্তে আমি প্রায়ই হাঁটতে বের হই।", "en": "On weekends I often go for a walk." }
+      ],
+      "modelAnswerDe": "Am Wochenende schlafe ich zuerst aus und frühstücke gemütlich mit meiner Familie. Danach gehe ich gern im Park spazieren, weil ich die Natur liebe. Abends kochen wir oft Reis mit Fisch oder Gemüse. Was machst du am liebsten am Sonntag?",
+      "modelAnswerBn": "সপ্তাহান্তে আমি প্রথমে দেরি করে ঘুম থেকে উঠি ও পরিবারের সাথে আরামে নাশতা করি। তারপর পার্কে হাঁটতে যাই, কারণ আমি প্রকৃতি ভালোবাসি। সন্ধ্যায় আমরা প্রায়ই ভাত-মাছ বা সবজি রান্না করি। তুমি রবিবারে সবচেয়ে বেশি কী করতে ভালোবাসো?",
+      "modelAnswerEn": "On weekends I sleep in and have cozy breakfast with family. Then I walk in the park because I love nature. In the evening we often cook rice with fish or veggies. What do you enjoy most on Sunday?"
+    },
+    {
+      "id": "sp-a2-03",
+      "level": "A2",
+      "mode": "present",
+      "titleDe": "Teil 2 Goethe A2: Über die Arbeit erzählen",
+      "titleBn": "নিজের কাজ বা কোর্সের দৈনন্দিন অভিজ্ঞতা বর্ণনা",
+      "titleEn": "Speak About Your Job or Daily Studies",
+      "situationBn": "কার্ডে লেখা আছে: কাজ/পড়াশোনা, সহকর্মীরা, কাজের সময় এবং আপনার ভবিষ্যৎ পরিকল্পনা সম্পর্কে বলুন।",
+      "situationEn": "Speak for 1–2 minutes covering your work/studies, colleagues, schedule, and plans.",
+      "promptsDe": ["Beruf oder Kurs?", "Arbeitszeiten?", "Kollegen / Team?", "Pläne für die Zukunft?"],
+      "usefulPhrases": [
+        { "de": "Zurzeit arbeite ich als... / besuche ich einen Kurs.", "bn": "বর্তমানে আমি ... হিসেবে কাজ করি / কোর্স করছি।", "en": "Currently I work as... / attend a course." },
+        { "de": "Meine Kollegen sind sehr hilfsbereit.", "bn": "আমার সহকর্মীরা খুবই সাহায্যকারী।", "en": "My colleagues are very helpful." }
+      ],
+      "modelAnswerDe": "Ich arbeite seit einem Jahr in einem Technikbetrieb in Hamburg. Meine Arbeitszeit dauert von acht bis sechzehn Uhr dreißig. Das Team gefällt mir gut, weil alle geduldig erklären, wenn ich ein Wort nicht verstehe. Nächstes Jahr möchte ich eine Weiterbildung machen.",
+      "modelAnswerBn": "আমি এক বছর ধরে হামবুর্গের একটি টেকনিক্যাল কোম্পানিতে কাজ করছি। আমার কাজের সময় সকাল আটটা থেকে বিকেল সাড়ে চারটা পর্যন্ত। দলটি আমার খুব পছন্দ, কারণ আমি কোনো শব্দ না বুঝলে সবাই ধৈর্য ধরে বুঝিয়ে দেন। আগামী বছর আমি আরও প্রশিক্ষণ নিতে চাই।",
+      "modelAnswerEn": "I have worked in a tech company in Hamburg for a year. My hours run 8:00 to 16:30. I like the team because everyone explains patiently when I don't know a word. Next year I want to do further training."
+    },
+    {
+      "id": "sp-a2-04",
+      "level": "A2",
+      "mode": "request",
+      "titleDe": "Alltag auf dem Amt: Um Hilfe bitten",
+      "titleBn": "সরকারি অফিসে ভদ্রভাবে কোনো কাগজের ব্যাখ্যা চাওয়া",
+      "titleEn": "Ask Politely at a Government Office",
+      "situationBn": "আপনি একটি চিঠি বুঝতে পারছেন না। কর্মকর্তাকে ভদ্রভাবে ধীরে বুঝিয়ে বলার অনুরোধ করুন।",
+      "situationEn": "You did not understand a letter from the Jobcenter/Amt. Politely ask for clarification.",
+      "promptsDe": ["Höflich grüßen", "Problem erklären", "Nach Frist fragen", "Sich bedanken"],
+      "usefulPhrases": [
+        { "de": "Entschuldigung, ich habe diesen Satz nicht verstanden.", "bn": "মাফ করবেন, আমি এই বাক্যটি বুঝতে পারিনি।", "en": "Excuse me, I did not understand this sentence." },
+        { "de": "Bis wann muss ich die Unterlagen abgeben?", "bn": "কবে নাগাদ আমাকে কাগজপত্র জমা দিতে হবে?", "en": "By when do I have to hand in the documents?" }
+      ],
+      "modelAnswerDe": "Guten Tag! Entschuldigung, ich habe gestern diesen Brief bekommen, aber ich bin nicht sicher, welches Formular Sie genau brauchen. Könnten Sie mir das bitte kurz aufschreiben? Und bis wann muss ich alles abgeben? Vielen Dank für Ihre Geduld!",
+      "modelAnswerBn": "শুভ দিন! ক্ষমা করবেন, আমি গতকাল এই চিঠিটি পেয়েছি, কিন্তু আমি নিশ্চিত নই আপনাদের ঠিক কোন ফর্মটি দরকার। আপনি কি দয়া করে এটি আমাকে সংক্ষেপে লিখে দেবেন? আর কবের মধ্যে সব জমা দিতে হবে? আপনার ধৈর্যের জন্য অনেক ধন্যবাদ!",
+      "modelAnswerEn": "Good day! Excuse me, I got this letter yesterday, yet I am unsure which exact form you need. Could you please write that down briefly? And by when must I submit everything? Thank you for your patience!"
+    },
+    {
+      "id": "sp-a2-05",
+      "level": "A2",
+      "mode": "plan",
+      "titleDe": "Reise zusammen planen (A2 DTZ)",
+      "titleBn": "ছুটিতে একসাথে কোথাও ভ্রমণের পরিকল্পনা",
+      "titleEn": "Planning a Trip Together",
+      "situationBn": "আপনার বন্ধুর সাথে সামনের ছুটিতে একটি দিনের ট্রিপ বা ভ্রমণের তারিখ, যাতায়াত ও খরচ ঠিক করুন।",
+      "situationEn": "Decide destination, transport, departure time, and food with your partner.",
+      "promptsDe": ["Wohin fahren?", "Welcher Tag?", "Zug oder Auto?", "Essen und Trinken?"],
+      "usefulPhrases": [
+        { "de": "Wollen wir ans Meer oder in die Berge fahren?", "bn": "আমরা কি সমুদ্রে নাকি পাহাড়ে যাব?", "en": "Shall we go to the sea or the mountains?" },
+        { "de": "Das klingt super, ich bin einverstanden!", "bn": "দারুণ শোনাচ্ছে, আমি একমত!", "en": "Sounds great, I agree!" }
+      ],
+      "modelAnswerDe": "Wie wäre es, wenn wir am nächsten Samstag nach Lübeck fahren? Mit dem Regionalzug fahren wir nur eine Stunde und zahlen mit dem Ticket nichts extra. Um neun Uhr am Bahnhof finde ich ideal. Ich bringe Tee in einer Thermoskanne mit – bringst du etwas Kuchen?",
+      "modelAnswerBn": "আগামী শনিবার লুবেক গেলে কেমন হয়? আঞ্চলিক ট্রেনে মাত্র এক ঘণ্টা লাগে আর আমাদের টিকিটে কোনো বাড়তি খরচও হবে না। সকাল নয়টায় স্টেশনে দেখা করলে আদর্শ হবে। আমি থার্মোফ্লাস্কে চা নিয়ে আসব — তুমি কি কিছু কেক আনবে?",
+      "modelAnswerEn": "How about going to Lübeck next Saturday? On the regional train it takes just one hour and costs nothing extra with our ticket. Nine o'clock at the station is ideal. I'll bring tea in a thermos – will you bring some cake?"
+    }
+  ],
+  "schreiben": [
+    {
+      "id": "sc-a2-01",
+      "level": "A2",
+      "register": "informal",
+      "titleDe": "Goethe A2 Teil 1: Verspätung bei der Verabredung",
+      "titleBn": "বন্ধুকে SMS/ইমেইল: ট্রেন দেরি, তাই দেখা করতে দেরি হবে",
+      "titleEn": "Informal Message: Running Late for Meetup",
+      "situationBn": "আপনি আপনার বন্ধু লুকাসের সাথে আজ বিকেলে দেখা করার কথা ছিল, কিন্তু আপনার ট্রেন ৩০ মিনিট দেরি। কমপক্ষে ৩০-৪০ শব্দে ৩টি পয়েন্ট লিখুন।",
+      "situationEn": "Write a short message (30–40+ words) to your friend Lukas because your train is 30 minutes delayed.",
+      "situationDe": "Sie möchten sich um 16 Uhr mit Ihrem Freund Lukas treffen. Ihr Zug hat aber Verspätung. Schreiben Sie eine Nachricht.",
+      "leitpunkte": [
+        { "de": "Warum schreiben Sie?", "bn": "১. কেন লিখছেন (দুঃখপ্রকাশ ও দেরির কথা)?", "en": "Why you are writing", "keywords": ["tut mir leid", "später", "verspätung", "zug"] },
+        { "de": "Wann kommen Sie an?", "bn": "২. আপনি কখন পৌঁছাবেন?", "en": "When you will arrive", "keywords": ["komme", "uhr", "16", "halbe stunde"] },
+        { "de": "Was schlagen Sie vor?", "bn": "৩. তখন কী করার প্রস্তাব দিচ্ছেন (ক্যাফেতে অপেক্ষা বা সময় বদল)?", "en": "What you suggest", "keywords": ["café", "warten", "treffen", "passts"] }
+      ],
+      "minWords": 30,
+      "templateDe": "Lieber Lukas,\nes tut mir sehr leid, aber ...\nMein Zug hat leider ... Deshalb komme ich erst um ...\nWollen wir uns vielleicht direkt ... treffen?\nBis gleich,\n[Dein Name]",
+      "usefulPhrases": [
+        { "de": "Es tut mir wirklich leid!", "bn": "আমি সত্যিই খুব দুঃখিত!", "en": "I am really sorry!" },
+        { "de": "Mein Zug hat leider 30 Minuten Verspätung.", "bn": "আমার ট্রেন দুর্ভাগ্যবশত ৩০ মিনিট দেরিতে আছে।", "en": "My train is unfortunately 30 minutes delayed." },
+        { "de": "Könntest du im Café schon mal warten?", "bn": "তুমি কি একটু ক্যাফেতে অপেক্ষা করতে পারবে?", "en": "Could you wait at the café?" }
+      ],
+      "modelLetterDe": "Lieber Lukas,\nes tut mir sehr leid, aber ich schaffe es leider nicht pünktlich um 16 Uhr. Mein Regionalzug hat wegen einer Störung 30 Minuten Verspätung. Deshalb komme ich erst um 16:30 Uhr am Hauptbahnhof an. Könntest du schon im Café neben dem Ausgang auf mich warten? Ich lade dich als Dank auf einen Kaffee ein!\nBis gleich,\nArif"
+    },
+    {
+      "id": "sc-a2-02",
+      "level": "A2",
+      "register": "formal",
+      "titleDe": "Goethe A2 Teil 2: Entschuldigung an den Deutschkurs",
+      "titleBn": "আনুষ্ঠানিক ইমেইল: অসুস্থতার কারণে ভাষার ক্লাসে অনুপস্থিতি",
+      "titleEn": "Formal Email: Absent From German Class",
+      "situationBn": "আপনার ঠান্ডা লেগেছে এবং আগামী দুই দিন কোর্সে আসতে পারবেন না। শিক্ষিকা ফ্রাউ ভেবারকে আনুষ্ঠানিক ইমেইল লিখুন।",
+      "situationEn": "Write a formal email (40+ words) to your teacher Frau Weber explaining your illness and asking for homework.",
+      "situationDe": "Sie sind erkältet und können zwei Tage nicht zum Kurs kommen. Schreiben Sie Ihrer Lehrerin Frau Weber.",
+      "leitpunkte": [
+        { "de": "Warum können Sie nicht kommen?", "bn": "১. কেন আসতে পারবেন না?", "en": "Why you cannot attend", "keywords": ["krank", "erkältung", "fieber", "leider"] },
+        { "de": "Wie lange fehlen Sie?", "bn": "২. কতদিন অনুপস্থিত থাকবেন?", "en": "How long you will be absent", "keywords": ["zwei tage", "donnerstag", "wieder"] },
+        { "de": "Nach Hausaufgaben fragen", "bn": "৩. বাড়ির কাজের (Hausaufgaben) কথা জিজ্ঞাসা করুন", "en": "Ask for homework", "keywords": ["hausaufgaben", "üben", "schicken"] }
+      ],
+      "minWords": 35,
+      "templateDe": "Sehr geehrte Frau Weber,\nich schreibe Ihnen, weil ...\nIch habe leider ... Deshalb kann ich ... nicht am Kurs teilnehmen.\nAb ... bin ich hoffentlich wieder gesund.\nKönnten Sie mir bitte die Hausaufgaben schicken?\nMit freundlichen Grüßen\n[Vorname Nachname]",
+      "usefulPhrases": [
+        { "de": "Sehr geehrte Frau Weber,", "bn": "সম্মানিত ফ্রাউ ভেবার,", "en": "Dear Ms. Weber," },
+        { "de": "Ich liege mit Fieber im Bett.", "bn": "আমি জ্বর নিয়ে বিছানায় আছি।", "en": "I am in bed with a fever." },
+        { "de": "Vielen Dank im Voraus!", "bn": "অগ্রিম ধন্যবাদ!", "en": "Thank you in advance!" }
+      ],
+      "modelLetterDe": "Sehr geehrte Frau Weber,\nich muss mich leider für heute und morgen krankmelden. Ich habe eine starke Erkältung mit Fieber und war heute beim Arzt. Deshalb kann ich am Dienstag und Mittwoch nicht am Deutschkurs teilnehmen. Am Freitag komme ich hoffentlich wieder gesund in den Unterricht. Könnten Sie mir bitte die Hausaufgaben per E-Mail schicken, damit ich zu Hause etwas üben kann?\nVielen Dank und mit freundlichen Grüßen\nNadia Rahman"
+    },
+    {
+      "id": "sc-a2-03",
+      "level": "A2",
+      "register": "formal",
+      "titleDe": "Schreiben A2: Termin beim Zahnarzt verschieben",
+      "titleBn": "আনুষ্ঠানিক চিঠি: ডাক্তারের অ্যাপয়েন্টমেন্ট পরিবর্তন",
+      "titleEn": "Formal Email: Reschedule Doctor's Appointment",
+      "situationBn": "বৃহস্পতিবার সকাল ১০টায় আপনার ডেন্টাল অ্যাপয়েন্টমেন্ট ছিল, কিন্তু অফিসে জরুরি মিটিং পড়েছে। সময় বদলানোর জন্য ইমেইল লিখুন।",
+      "situationEn": "Ask the dental clinic to move your Thursday 10 a.m. appointment to next week afternoon.",
+      "situationDe": "Sie haben am Donnerstag einen Termin bei Dr. Klein, müssen aber arbeiten. Bitten Sie um einen neuen Termin.",
+      "leitpunkte": [
+        { "de": "Welchen Termin hatten Sie?", "bn": "১. আপনার আগের তারিখ ও সময় কী ছিল?", "en": "Which appointment you had", "keywords": ["donnerstag", "10 uhr", "termin"] },
+        { "de": "Warum müssen Sie absagen?", "bn": "২. কেন আসতে পারবেন না?", "en": "Why you must reschedule", "keywords": ["arbeit", "leider", "meeting"] },
+        { "de": "Neuer Terminwunsch", "bn": "৩. নতুন কোন দিন বা সময় আপনার সুবিধা?", "en": "New preferred time", "keywords": ["nächste woche", "nachmittag", "ab 16"] }
+      ],
+      "minWords": 35,
+      "templateDe": "Sehr geehrte Damen und Herren,\nich hatte am ... einen Termin bei Ihnen.\nLeider muss ich ..., weil ...\nHätten Sie nächste Woche ab ... einen freien Termin für mich?\nMit freundlichen Grüßen\n[Vorname Nachname]",
+      "usefulPhrases": [
+        { "de": "Es ist mir ein wichtiger Arbeitstermin dazwischengekommen.", "bn": "আমার কাজের একটি জরুরি মিটিং পড়ে গেছে।", "en": "An important work meeting came up." },
+        { "de": "Am besten passt es mir nach 16 Uhr.", "bn": "বিকেল ৪টার পর আমার জন্য সবচেয়ে সুবিধা।", "en": "After 4 p.m. suits me best." }
+      ],
+      "modelLetterDe": "Sehr geehrte Damen und Herren,\nich habe am Donnerstag um 10:00 Uhr einen Termin in Ihrer Praxis. Leider kann ich diesen Termin nicht wahrnehmen, weil ich plötzlich einen wichtigen Termin bei der Arbeit habe. Deshalb möchte ich Sie bitten, den Termin auf nächste Woche zu verschieben. Dienstags oder donnerstags nach 16:00 Uhr passt es mir sehr gut. Bitte geben Sie mir kurz Bescheid.\nMit freundlichen Grüßen\nSajid Hasan"
+    },
+    {
+      "id": "sc-a2-04",
+      "level": "A2",
+      "register": "informal",
+      "titleDe": "Einladung zum Kochen",
+      "titleBn": "বান্ধবীকে বাসায় বাংলা খাবার খাওয়ার দাওয়াত",
+      "titleEn": "Informal Invite: Dinner at Your Place",
+      "situationBn": "আপনার জার্মান বান্ধবী আনাকে শুক্রবার সন্ধ্যায় আপনার বাসায় রাতের খাবারের দাওয়াত দিন।",
+      "situationEn": "Invite your friend Anna for dinner on Friday evening and mention the time, food, and how to get there.",
+      "situationDe": "Laden Sie Ihre Freundin Anna zum Abendessen am Freitag ein.",
+      "leitpunkte": [
+        { "de": "Wann und wo treffen?", "bn": "১. কবে, কয়টায় ও কোথায় দেখা হবে?", "en": "When and where", "keywords": ["freitag", "19", "wohnung", "uhr"] },
+        { "de": "Was kochen Sie?", "bn": "২. আপনি কী রান্না করছেন?", "en": "What you will cook", "keywords": ["koche", "reis", "curry", "tee"] },
+        { "de": "Was soll sie mitbringen (oder nicht)?", "bn": "৩. তাকে কিছু আনতে হবে কি?", "en": "What she should bring", "keywords": ["nichts", "mitbringen", "gute laune"] }
+      ],
+      "minWords": 35,
+      "templateDe": "Liebe Anna,\nich möchte dich herzlich am ... zum Essen einladen!\nIch koche ...\nDu brauchst nichts mitzubringen, nur ...\nSag mir bitte Bescheid, ob es klappt!\nLiebe Grüße\n[Dein Name]",
+      "usefulPhrases": [
+        { "de": "Ich möchte etwas Traditionelles aus meiner Heimat kochen.", "bn": "আমি আমার দেশের ঐতিহ্যবাহী কিছু রান্না করতে চাই।", "en": "I want to cook something traditional from home." },
+        { "de": "Du musst nichts mitbringen!", "bn": "তোমাকে কিছুই আনতে হবে না!", "en": "You do not have to bring anything!" }
+      ],
+      "modelLetterDe": "Liebe Anna,\nwie geht es dir? Am Freitag habe ich endlich frei und möchte dich herzlich um 19:00 Uhr zum Abendessen zu mir einladen! Ich koche ein mildes Gemüsekurry mit Reis und danach gibt es gewürzten Tee. Du brauchst gar nichts mitzubringen – komm einfach mit guter Laune vorbei. Meine Adresse kennst du ja noch. Passt dir der Freitag?\nLiebe Grüße\nMita"
+    }
+  ]
+}
