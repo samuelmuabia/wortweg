@@ -269,3 +269,23 @@ describe('Mock Exam Evaluation & Cloud Sync Merge', () => {
     expect(restored.xp).toBe(260);
   });
 });
+
+import { hasBuiltInCloudConfig, resolveFirebaseConfig } from '../services/cloudSync';
+
+describe('cloud config resolution', () => {
+  it('reports no built-in config when nothing is baked into the build', () => {
+    expect(hasBuiltInCloudConfig()).toBe(false);
+  });
+
+  it('prefers a valid config pasted in Settings', () => {
+    const cfg = resolveFirebaseConfig({
+      firebaseConfigJson: JSON.stringify({
+        apiKey: 'k',
+        authDomain: 'a.firebaseapp.com',
+        projectId: 'p',
+        appId: 'id',
+      }),
+    } as never);
+    expect(cfg?.projectId).toBe('p');
+  });
+});

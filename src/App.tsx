@@ -202,7 +202,7 @@ export function App() {
         <div className="brand-mark">
           <Compass size={22} />
           <span>Wortweg</span>
-          <span className="article-badge article-das" style={{ fontSize: '0.72rem' }}>
+          <span className="article-badge article-das brand-level">
             {settings.startLevel} • A1–B1
           </span>
         </div>
@@ -218,7 +218,7 @@ export function App() {
             aria-label="Open AI Mode"
           >
             <Sparkles size={14} />
-            <span>AI</span>
+            <span className="pill-label">AI</span>
           </button>
           <button
             type="button"
@@ -245,16 +245,16 @@ export function App() {
           </button>
           <button
             type="button"
-            className="pill-btn"
+            className="pill-btn top-extra"
             onClick={() => updateSettings({ language: lang === 'bn' ? 'en' : 'bn' })}
             aria-label="Toggle language"
           >
             <Globe2 size={15} />
-            {lang === 'bn' ? 'EN' : 'বাংলা'}
+            <span className="pill-label">{lang === 'bn' ? 'EN' : 'বাংলা'}</span>
           </button>
           <button
             type="button"
-            className="pill-btn"
+            className="pill-btn top-extra"
             onClick={() => updateSettings({ theme: settings.theme === 'light' ? 'dark' : 'light' })}
             aria-label="Toggle theme"
           >

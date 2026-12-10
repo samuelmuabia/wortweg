@@ -101,3 +101,14 @@ npx cap sync android
 cd android && ./gradlew assembleDebug
 ```
 The output APK will be at `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+## Google sign-in without manual setup
+
+Firebase web config is public by design, so you can bake it into the app once:
+
+1. Create a Firebase project, enable Authentication > Google, and add a Web app.
+2. Paste the web app config into `src/config/cloud.public.json` (`firebase` object) and set `googleWebClientId`.
+   Alternatively add repository variables or secrets named `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID` and `VITE_GOOGLE_WEB_CLIENT_ID`.
+3. Push. The Settings screen then shows only the "Sign in with Google" button.
+
+The APK build now keeps one debug keystore between runs (cache, or the `ANDROID_DEBUG_KEYSTORE_BASE64` secret) and prints its SHA-1 in the build log. Add that SHA-1 to your Firebase Android app once, otherwise Google sign-in on the phone fails.

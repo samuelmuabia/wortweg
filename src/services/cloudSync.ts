@@ -21,6 +21,8 @@ import type {
   UserSettings,
 } from '../types/progress';
 
+import cloudPublic from '../config/cloud.public.json';
+
 export interface FirebaseRuntimeConfig {
   apiKey: string;
   authDomain: string;
@@ -76,13 +78,43 @@ export function resolveFirebaseConfig(settings: UserSettings): FirebaseRuntimeCo
       return null;
     }
   }
-  return getEnvFirebaseConfig();
+  return getBuiltInFirebaseConfig();
+}
+
+function getPublicFirebaseConfig(): FirebaseRuntimeConfig | null {
+  const f = (cloudPublic as { firebase?: Partial<FirebaseRuntimeConfig> | null }).firebase;
+  if (f && f.apiKey && f.authDomain && f.projectId && f.appId) {
+    return {
+      apiKey: f.apiKey,
+      authDomain: f.authDomain,
+      projectId: f.projectId,
+      appId: f.appId,
+      storageBucket: f.storageBucket,
+      messagingSenderId: f.messagingSenderId,
+    };
+  }
+  return null;
+}
+
+function getBuiltInFirebaseConfig(): FirebaseRuntimeConfig | null {
+  return getEnvFirebaseConfig() ?? getPublicFirebaseConfig();
+}
+
+function getBuiltInGoogleClientId(): string {
+  return (
+    ((import.meta.env.VITE_GOOGLE_WEB_CLIENT_ID as string | undefined)?.trim() ?? '') ||
+    ((cloudPublic as { googleWebClientId?: string }).googleWebClientId?.trim() ?? '')
+  );
+}
+
+/** True when the app was built with Firebase + Google client config, so users need no manual setup. */
+export function hasBuiltInCloudConfig(): boolean {
+  return Boolean(getBuiltInFirebaseConfig() && getBuiltInGoogleClientId());
 }
 
 export function resolveGoogleWebClientId(settings: UserSettings): string {
   return (
-    settings.googleWebClientId?.trim() ||
-    ((import.meta.env.VITE_GOOGLE_WEB_CLIENT_ID as string | undefined)?.trim() ?? '')
+    settings.googleWebClientId?.trim() || getBuiltInGoogleClientId()
   );
 }
 

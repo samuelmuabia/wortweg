@@ -53,11 +53,11 @@ jobs:
 
       - name: Build production web bundle
         env:
-          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
-          VITE_GOOGLE_WEB_CLIENT_ID: ${{ secrets.VITE_GOOGLE_WEB_CLIENT_ID }}
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY || vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN || vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID || vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID || vars.VITE_FIREBASE_APP_ID }}
+          VITE_GOOGLE_WEB_CLIENT_ID: ${{ secrets.VITE_GOOGLE_WEB_CLIENT_ID || vars.VITE_GOOGLE_WEB_CLIENT_ID }}
         run: npm run build
 
       - name: Sync Capacitor Android project
@@ -65,10 +65,22 @@ jobs:
           npx cap sync android
           grep -q "socialLogin.facebook.include" android/gradle.properties || echo "socialLogin.facebook.include=false" >> android/gradle.properties
 
-      - name: Ensure debug signing keystore exists
+      - name: Restore saved debug keystore
+        id: keystore-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: wortweg-debug-keystore-v1
+
+      - name: Ensure a stable debug signing keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
         run: |
           mkdir -p ~/.android
-          if [ ! -f ~/.android/debug.keystore ]; then
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+            echo "Using keystore from ANDROID_DEBUG_KEYSTORE_BASE64 secret"
+          elif [ ! -f ~/.android/debug.keystore ]; then
             keytool -genkey -v \
               -keystore ~/.android/debug.keystore \
               -storepass android \
@@ -79,6 +91,8 @@ jobs:
               -validity 10000 \
               -dname "CN=Android Debug,O=Wortweg,C=DE"
           fi
+          echo "Register this SHA-1 in Firebase (Project settings > Your apps > Android) for Google sign-in:"
+          keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | grep -E "SHA1|SHA-1" || true
 
       - name: Build signed-debug APK with Gradle
         run: |

@@ -1,0 +1,5 @@
+{
+  "_note": "Firebase web config is public by design. Paste your values here once (see README) and Google sign-in works for everyone who installs the app, with no setup in Settings.",
+  "firebase": null,
+  "googleWebClientId": ""
+}

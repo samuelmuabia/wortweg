@@ -24,6 +24,7 @@ import { DEFAULT_GEMINI_MODEL } from '../ai/keyStore';
 import {
   getCurrentGoogleUser,
   parseAndMergeBackup,
+  hasBuiltInCloudConfig,
   resolveFirebaseConfig,
   serializeBackupEnvelope,
   signInWithGoogleAndSync,
@@ -74,6 +75,7 @@ export function SettingsScreen({
   const [showCloudSetup, setShowCloudSetup] = useState(false);
 
   const hasFirebaseConfig = Boolean(resolveFirebaseConfig(settings));
+  const builtInCloud = hasBuiltInCloudConfig();
 
   useEffect(() => {
     const unsub = subscribeGoogleAuth(settings, (user) => {
@@ -326,14 +328,16 @@ export function SettingsScreen({
               )}
             </strong>
           </div>
-          <button
-            type="button"
-            className="pill-btn"
-            onClick={() => setShowCloudSetup((s) => !s)}
-          >
-            <Settings2 size={14} />
-            {t(lang, 'কনফিগ', 'Setup')}
-          </button>
+          {!builtInCloud && (
+            <button
+              type="button"
+              className="pill-btn"
+              onClick={() => setShowCloudSetup((s) => !s)}
+            >
+              <Settings2 size={14} />
+              {t(lang, 'কনফিগ', 'Setup')}
+            </button>
+          )}
         </div>
 
         <p className="muted" style={{ margin: 0, fontSize: '0.86rem' }}>
@@ -409,8 +413,15 @@ export function SettingsScreen({
           </label>
         </div>
 
-        {showCloudSetup && (
+        {showCloudSetup && !builtInCloud && (
           <div className="dialogue-bubble stack-sm">
+            <ol style={{ margin: 0, paddingLeft: '1.2rem', fontSize: '0.84rem', lineHeight: 1.6 }}>
+              <li>{t(lang, 'console.firebase.google.com এ একটা প্রজেক্ট খুলুন (ফ্রি)।', 'Create a free project at console.firebase.google.com.')}</li>
+              <li>{t(lang, 'Authentication → Sign-in method → Google চালু করুন।', 'Authentication → Sign-in method → enable Google.')}</li>
+              <li>{t(lang, 'Project settings থেকে Web app যোগ করে config কপি করুন এবং নিচের ঘরে বসান।', 'Add a Web app in Project settings, copy its config and paste it below.')}</li>
+              <li>{t(lang, 'Google Web Client ID নিচের দ্বিতীয় ঘরে বসান।', 'Paste the Google Web Client ID in the second box.')}</li>
+              <li>{t(lang, 'একবারই করতে হবে। চাইলে README অনুযায়ী repo-তে বসিয়ে দিলে আর কখনো লাগবে না।', 'Do this once. Put it in the repo as the README explains and you never need it again.')}</li>
+            </ol>
             <strong style={{ fontSize: '0.86rem' }}>
               {t(
                 lang,
