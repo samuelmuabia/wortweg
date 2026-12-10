@@ -1,5 +1,12 @@
 {
   "_note": "Firebase web config is public by design. Paste your values here once (see README) and Google sign-in works for everyone who installs the app, with no setup in Settings.",
-  "firebase": null,
+  "firebase": {
+    "apiKey": "AIzaSyDgr1NwgQ3ahcmjW0JlakXRJpGHy7oP6AQ",
+    "authDomain": "wortweg-85449.firebaseapp.com",
+    "projectId": "wortweg-85449",
+    "storageBucket": "wortweg-85449.firebasestorage.app",
+    "messagingSenderId": "1013934692365",
+    "appId": "1:1013934692365:web:86504bd3347633475cdd44"
+  },
   "googleWebClientId": ""
 }
