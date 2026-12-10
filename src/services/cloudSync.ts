@@ -1,12 +1,14 @@
-import { Capacitor } from '@capacitor/core';
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { SocialLogin } from '@capgo/capacitor-social-login';
 import { getApp, getApps, initializeApp, type FirebaseApp } from 'firebase/app';
 import {
   getAuth,
+  getRedirectResult,
   GoogleAuthProvider,
   onAuthStateChanged,
   signInWithCredential,
   signInWithPopup,
+  signInWithRedirect,
   signOut as firebaseSignOut,
   type User,
 } from 'firebase/auth';
@@ -44,8 +46,142 @@ export interface CloudSyncOutcome {
   user?: CloudUserSummary | null;
   mergedProgress?: UserProgressState;
   syncedAt?: number;
+  errorCode?: string;
+  signingInfo?: AndroidSigningInfo | null;
   messageBn: string;
   messageEn: string;
+}
+
+export const DEFAULT_DEBUG_PACKAGE_NAME = 'com.wortweg.app';
+export const DEFAULT_DEBUG_SHA1 =
+  '13:1B:18:55:5F:4B:67:21:EE:62:60:7E:2D:88:50:F9:10:34:2B:62';
+
+export interface AndroidSigningInfo {
+  packageName: string;
+  sha1: string | null;
+  sha256: string | null;
+}
+
+interface AppSigningPlugin {
+  getSigningInfo(): Promise<AndroidSigningInfo>;
+}
+
+const AppSigning = registerPlugin<AppSigningPlugin>('AppSigning');
+
+export async function getAndroidSigningInfo(): Promise<AndroidSigningInfo> {
+  if (!Capacitor.isNativePlatform()) {
+    return {
+      packageName: DEFAULT_DEBUG_PACKAGE_NAME,
+      sha1: null,
+      sha256: null,
+    };
+  }
+  try {
+    const res = await AppSigning.getSigningInfo();
+    return {
+      packageName: res.packageName || DEFAULT_DEBUG_PACKAGE_NAME,
+      sha1: res.sha1 || null,
+      sha256: res.sha256 || null,
+    };
+  } catch {
+    return {
+      packageName: DEFAULT_DEBUG_PACKAGE_NAME,
+      sha1: null,
+      sha256: null,
+    };
+  }
+}
+
+export function diagnoseGoogleSignInError(
+  rawMessage: string,
+  signing?: AndroidSigningInfo | null
+): { code: string; messageBn: string; messageEn: string } {
+  const pkg = signing?.packageName || DEFAULT_DEBUG_PACKAGE_NAME;
+  const sha1 = signing?.sha1 || DEFAULT_DEBUG_SHA1;
+
+  if (/28444|28404|developer console|(?:\b|\[)10(?:\]|:)/i.test(rawMessage)) {
+    return {
+      code: 'android_sha1_mismatch',
+      messageBn: `Firebase Console-এ Android অ্যাপ (${pkg}) এবং APK SHA-1 (${sha1}) যোগ করা নেই। Firebase Project Settings → Your apps → Android যোগ করুন অথবা নিচের নির্দেশনা দেখুন।`,
+      messageEn: `Android app (${pkg}) and APK SHA-1 (${sha1}) are not registered in Firebase Console (Error 28444/10). Add them under Firebase Project Settings → Your apps.`,
+    };
+  }
+
+  if (/\[16\]|account reauth failed/i.test(rawMessage)) {
+    return {
+      code: 'reauth_failed',
+      messageBn:
+        'গুগল অ্যাকাউন্ট রি-অথেনটিকেশন ব্যর্থ হয়েছে ([16])। Google Cloud → OAuth consent screen "External" আছে কিনা এবং আপনার Gmail "Test users"-এ আছে কিনা দেখুন।',
+      messageEn:
+        'Google account reauth failed ([16]). Verify your OAuth consent screen is External and your Gmail is listed under Test users if in Testing mode.',
+    };
+  }
+
+  if (/NoCredentialException|No credentials available/i.test(rawMessage)) {
+    return {
+      code: 'no_credential',
+      messageBn:
+        'ফোনে সক্রিয় Google অ্যাকাউন্ট বা Credential পাওয়া যায়নি। ফোনের Settings → Google-এ অ্যাকাউন্ট যোগ করে এবং Google Play Services আপডেট করে আবার চেষ্টা করুন।',
+      messageEn:
+        'No Google credentials available on this device. Make sure a Google account is signed in under Android Settings and Google Play Services is updated.',
+    };
+  }
+
+  if (/USER_CANCELLED|popup-closed-by-user|cancelled|canceled/i.test(rawMessage)) {
+    return {
+      code: 'cancelled',
+      messageBn:
+        'গুগল সাইন-ইন বাতিল হয়েছে। (অ্যাকাউন্ট বেছে নেওয়ার পরপরই বন্ধ হয়ে গেলে Firebase Console-এ SHA-1 যোগ করা আছে কিনা দেখুন।)',
+      messageEn:
+        'Google Sign-In was cancelled. (If it closed immediately after picking an account on Android, verify your SHA-1 fingerprint is added in Firebase Console.)',
+    };
+  }
+
+  if (/operation-not-allowed/i.test(rawMessage)) {
+    return {
+      code: 'provider_disabled',
+      messageBn:
+        'Firebase Console → Authentication → Sign-in method-এ Google চালু করা নেই।',
+      messageEn:
+        'Google Sign-In is disabled in Firebase Console → Authentication → Sign-in method.',
+    };
+  }
+
+  if (/unauthorized-domain/i.test(rawMessage)) {
+    return {
+      code: 'unauthorized_domain',
+      messageBn:
+        'এই ওয়েব ডোমেইনটি Firebase Console → Authentication → Settings → Authorized domains-এ যোগ করা নেই।',
+      messageEn:
+        'This web domain is not listed under Firebase Authentication → Settings → Authorized domains.',
+    };
+  }
+
+  if (/permission-denied|Missing or insufficient permissions/i.test(rawMessage)) {
+    return {
+      code: 'firestore_permission',
+      messageBn:
+        'গুগল লগইন হয়েছে, কিন্তু Firestore ডাটাবেসের অনুমতি (Rules) ব্লক করেছে। Firebase → Firestore Database চালু করে নিচের Rules দিন।',
+      messageEn:
+        'Google sign-in succeeded, but Cloud Firestore blocked access (permission-denied). Enable Firestore Database and set the user Rules shown below.',
+    };
+  }
+
+  if (/network-request-failed|timed out|timeout|offline|failed to fetch/i.test(rawMessage)) {
+    return {
+      code: 'network',
+      messageBn:
+        'নেটওয়ার্ক সমস্যার কারণে গুগল সাইন-ইন সম্পন্ন হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।',
+      messageEn:
+        'Network error or timeout during Google Sign-In. Check your internet connection and retry.',
+    };
+  }
+
+  return {
+    code: 'unknown',
+    messageBn: `লগইন বা সিঙ্ক ব্যর্থ হয়েছে: ${rawMessage}`,
+    messageEn: `Sign-in or sync failed: ${rawMessage}`,
+  };
 }
 
 function getEnvFirebaseConfig(): FirebaseRuntimeConfig | null {
@@ -258,6 +394,7 @@ export function subscribeGoogleAuth(
   try {
     const app = getOrCreateFirebaseApp(cfg);
     const auth = getAuth(app);
+    void getRedirectResult(auth).catch(() => {});
     return onAuthStateChanged(auth, (u) => {
       onChange(u ? toSummary(u) : null);
     });
@@ -275,12 +412,16 @@ export async function signInWithGoogleAndSync(
   if (!cfg) {
     return {
       ok: false,
+      errorCode: 'missing_config',
       messageBn:
         'প্রথমে সেটিংসে আপনার Firebase ওয়েব কনফিগ (apiKey, projectId ইত্যাদি) দিন অথবা নিচ থেকে JSON ব্যাকআপ ব্যবহার করুন।',
       messageEn:
         'Add your Firebase web config (apiKey, projectId, appId) above first, or use the JSON file backup below.',
     };
   }
+
+  const signingInfo = Capacitor.isNativePlatform() ? await getAndroidSigningInfo() : null;
+  let signedInUser: User | null = null;
 
   try {
     const app = getOrCreateFirebaseApp(cfg);
@@ -293,19 +434,55 @@ export async function signInWithGoogleAndSync(
         if (!webClientId) {
           return {
             ok: false,
+            errorCode: 'missing_web_client_id',
+            signingInfo,
             messageBn:
               'অ্যান্ড্রয়েডে Google Sign-In চালাতে Google Web Client ID দিন (Firebase Console → Authentication → Sign-in method → Google)।',
             messageEn:
               'Enter your Google Web Client ID for Android native sign-in (from Firebase Console → Google Sign-In).',
           };
         }
-        await SocialLogin.initialize({ google: { webClientId } });
-        const loginRes = await SocialLogin.login({ provider: 'google', options: {} });
+
+        await SocialLogin.initialize({
+          google: {
+            webClientId,
+            mode: 'online',
+            skipAuthOnlyAuthorizationAfterSignIn: true,
+          },
+        });
+
+        let loginRes;
+        try {
+          loginRes = await SocialLogin.login({
+            provider: 'google',
+            options: {
+              style: 'bottom',
+              filterByAuthorizedAccounts: false,
+              autoSelectEnabled: false,
+            },
+          });
+        } catch (firstErr) {
+          const msg = firstErr instanceof Error ? firstErr.message : String(firstErr ?? '');
+          if (
+            /USER_CANCELLED|cancelled|canceled|28444|28404|developer console|(?:\b|\[)10(?:\]|:)/i.test(
+              msg
+            )
+          ) {
+            throw firstErr;
+          }
+          loginRes = await SocialLogin.login({
+            provider: 'google',
+            options: { style: 'standard' },
+          });
+        }
+
         const idToken =
           loginRes.result.responseType === 'online' ? loginRes.result.idToken : null;
         if (!idToken) {
           return {
             ok: false,
+            errorCode: 'missing_id_token',
+            signingInfo,
             messageBn: 'Google থেকে লগইন টোকেন পাওয়া যায়নি।',
             messageEn: 'Could not retrieve Google ID token.',
           };
@@ -314,11 +491,32 @@ export async function signInWithGoogleAndSync(
         const res = await signInWithCredential(auth, cred);
         user = res.user;
       } else {
-        const res = await signInWithPopup(auth, new GoogleAuthProvider());
-        user = res.user;
+        const provider = new GoogleAuthProvider();
+        try {
+          const res = await signInWithPopup(auth, provider);
+          user = res.user;
+        } catch (popupErr) {
+          const code =
+            typeof popupErr === 'object' && popupErr && 'code' in popupErr
+              ? String((popupErr as { code?: unknown }).code ?? '')
+              : '';
+          if (
+            code === 'auth/popup-blocked' ||
+            code === 'auth/operation-not-supported-in-this-environment'
+          ) {
+            await signInWithRedirect(auth, provider);
+            return {
+              ok: true,
+              messageBn: 'Google লগইন পেজে নিয়ে যাওয়া হচ্ছে...',
+              messageEn: 'Redirecting to Google Sign-In...',
+            };
+          }
+          throw popupErr;
+        }
       }
     }
 
+    signedInUser = user;
     const db = getFirestore(app);
     const ref = doc(db, 'users', user.uid, 'wortweg', 'progress');
     const snap = await getDoc(ref);
@@ -347,11 +545,15 @@ export async function signInWithGoogleAndSync(
       messageEn: `Synced & saved progress to ${user.email ?? 'Google'}!`,
     };
   } catch (err) {
-    const msg = err instanceof Error ? err.message : 'Google Sign-In failed';
+    const rawMsg = err instanceof Error ? err.message : String(err ?? 'Google Sign-In failed');
+    const diag = diagnoseGoogleSignInError(rawMsg, signingInfo);
     return {
       ok: false,
-      messageBn: `লগইন বা সিঙ্ক ব্যর্থ হয়েছে: ${msg}`,
-      messageEn: `Sign-in or sync failed: ${msg}`,
+      user: signedInUser ? toSummary(signedInUser) : undefined,
+      errorCode: diag.code,
+      signingInfo,
+      messageBn: diag.messageBn,
+      messageEn: diag.messageEn,
     };
   }
 }

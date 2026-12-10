@@ -22,6 +22,9 @@ import type { FontScale, UserProgressState, UserSettings } from '../types/progre
 import { testAICredentials, type AICredentials } from '../ai';
 import { DEFAULT_GEMINI_MODEL } from '../ai/keyStore';
 import {
+  DEFAULT_DEBUG_PACKAGE_NAME,
+  DEFAULT_DEBUG_SHA1,
+  getAndroidSigningInfo,
   getCurrentGoogleUser,
   parseAndMergeBackup,
   hasBuiltInCloudConfig,
@@ -31,6 +34,7 @@ import {
   signOutGoogleAccount,
   subscribeGoogleAuth,
   syncProgressToCloud,
+  type AndroidSigningInfo,
   type CloudUserSummary,
 } from '../services/cloudSync';
 import { syncDailyReminder } from '../services/notifications';
@@ -71,8 +75,15 @@ export function SettingsScreen({
     getCurrentGoogleUser(settings)
   );
   const [cloudBusy, setCloudBusy] = useState(false);
-  const [cloudMessage, setCloudMessage] = useState<string | null>(null);
+  const [cloudStatus, setCloudStatus] = useState<{
+    ok: boolean;
+    msg: string;
+    code?: string;
+  } | null>(null);
   const [showCloudSetup, setShowCloudSetup] = useState(false);
+  const [showShaDiagnostics, setShowShaDiagnostics] = useState(false);
+  const [signingInfo, setSigningInfo] = useState<AndroidSigningInfo | null>(null);
+  const [copiedSha1, setCopiedSha1] = useState(false);
 
   const hasFirebaseConfig = Boolean(resolveFirebaseConfig(settings));
   const builtInCloud = hasBuiltInCloudConfig();
@@ -84,6 +95,10 @@ export function SettingsScreen({
     return () => unsub();
   }, [settings]);
 
+  useEffect(() => {
+    void getAndroidSigningInfo().then(setSigningInfo);
+  }, []);
+
   const handleToggleReminder = async (enabled: boolean, time: string) => {
     onUpdateSettings({ reminderEnabled: enabled, reminderTime: time });
     const res = await syncDailyReminder(enabled, time, lang);
@@ -92,36 +107,60 @@ export function SettingsScreen({
 
   const handleGoogleSignIn = async () => {
     setCloudBusy(true);
-    setCloudMessage(null);
+    setCloudStatus(null);
     const res = await signInWithGoogleAndSync(settings, progress);
     setCloudBusy(false);
+    if (res.signingInfo) {
+      setSigningInfo(res.signingInfo);
+    }
+    if (res.user) {
+      setCloudUser(res.user);
+    }
     if (res.ok && res.mergedProgress) {
-      if (res.user) setCloudUser(res.user);
       onMergeProgress(res.mergedProgress);
       onUpdateSettings({ lastSyncedAt: res.syncedAt ?? Date.now() });
     } else if (!hasFirebaseConfig) {
       setShowCloudSetup(true);
     }
-    setCloudMessage(t(lang, res.messageBn, res.messageEn));
+    if (!res.ok && (res.errorCode === 'android_sha1_mismatch' || res.errorCode === 'firestore_permission')) {
+      setShowShaDiagnostics(true);
+    }
+    setCloudStatus({
+      ok: res.ok,
+      msg: t(lang, res.messageBn, res.messageEn),
+      code: res.errorCode,
+    });
   };
 
   const handleSyncNow = async () => {
     setCloudBusy(true);
-    setCloudMessage(null);
+    setCloudStatus(null);
     const res = await syncProgressToCloud(settings, progress);
     setCloudBusy(false);
+    if (res.user) {
+      setCloudUser(res.user);
+    }
     if (res.ok && res.mergedProgress) {
-      if (res.user) setCloudUser(res.user);
       onMergeProgress(res.mergedProgress);
       onUpdateSettings({ lastSyncedAt: res.syncedAt ?? Date.now() });
     }
-    setCloudMessage(t(lang, res.messageBn, res.messageEn));
+    if (!res.ok && res.errorCode === 'firestore_permission') {
+      setShowShaDiagnostics(true);
+    }
+    setCloudStatus({
+      ok: res.ok,
+      msg: t(lang, res.messageBn, res.messageEn),
+      code: res.errorCode,
+    });
   };
 
   const handleSignOut = async () => {
     await signOutGoogleAccount(settings);
     setCloudUser(null);
-    setCloudMessage(t(lang, 'গুগল অ্যাকাউন্ট থেকে লগআউট হয়েছে।', 'Signed out of Google account.'));
+    setCloudStatus({
+      ok: true,
+      msg: t(lang, 'গুগল অ্যাকাউন্ট থেকে লগআউট হয়েছে।', 'Signed out of Google account.'),
+    });
   };
 
   const handleDownloadBackup = () => {
@@ -133,9 +172,10 @@ export function SettingsScreen({
     a.download = `wortweg-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setCloudMessage(
-      t(lang, 'ব্যাকআপ ফাইল ডাউনলোড হয়েছে।', 'Backup JSON file downloaded.')
-    );
+    setCloudStatus({
+      ok: true,
+      msg: t(lang, 'ব্যাকআপ ফাইল ডাউনলোড হয়েছে।', 'Backup JSON file downloaded.'),
+    });
   };
 
   const handleImportBackup = async (file: File | null) => {
@@ -144,17 +184,19 @@ export function SettingsScreen({
       const text = await file.text();
       const merged = parseAndMergeBackup(text, progress);
       onMergeProgress(merged);
-      setCloudMessage(
-        t(
+      setCloudStatus({
+        ok: true,
+        msg: t(
           lang,
           'ব্যাকআপ থেকে অগ্রগতি সফলভাবে রিস্টোর হয়েছে!',
           'Progress restored & merged from backup file!'
-        )
-      );
+        ),
+      });
     } catch {
-      setCloudMessage(
-        t(lang, 'ফাইলটি সঠিক Wortweg ব্যাকআপ নয়।', 'Invalid Wortweg backup file.')
-      );
+      setCloudStatus({
+        ok: false,
+        msg: t(lang, 'ফাইলটি সঠিক Wortweg ব্যাকআপ নয়।', 'Invalid Wortweg backup file.'),
+      });
     }
   };
 
@@ -463,9 +505,83 @@ export function SettingsScreen({
           </div>
         )}
 
-        {cloudMessage && (
-          <div style={{ fontSize: '0.85rem', color: 'var(--primary)', fontWeight: 600 }}>
-            {cloudMessage}
+        {cloudStatus && (
+          <div
+            style={{
+              fontSize: '0.86rem',
+              padding: '0.65rem 0.8rem',
+              borderRadius: '10px',
+              border: `1px solid ${cloudStatus.ok ? 'var(--primary)' : 'var(--danger)'}`,
+              background: cloudStatus.ok ? 'var(--surface-alt)' : 'var(--bg-soft)',
+              color: cloudStatus.ok ? 'var(--primary)' : 'var(--danger)',
+              fontWeight: 600,
+              lineHeight: 1.5,
+            }}
+          >
+            {cloudStatus.msg}
+          </div>
+        )}
+
+        <div>
+          <button
+            type="button"
+            className="pill-btn"
+            style={{ fontSize: '0.8rem' }}
+            onClick={() => setShowShaDiagnostics((v) => !v)}
+          >
+            <Settings2 size={13} />
+            {showShaDiagnostics
+              ? t(lang, 'Android SHA-1 / Firebase তথ্য লুকান', 'Hide Android SHA-1 / Firebase Info')
+              : t(lang, 'Android SHA-1 ও Firebase সেটআপ সাহায্য', 'Android SHA-1 & Firebase Setup Help')}
+          </button>
+        </div>
+
+        {showShaDiagnostics && (
+          <div className="dialogue-bubble stack-sm" style={{ fontSize: '0.82rem', lineHeight: 1.55 }}>
+            <div>
+              <strong>Package ID:</strong> <code>{signingInfo?.packageName ?? DEFAULT_DEBUG_PACKAGE_NAME}</code>
+            </div>
+            <div className="row-wrap" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ wordBreak: 'break-all' }}>
+                <strong>SHA-1:</strong>{' '}
+                <code>{signingInfo?.sha1 ?? DEFAULT_DEBUG_SHA1}</code>
+              </div>
+              <button
+                type="button"
+                className="pill-btn"
+                onClick={() => {
+                  const val = signingInfo?.sha1 ?? DEFAULT_DEBUG_SHA1;
+                  void navigator.clipboard?.writeText(val);
+                  setCopiedSha1(true);
+                  setTimeout(() => setCopiedSha1(false), 2000);
+                }}
+              >
+                {copiedSha1 ? t(lang, 'কপি হয়েছে', 'Copied') : t(lang, 'SHA-1 কপি করুন', 'Copy SHA-1')}
+              </button>
+            </div>
+            <ol style={{ margin: 0, paddingLeft: '1.2rem' }}>
+              <li>
+                {t(
+                  lang,
+                  'Firebase Console → Project Settings → Your apps-এ Android অ্যাপ (com.wortweg.app) এবং উপরের SHA-1 যোগ করুন।',
+                  'In Firebase Console → Project Settings → Your apps, add Android app (com.wortweg.app) and paste the SHA-1 above.'
+                )}
+              </li>
+              <li>
+                {t(
+                  lang,
+                  'Authentication → Sign-in method → Google চালু রাখুন।',
+                  'Ensure Authentication → Sign-in method → Google is enabled.'
+                )}
+              </li>
+              <li>
+                {t(
+                  lang,
+                  'Firestore Database চালু করে শুধু লগইন করা ইউজারের জন্য read/write অনুমতি (users/{userId}/wortweg/{doc}) দিন।',
+                  'Ensure Cloud Firestore is created with rules allowing authenticated users to read/write users/{userId}/wortweg/{doc}.'
+                )}
+              </li>
+            </ol>
           </div>
         )}
       </div>

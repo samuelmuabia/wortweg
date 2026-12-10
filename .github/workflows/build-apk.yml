@@ -65,13 +65,6 @@ jobs:
           npx cap sync android
           grep -q "socialLogin.facebook.include" android/gradle.properties || echo "socialLogin.facebook.include=false" >> android/gradle.properties
 
-      - name: Restore saved debug keystore
-        id: keystore-cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: wortweg-debug-keystore-v1
-
       - name: Ensure a stable debug signing keystore
         env:
           KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
@@ -79,7 +72,11 @@ jobs:
           mkdir -p ~/.android
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+            cp ~/.android/debug.keystore android/debug.keystore
             echo "Using keystore from ANDROID_DEBUG_KEYSTORE_BASE64 secret"
+          elif [ -f android/debug.keystore ]; then
+            cp android/debug.keystore ~/.android/debug.keystore
+            echo "Using repository deterministic debug keystore (android/debug.keystore)"
           elif [ ! -f ~/.android/debug.keystore ]; then
             keytool -genkey -v \
               -keystore ~/.android/debug.keystore \
@@ -90,9 +87,19 @@ jobs:
               -keysize 2048 \
               -validity 10000 \
               -dname "CN=Android Debug,O=Wortweg,C=DE"
+            cp ~/.android/debug.keystore android/debug.keystore
           fi
-          echo "Register this SHA-1 in Firebase (Project settings > Your apps > Android) for Google sign-in:"
-          keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey | grep -E "SHA1|SHA-1" || true
+          SHA1=$(keytool -list -v -keystore android/debug.keystore -storepass android -alias androiddebugkey | grep -E "^\s*SHA1:" | awk '{print $2}')
+          SHA256=$(keytool -list -v -keystore android/debug.keystore -storepass android -alias androiddebugkey | grep -E "^\s*SHA256:" | awk '{print $2}')
+          echo "Register this SHA-1 in Firebase (Project settings > Your apps > Android com.wortweg.app) for Google Sign-In:"
+          echo "SHA-1: $SHA1"
+          echo "SHA-256: $SHA256"
+          {
+            echo "### Wortweg Android Signing Fingerprints"
+            echo "- Package ID: \`com.wortweg.app\`"
+            echo "- SHA-1: \`$SHA1\`"
+            echo "- SHA-256: \`$SHA256\`"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Build signed-debug APK with Gradle
         run: |

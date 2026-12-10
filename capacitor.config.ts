@@ -11,6 +11,14 @@ const config: CapacitorConfig = {
     LocalNotifications: {
       iconColor: '#1E6F5C',
     },
+    SocialLogin: {
+      providers: {
+        google: true,
+        facebook: false,
+        apple: false,
+        twitter: false,
+      },
+    },
   },
 };
 

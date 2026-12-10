@@ -270,7 +270,12 @@ describe('Mock Exam Evaluation & Cloud Sync Merge', () => {
   });
 });
 
-import { hasBuiltInCloudConfig, resolveFirebaseConfig } from '../services/cloudSync';
+import {
+  DEFAULT_DEBUG_SHA1,
+  diagnoseGoogleSignInError,
+  hasBuiltInCloudConfig,
+  resolveFirebaseConfig,
+} from '../services/cloudSync';
 
 describe('cloud config resolution', () => {
   it('reports whether Firebase and Google client config are baked into the build', () => {
@@ -287,5 +292,24 @@ describe('cloud config resolution', () => {
       }),
     } as never);
     expect(cfg?.projectId).toBe('p');
+  });
+
+  it('classifies Android Credential Manager and Firestore errors clearly', () => {
+    const shaErr = diagnoseGoogleSignInError(
+      'GetCredentialCustomException: [28444] Developer console is not set up correctly'
+    );
+    expect(shaErr.code).toBe('android_sha1_mismatch');
+    expect(shaErr.messageEn).toContain(DEFAULT_DEBUG_SHA1);
+
+    const permErr = diagnoseGoogleSignInError(
+      'FirebaseError: Missing or insufficient permissions.'
+    );
+    expect(permErr.code).toBe('firestore_permission');
+
+    const reauthErr = diagnoseGoogleSignInError('[16] Account reauth failed');
+    expect(reauthErr.code).toBe('reauth_failed');
+
+    const disabledErr = diagnoseGoogleSignInError('Firebase: Error (auth/operation-not-allowed).');
+    expect(disabledErr.code).toBe('provider_disabled');
   });
 });

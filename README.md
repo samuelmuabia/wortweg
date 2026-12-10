@@ -104,11 +104,22 @@ The output APK will be at `android/app/build/outputs/apk/debug/app-debug.apk`.
 
 ## Google sign-in without manual setup
 
-Firebase web config is public by design, so you can bake it into the app once:
+Firebase web config is public by design (`src/config/cloud.public.json` uses `firebaseConfig` and `googleWebClientId`):
 
-1. Create a Firebase project, enable Authentication > Google, and add a Web app.
-2. Paste the web app config into `src/config/cloud.public.json` (`firebase` object) and set `googleWebClientId`.
-   Alternatively add repository variables or secrets named `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID` and `VITE_GOOGLE_WEB_CLIENT_ID`.
-3. Push. The Settings screen then shows only the "Sign in with Google" button.
-
-The APK build now keeps one debug keystore between runs (cache, or the `ANDROID_DEBUG_KEYSTORE_BASE64` secret) and prints its SHA-1 in the build log. Add that SHA-1 to your Firebase Android app once, otherwise Google sign-in on the phone fails.
+1. In [Firebase Console](https://console.firebase.google.com/) (project `wortweg-85449`), ensure **Authentication → Sign-in method → Google** is enabled.
+2. In **Project Settings → Your apps**, click **Add app → Android**:
+   - **Android package name**: `com.wortweg.app`
+   - **Debug signing certificate SHA-1**: `13:1B:18:55:5F:4B:67:21:EE:62:60:7E:2D:88:50:F9:10:34:2B:62`
+   (This repo commits `android/debug.keystore` so every local build and GitHub Actions APK shares the same fixed SHA-1, and Settings → **Android SHA-1 & Firebase Setup Help** also displays it live on your phone. Override anytime with the `ANDROID_DEBUG_KEYSTORE_BASE64` GitHub secret.)
+3. In **Firestore Database → Rules**, publish user-scoped rules so signed-in learners can save/sync their own progress:
+   ```
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /users/{userId}/wortweg/{document=**} {
+         allow read, write: if request.auth != null && request.auth.uid == userId;
+       }
+     }
+   }
+   ```
+4. Wait a few minutes after adding the Android SHA-1 (Google OAuth propagation), then tap **Sign in with Google to Save Progress** inside the app.
