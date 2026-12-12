@@ -58,8 +58,10 @@ export async function syncDailyReminder(
     });
 
     const [hourStr, minStr] = timeHHmm.split(':');
-    const hour = Math.min(23, Math.max(0, Number(hourStr) || 20));
-    const minute = Math.min(59, Math.max(0, Number(minStr) || 0));
+    const parsedHour = Number.parseInt(hourStr ?? '', 10);
+    const parsedMinute = Number.parseInt(minStr ?? '', 10);
+    const hour = Math.min(23, Math.max(0, Number.isNaN(parsedHour) ? 20 : parsedHour));
+    const minute = Math.min(59, Math.max(0, Number.isNaN(parsedMinute) ? 0 : parsedMinute));
 
     await LocalNotifications.schedule({
       notifications: [

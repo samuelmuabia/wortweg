@@ -3,11 +3,14 @@ import { Preferences } from '@capacitor/preferences';
 
 const PREF_KEY_API = 'wortweg_secret_gemini_key';
 const PREF_KEY_MODEL = 'wortweg_gemini_model';
-export const DEFAULT_GEMINI_MODEL = 'gemini-2.5-flash';
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.6-flash';
+/** The previous app default. New API keys often cannot use it, so it is upgraded automatically. */
+const LEGACY_DEFAULT_MODEL = 'gemini-2.5-flash';
 
 function sanitizeModelName(raw?: string | null): string {
   const cleaned = (raw ?? '').trim();
-  return cleaned || DEFAULT_GEMINI_MODEL;
+  if (!cleaned || cleaned === LEGACY_DEFAULT_MODEL) return DEFAULT_GEMINI_MODEL;
+  return cleaned;
 }
 
 /**
@@ -21,6 +24,10 @@ export async function loadGeminiCredentials(): Promise<{ apiKey: string; model: 
         Preferences.get({ key: PREF_KEY_API }),
         Preferences.get({ key: PREF_KEY_MODEL }),
       ]);
+      if (typeof localStorage !== 'undefined') {
+        // Older builds also kept a copy of the key in web storage; remove it.
+        localStorage.removeItem(PREF_KEY_API);
+      }
       return {
         apiKey: (keyRes.value ?? '').trim(),
         model: sanitizeModelName(modelRes.value),
@@ -42,6 +49,7 @@ export async function loadGeminiCredentials(): Promise<{ apiKey: string; model: 
 
 export async function saveGeminiApiKey(apiKey: string): Promise<void> {
   const cleaned = apiKey.trim();
+  let storedNatively = false;
   if (Capacitor.isNativePlatform()) {
     try {
       if (cleaned) {
@@ -49,12 +57,14 @@ export async function saveGeminiApiKey(apiKey: string): Promise<void> {
       } else {
         await Preferences.remove({ key: PREF_KEY_API });
       }
+      storedNatively = true;
     } catch {
-      // Continue to fallback
+      // Fall back to web storage below
     }
   }
   if (typeof localStorage !== 'undefined') {
-    if (cleaned) {
+    // On the phone the key lives only in native Preferences; never keep a second copy in web storage.
+    if (cleaned && !storedNatively) {
       localStorage.setItem(PREF_KEY_API, cleaned);
     } else {
       localStorage.removeItem(PREF_KEY_API);

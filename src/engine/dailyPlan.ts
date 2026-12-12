@@ -27,6 +27,22 @@ export function computeUpdatedStreak(
   return 1;
 }
 
+/**
+ * The streak to show on screen. A streak that was not continued yesterday or today is already broken,
+ * even though the stored number only resets on the next study session.
+ */
+export function getDisplayStreak(
+  lastActiveDate: string | null,
+  streakDays: number,
+  todayKey = getDateKey()
+): number {
+  if (!lastActiveDate) return 0;
+  if (lastActiveDate === todayKey || lastActiveDate === getPreviousDateKey(todayKey)) {
+    return Math.max(0, streakDays);
+  }
+  return 0;
+}
+
 export function logStudyProgress(
   state: UserProgressState,
   delta: { xp?: number; minutes?: number; words?: number; exercises?: number },

@@ -166,7 +166,7 @@ describe('Wortweg App Smoke Flow', () => {
       expect(screen.getByText(/Google Sign-In & Cloud Progress Save/i)).toBeInTheDocument();
     });
     expect(screen.getByLabelText(/Gemini API Key/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Gemini Model Name/i)).toHaveValue('gemini-2.5-flash');
+    expect(screen.getByLabelText(/Gemini Model Name/i)).toHaveValue('gemini-3.6-flash');
     expect(screen.getByRole('button', { name: /Test key/i })).toBeDisabled();
     expect(screen.getByRole('button', { name: /Sign in with Google to Save Progress/i })).toBeInTheDocument();
     expect(screen.getByText(/Daily Study Reminder/i)).toBeInTheDocument();

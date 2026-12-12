@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import type { UnitDefinition } from '../types/content';
 import type { SkillKey, UserProgressState, UserSettings } from '../types/progress';
-import { buildDailyPlan, getDateKey } from '../engine/dailyPlan';
+import { buildDailyPlan, getDateKey, getDisplayStreak } from '../engine/dailyPlan';
 import { generateSmartDailyGreeting, type AICredentials } from '../ai';
 import { loadAICache, saveDailyGreetingToCache } from '../ai/aiCache';
 import type { SmartGreetingResult } from '../ai/schemas';
@@ -114,7 +114,7 @@ export function HomeScreen({
             <div className="row-wrap">
               <Flame size={22} color="var(--accent)" />
               <strong>
-                {progress.streakDays} {t(lang, 'দিনের স্ট্রিক', 'day streak')}
+                {getDisplayStreak(progress.lastActiveDate, progress.streakDays)} {t(lang, 'দিনের স্ট্রিক', 'day streak')}
               </strong>
             </div>
             <div className="row-wrap">

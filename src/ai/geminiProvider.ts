@@ -4,7 +4,27 @@ import { DEFAULT_GEMINI_MODEL } from './keyStore';
 const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const DEFAULT_TIMEOUT_MS = 25_000;
 
-function mapHttpError(status: number): { code: AIErrorCode; messageBn: string; messageEn: string } {
+function mapHttpError(
+  status: number,
+  apiMessage = ''
+): { code: AIErrorCode; messageBn: string; messageEn: string } {
+  const keyProblem = /api key not valid|api_key_invalid|permission_denied|unregistered/i.test(apiMessage);
+  if (status === 404 || (status === 400 && /model/i.test(apiMessage) && !keyProblem)) {
+    return {
+      code: 'unknown',
+      messageBn:
+        'এই AI মডেলের নাম পাওয়া যায়নি বা আপনার কীর জন্য চালু নেই। Settings-এ মডেলের নাম বদলে (যেমন gemini-3.6-flash) আবার চেষ্টা করুন।',
+      messageEn:
+        'This AI model name was not found or is not available for your key. Change the model name in Settings (for example gemini-3.6-flash) and try again.',
+    };
+  }
+  if (status === 400 && !keyProblem) {
+    return {
+      code: 'unknown',
+      messageBn: `AI অনুরোধটি গ্রহণযোগ্য হয়নি (HTTP 400)। ${apiMessage ? `কারণ: ${apiMessage.slice(0, 160)}` : ''}`.trim(),
+      messageEn: `The AI request was rejected (HTTP 400). ${apiMessage ? `Reason: ${apiMessage.slice(0, 160)}` : ''}`.trim(),
+    };
+  }
   if (status === 400 || status === 401 || status === 403) {
     return {
       code: 'invalid_key',
@@ -30,8 +50,11 @@ function extractTextCandidate(payload: unknown): string | null {
   if (typeof payload !== 'object' || payload === null) return null;
   const candidates = (payload as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> })
     .candidates;
-  const text = candidates?.[0]?.content?.parts?.[0]?.text;
-  return typeof text === 'string' ? text : null;
+  const parts = candidates?.[0]?.content?.parts ?? [];
+  const text = parts
+    .map((part) => (typeof part?.text === 'string' ? part.text : ''))
+    .join('');
+  return text ? text : null;
 }
 
 function cleanJsonString(raw: string): string {
@@ -49,7 +72,14 @@ async function callGeminiOnce<T>(
   extraRepairInstruction?: string
 ): Promise<
   | { ok: true; data: T }
-  | { ok: false; retryableSchema: boolean; code: AIErrorCode; messageBn: string; messageEn: string }
+  | {
+      ok: false;
+      retryableSchema: boolean;
+      retryableServer?: boolean;
+      code: AIErrorCode;
+      messageBn: string;
+      messageEn: string;
+    }
 > {
   const key = credentials.apiKey.trim();
   const model = (credentials.model || DEFAULT_GEMINI_MODEL).trim();
@@ -91,7 +121,19 @@ async function callGeminiOnce<T>(
     clearTimeout(timer);
 
     if (!res.ok) {
-      return { ok: false, retryableSchema: false, ...mapHttpError(res.status) };
+      let apiMessage = '';
+      try {
+        const errBody = (await res.json()) as { error?: { message?: string } };
+        apiMessage = String(errBody?.error?.message ?? '');
+      } catch {
+        // Body was not JSON; the status code is enough.
+      }
+      return {
+        ok: false,
+        retryableSchema: false,
+        retryableServer: res.status >= 500 && res.status < 600,
+        ...mapHttpError(res.status, apiMessage),
+      };
     }
 
     const rawBody = (await res.json()) as unknown;
@@ -177,7 +219,12 @@ export const geminiProvider: AIProvider = {
       };
     }
 
-    const first = await callGeminiOnce(credentials, req);
+    let first = await callGeminiOnce(credentials, req);
+    if (!first.ok && first.retryableServer) {
+      // Gemini returns 503 "model overloaded" often; one short retry usually succeeds.
+      await new Promise((r) => setTimeout(r, 1200));
+      first = await callGeminiOnce(credentials, req);
+    }
     if (first.ok) {
       return { ok: true, data: first.data };
     }

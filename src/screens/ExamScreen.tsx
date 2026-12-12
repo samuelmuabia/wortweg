@@ -106,13 +106,29 @@ export function ExamScreen({
     };
   }, []);
 
+  const timerActive = examPhase === 'running' && !timerPaused && secondsLeft > 0;
   useEffect(() => {
-    if (examPhase !== 'running' || timerPaused || secondsLeft <= 0) return;
+    if (!timerActive) return;
     const id = window.setInterval(() => {
       setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
     }, 1000);
     return () => window.clearInterval(id);
-  }, [examPhase, secondsLeft, timerPaused]);
+  }, [timerActive]);
+
+  // Time is up: move on to the next section automatically (the last one just shows the notice).
+  useEffect(() => {
+    if (examPhase !== 'running' || timerPaused || secondsLeft > 0 || !activeExam) return;
+    const idx = SECTION_ORDER.indexOf(section);
+    const next = SECTION_ORDER[idx + 1];
+    if (!next) return;
+    const id = window.setTimeout(() => {
+      void stopSpeaking();
+      setPlayingId(null);
+      setSection(next);
+      setSecondsLeft(activeExam.durationsMinutes[next] * 60);
+    }, 0);
+    return () => window.clearTimeout(id);
+  }, [examPhase, timerPaused, secondsLeft, section, activeExam]);
 
   const startMockExam = () => {
     if (!activeExam) return;
@@ -493,6 +509,11 @@ export function ExamScreen({
         <div className="stack-md">
           {/* Exam Sticky Header / Timer */}
           <div className="card stack-sm" style={{ borderColor: 'var(--primary)' }}>
+            {secondsLeft === 0 && section === 'sprechen' && (
+              <p style={{ color: 'var(--danger)', margin: 0 }}>
+                {t(lang, 'সময় শেষ! এখন পরীক্ষা জমা দিন।', "Time is up! Please submit the exam now.")}
+              </p>
+            )}
             <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
               <strong>{activeExam.titleDe}</strong>
               <div className="row-wrap">

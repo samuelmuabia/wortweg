@@ -23,11 +23,11 @@ export async function stopSpeaking(): Promise<void> {
   }
 }
 
-export async function speakGerman(text: string, speed: TTSSpeed = 'normal'): Promise<void> {
+/** Speaks one text without cancelling whatever is playing (used by dialogue playback). */
+async function speakWithoutStopping(text: string, speed: TTSSpeed): Promise<void> {
   const cleanText = text.trim();
   if (!cleanText) return;
 
-  await stopSpeaking();
   const rate = RATE_MAP[speed];
 
   if (Capacitor.isNativePlatform()) {
@@ -71,6 +71,12 @@ export async function speakGerman(text: string, speed: TTSSpeed = 'normal'): Pro
   });
 }
 
+export async function speakGerman(text: string, speed: TTSSpeed = 'normal'): Promise<void> {
+  if (!text.trim()) return;
+  await stopSpeaking();
+  await speakWithoutStopping(text, speed);
+}
+
 export async function speakDialogueSequence(
   lines: string[],
   speed: TTSSpeed = 'normal',
@@ -81,7 +87,7 @@ export async function speakDialogueSequence(
   for (let i = 0; i < lines.length; i++) {
     if (token !== activeSpeakToken) break;
     onLineStart?.(i);
-    await speakGerman(lines[i], speed);
+    await speakWithoutStopping(lines[i], speed);
     if (token !== activeSpeakToken) break;
     await new Promise((r) => setTimeout(r, 250));
   }

@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { App as CapApp } from '@capacitor/app';
 import {
   BarChart3,
   BookOpen,
@@ -34,6 +36,7 @@ import {
   saveSettings,
 } from './services/storage';
 import { loadSyllabus, type LoadedSyllabus } from './services/contentLoader';
+import { mergeProgressStates } from './services/cloudSync';
 import {
   createInitialCard,
   recordMistake,
@@ -134,6 +137,29 @@ export function App() {
     [activeUnitId, syllabus]
   );
 
+  const backState = useRef({ activeUnitId, tab });
+  useEffect(() => {
+    backState.current = { activeUnitId, tab };
+  }, [activeUnitId, tab]);
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    let handle: { remove: () => Promise<void> } | null = null;
+    let cancelled = false;
+    void CapApp.addListener('backButton', () => {
+      const { activeUnitId: unit, tab: current } = backState.current;
+      if (unit) setActiveUnitId(null);
+      else if (current !== 'home') setTab('home');
+      else void CapApp.minimizeApp();
+    }).then((h) => {
+      if (cancelled) void h.remove();
+      else handle = h;
+    });
+    return () => {
+      cancelled = true;
+      if (handle) void handle.remove();
+    };
+  }, []);
+
   if (!ready) {
     return (
       <div style={{ padding: '3rem 1rem', textAlign: 'center' }}>
@@ -149,6 +175,9 @@ export function App() {
         <div className="card stack-sm">
           <h2 style={{ margin: 0 }}>Wortweg</h2>
           <p style={{ color: 'var(--danger)' }}>{loadError ?? 'Syllabus unavailable'}</p>
+          <button className="btn-primary" type="button" onClick={() => window.location.reload()}>
+            আবার চেষ্টা করুন / Retry
+          </button>
         </div>
       </div>
     );
@@ -298,8 +327,15 @@ export function App() {
                 updateProgress((prev) => {
                   const nextCards = { ...prev.srsCards };
                   const now = Date.now();
+                  const wordKey = (id: string) => {
+                    const w = syllabus.allVocab.find((v) => v.id === id);
+                    return w ? `${w.article ?? ''} ${w.word}`.trim().toLowerCase() : id;
+                  };
+                  const enrolled = new Set(Object.keys(nextCards).map(wordKey));
                   for (const id of wordIds) {
-                    if (!nextCards[id]) {
+                    const key = wordKey(id);
+                    if (!nextCards[id] && !enrolled.has(key)) {
+                      enrolled.add(key);
                       nextCards[id] = createInitialCard(id, activeUnit.level, now);
                     }
                   }
@@ -574,7 +610,7 @@ export function App() {
                     setAiCredentials((prev) => ({ ...prev, apiKey: '' }));
                   }}
                   onMergeProgress={(merged) => {
-                    updateProgress(() => merged);
+                    updateProgress((prev) => mergeProgressStates(prev, merged));
                   }}
                   onRetakePlacement={() => updateSettings({ onboardingCompleted: false })}
                   onResetProgress={() => {

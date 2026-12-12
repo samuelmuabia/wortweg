@@ -315,9 +315,10 @@ export function mergeProgressStates(
     if (!l) {
       mistakes[mid] = r;
     } else {
+      // The newer entry wins completely, so a mistake resolved earlier but missed again later stays open.
+      const newer = r.updatedAt > l.updatedAt ? r : l;
       mistakes[mid] = {
-        ...(r.updatedAt > l.updatedAt ? r : l),
-        resolved: l.resolved || r.resolved,
+        ...newer,
         wrongCount: Math.max(l.wrongCount, r.wrongCount),
       };
     }
@@ -343,7 +344,9 @@ export function mergeProgressStates(
   for (const m of [...(local.mockExams ?? []), ...(remote.mockExams ?? [])]) {
     examMap.set(m.id, m);
   }
-  const mockExams = [...examMap.values()].sort((a, b) => b.completedAt - a.completedAt);
+  const mockExams = [...examMap.values()]
+    .sort((a, b) => b.completedAt - a.completedAt)
+    .slice(0, 20);
 
   const lastActiveDate =
     [local.lastActiveDate, remote.lastActiveDate ?? null]
@@ -351,9 +354,19 @@ export function mergeProgressStates(
       .sort()
       .pop() ?? null;
 
+  // Use the streak that belongs to the most recently active device, not the biggest number.
+  const localLast = local.lastActiveDate ?? '';
+  const remoteLast = remote.lastActiveDate ?? '';
+  const mergedStreak =
+    localLast === remoteLast
+      ? Math.max(local.streakDays ?? 0, remote.streakDays ?? 0)
+      : localLast > remoteLast
+        ? (local.streakDays ?? 0)
+        : (remote.streakDays ?? 0);
+
   return {
     xp: Math.max(local.xp ?? 0, remote.xp ?? 0),
-    streakDays: Math.max(local.streakDays ?? 0, remote.streakDays ?? 0),
+    streakDays: mergedStreak,
     lastActiveDate,
     seenGrammarTerms,
     units,

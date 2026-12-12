@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import type { CEFRLevel, GrammarTerm, UnitDefinition, VocabWord } from '../types/content';
 import type { SkillKey, UserProgressState, UserSettings } from '../types/progress';
-import { getDateKey } from '../engine/dailyPlan';
+import { getDateKey, getDisplayStreak } from '../engine/dailyPlan';
 import { t } from '../i18n/labels';
 
 interface ProgressScreenProps {
@@ -182,7 +182,7 @@ export function ProgressScreen({
             <div className="row-wrap">
               <Flame size={18} color="var(--accent)" />
               <strong>
-                {progress.streakDays} {t(lang, 'দিনের স্ট্রিক', 'day streak')}
+                {getDisplayStreak(progress.lastActiveDate, progress.streakDays)} {t(lang, 'দিনের স্ট্রিক', 'day streak')}
               </strong>
             </div>
             <div className="row-wrap">

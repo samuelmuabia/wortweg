@@ -5626,7 +5626,7 @@
       {
         "id": "b1-u11-e3",
         "type": "gap_fill",
-        "promptBn": "বিচ্ছিন্ন ক্রিয়া (anmelden) + um...zu: \"Ich komme ins Büro, um mich für den Kurs ___.\"",
+        "promptBn": "বিচ্ছিন্ন ক্রিয়া (anmelden) + um...zu",
         "promptEn": "Separable verb \"anmelden\" with um...zu:",
         "options": [
           "anzumelden",
@@ -5636,7 +5636,8 @@
         ],
         "correctAnswer": "anzumelden",
         "explanationBn": "\"anmelden\" বিচ্ছিন্ন ক্রিয়া, তাই \"zu\" প্রিফিক্সের পরে বসে: anzumelden।",
-        "explanationEn": "Separable verb \"anmelden\" with um...zu:"
+        "explanationEn": "Separable verb \"anmelden\" with um...zu:",
+        "promptDe": "Ich komme ins Büro, um mich für den Kurs ___."
       },
       {
         "id": "b1-u11-e4",
@@ -5892,7 +5893,7 @@
       {
         "id": "b1-u11-t3",
         "type": "gap_fill",
-        "promptBn": "\"Wir treffen uns um 18 Uhr, um das Projekt ___.\" (vorbereiten)",
+        "promptBn": "(vorbereiten)",
         "promptEn": "Complete with separable verb vorbereiten:",
         "options": [
           "vorzubereiten",
@@ -5902,7 +5903,8 @@
         ],
         "correctAnswer": "vorzubereiten",
         "explanationBn": "vorbereiten-এর zu মাঝে বসে: vorzubereiten।",
-        "explanationEn": "Complete with separable verb vorbereiten:"
+        "explanationEn": "Complete with separable verb vorbereiten:",
+        "promptDe": "Wir treffen uns um 18 Uhr, um das Projekt ___."
       },
       {
         "id": "b1-u11-t4",
@@ -6190,7 +6192,7 @@
       {
         "id": "b1-u12-e6",
         "type": "gap_fill",
-        "promptBn": "জার্মানিতে চাকরি ছাড়ার নোটিশ কীভাবে দিতে হয়? \"Eine Kündigung muss ___ erfolgen.\"",
+        "promptBn": "জার্মানিতে চাকরি ছাড়ার নোটিশ কীভাবে দিতে হয়?",
         "promptEn": "How must notice of termination be given?",
         "options": [
           "schriftlich",
@@ -6200,7 +6202,8 @@
         ],
         "correctAnswer": "schriftlich",
         "explanationBn": "জার্মান আইন অনুযায়ী চাকরি ছাড়া/ছাঁটাই কাগজে স্বাক্ষরসহ লিখিত (schriftlich) হতে হয়।",
-        "explanationEn": "How must notice of termination be given?"
+        "explanationEn": "How must notice of termination be given?",
+        "promptDe": "Eine Kündigung muss ___ erfolgen."
       },
       {
         "id": "b1-u12-e7",
@@ -6393,7 +6396,7 @@
       {
         "id": "b1-u12-t2",
         "type": "gap_fill",
-        "promptBn": "\"Meine Pause ist kurz, deswegen ___ ich schnell.\"",
+        "promptBn": "Word order after deswegen:",
         "promptEn": "Word order after deswegen:",
         "options": [
           "esse",
@@ -6403,7 +6406,8 @@
         ],
         "correctAnswer": "esse",
         "explanationBn": "deswegen ১ম স্থান, তাই ২য় স্থানে সরাসরি ক্রিয়া esse।",
-        "explanationEn": "Word order after deswegen:"
+        "explanationEn": "Word order after deswegen:",
+        "promptDe": "Meine Pause ist kurz, deswegen ___ ich schnell."
       },
       {
         "id": "b1-u12-t3",
@@ -6678,7 +6682,7 @@
       {
         "id": "b1-u13-e4",
         "type": "gap_fill",
-        "promptBn": "পদবিন্যাস ঠিক রাখুন: \"Ich möchte wissen, ob Sie auch Samstags ___.\"",
+        "promptBn": "পদবিন্যাস ঠিক রাখুন",
         "promptEn": "Verb at the end of the indirect question:",
         "options": [
           "arbeiten",
@@ -6688,7 +6692,8 @@
         ],
         "correctAnswer": "arbeiten",
         "explanationBn": "ob-বাক্যের কর্তা Sie, তাই শেষে বহুবচন/আপনি রূপ \"arbeiten\" বসবে।",
-        "explanationEn": "Verb at the end of the indirect question:"
+        "explanationEn": "Verb at the end of the indirect question:",
+        "promptDe": "Ich möchte wissen, ob Sie auch Samstags ___."
       },
       {
         "id": "b1-u13-e5",
@@ -6910,7 +6915,7 @@
       {
         "id": "b1-u13-t2",
         "type": "gap_fill",
-        "promptBn": "\"Könnten Sie erklären, warum diese Stelle neu ___?\" (ausgeschrieben ist)",
+        "promptBn": "(ausgeschrieben ist)",
         "promptEn": "Verb at the end of indirect question:",
         "options": [
           "ausgeschrieben ist",
@@ -6920,7 +6925,8 @@
         ],
         "correctAnswer": "ausgeschrieben ist",
         "explanationBn": "পরোক্ষ প্রশ্নে সাহায্যকারী ক্রিয়া \"ist\" একদম শেষে বসে।",
-        "explanationEn": "Verb at the end of indirect question:"
+        "explanationEn": "Verb at the end of indirect question:",
+        "promptDe": "Könnten Sie erklären, warum diese Stelle neu ___?"
       },
       {
         "id": "b1-u13-t3",
@@ -7211,7 +7217,7 @@
       {
         "id": "b1-u14-e5",
         "type": "gap_fill",
-        "promptBn": "কর থেকে খরচ বাদ দেওয়ার ক্রিয়া: \"Diese Arbeitskleidung kann ich von der Steuer ___.\"",
+        "promptBn": "কর থেকে খরচ বাদ দেওয়ার ক্রিয়া",
         "promptEn": "Verb for deducting from tax:",
         "options": [
           "absetzen",
@@ -7221,7 +7227,8 @@
         ],
         "correctAnswer": "absetzen",
         "explanationBn": "von der Steuer absetzen = কর থেকে খরচ বাদ দেওয়া।",
-        "explanationEn": "Verb for deducting from tax:"
+        "explanationEn": "Verb for deducting from tax:",
+        "promptDe": "Diese Arbeitskleidung kann ich von der Steuer ___."
       },
       {
         "id": "b1-u14-e6",
@@ -7477,7 +7484,7 @@
       {
         "id": "b1-u14-t5",
         "type": "gap_fill",
-        "promptBn": "একজন নাগরিকের স্থায়ী কর নম্বরকে বলে: \"Die ___ hat elf Ziffern.\"",
+        "promptBn": "একজন নাগরিকের স্থায়ী কর নম্বরকে বলে",
         "promptEn": "Permanent 11-digit tax ID:",
         "options": [
           "Steueridentifikationsnummer",
@@ -7487,7 +7494,8 @@
         ],
         "correctAnswer": "Steueridentifikationsnummer",
         "explanationBn": "সব বাসিন্দার স্থায়ী ১১ অঙ্কের নম্বর হলো Steuer-ID।",
-        "explanationEn": "Permanent 11-digit tax ID:"
+        "explanationEn": "Permanent 11-digit tax ID:",
+        "promptDe": "Die ___ hat elf Ziffern."
       },
       {
         "id": "b1-u14-t6",
@@ -7758,7 +7766,7 @@
       {
         "id": "b1-u15-e7",
         "type": "gap_fill",
-        "promptBn": "প্রতি মাসে বাড়িভাড়া স্বয়ংক্রিয়ভাবে পাঠাতে কী চালু করবেন? \"Ich richte einen ___ ein.\"",
+        "promptBn": "প্রতি মাসে বাড়িভাড়া স্বয়ংক্রিয়ভাবে পাঠাতে কী চালু করবেন?",
         "promptEn": "Automatic monthly bank payment you control:",
         "options": [
           "Dauerauftrag",
@@ -7768,7 +7776,8 @@
         ],
         "correctAnswer": "Dauerauftrag",
         "explanationBn": "der Dauerauftrag মানে নিয়মিত মাসিক স্বয়ংক্রিয় ট্রান্সফার।",
-        "explanationEn": "Automatic monthly bank payment you control:"
+        "explanationEn": "Automatic monthly bank payment you control:",
+        "promptDe": "Ich richte einen ___ ein."
       },
       {
         "id": "b1-u15-e8",
@@ -8011,7 +8020,7 @@
       {
         "id": "b1-u15-t6",
         "type": "gap_fill",
-        "promptBn": "\"Sie hat ___ ihre PIN noch ihre TAN vergessen.\"",
+        "promptBn": "Complete the negative pair:",
         "promptEn": "Complete the negative pair:",
         "options": [
           "weder",
@@ -8021,7 +8030,8 @@
         ],
         "correctAnswer": "weder",
         "explanationBn": "weder ... noch = একটিও ভোলেনি।",
-        "explanationEn": "Complete the negative pair:"
+        "explanationEn": "Complete the negative pair:",
+        "promptDe": "Sie hat ___ ihre PIN noch ihre TAN vergessen."
       },
       {
         "id": "b1-u15-test-art",
@@ -8213,7 +8223,7 @@
       {
         "id": "b1-u16-e3",
         "type": "gap_fill",
-        "promptBn": "অতীতের দুটি ঘটনার ক্রম (Plusquamperfekt): \"Nachdem sie gewählt ___, feierten sie.\"",
+        "promptBn": "অতীতের দুটি ঘটনার ক্রম (Plusquamperfekt)",
         "promptEn": "Correct past-perfect auxiliary after nachdem:",
         "options": [
           "hatten",
@@ -8223,7 +8233,8 @@
         ],
         "correctAnswer": "hatten",
         "explanationBn": "প্রধান বাক্য Präteritum (feierten) এবং wählen-এর সাথে haben লাগে, তাই \"hatten\"।",
-        "explanationEn": "Correct past-perfect auxiliary after nachdem:"
+        "explanationEn": "Correct past-perfect auxiliary after nachdem:",
+        "promptDe": "Nachdem sie gewählt ___, feierten sie."
       },
       {
         "id": "b1-u16-e4",
@@ -8526,7 +8537,7 @@
       {
         "id": "b1-u16-t6",
         "type": "gap_fill",
-        "promptBn": "\"___ du die Prüfung ablegst, solltest du gut schlafen.\"",
+        "promptBn": "Before taking the exam:",
         "promptEn": "Before taking the exam:",
         "options": [
           "Bevor",
@@ -8536,7 +8547,8 @@
         ],
         "correctAnswer": "Bevor",
         "explanationBn": "পরীক্ষা দেওয়ার আগে -> Bevor।",
-        "explanationEn": "Before taking the exam:"
+        "explanationEn": "Before taking the exam:",
+        "promptDe": "___ du die Prüfung ablegst, solltest du gut schlafen."
       },
       {
         "id": "b1-u16-test-art",
@@ -8728,7 +8740,7 @@
       {
         "id": "b1-u17-e3",
         "type": "gap_fill",
-        "promptBn": "অপেক্ষার শেষ সীমা: \"Ich lerne weiter, ___ ich alles sicher kann.\"",
+        "promptBn": "অপেক্ষার শেষ সীমা",
         "promptEn": "Endpoint of waiting (\"until\"):",
         "options": [
           "bis",
@@ -8738,7 +8750,8 @@
         ],
         "correctAnswer": "bis",
         "explanationBn": "\"সব না পারা পর্যন্ত\" -> \"bis\"।",
-        "explanationEn": "Endpoint of waiting (\"until\"):"
+        "explanationEn": "Endpoint of waiting (\"until\"):",
+        "promptDe": "Ich lerne weiter, ___ ich alles sicher kann."
       },
       {
         "id": "b1-u17-e4",
@@ -9043,7 +9056,7 @@
       {
         "id": "b1-u17-t6",
         "type": "gap_fill",
-        "promptBn": "\"___ die Prüfung vorbei ist, gehen wir essen!\"",
+        "promptBn": "As soon as the exam is over:",
         "promptEn": "As soon as the exam is over:",
         "options": [
           "Sobald",
@@ -9053,7 +9066,8 @@
         ],
         "correctAnswer": "Sobald",
         "explanationBn": "পরীক্ষা শেষ হওয়া মাত্রই -> Sobald।",
-        "explanationEn": "As soon as the exam is over:"
+        "explanationEn": "As soon as the exam is over:",
+        "promptDe": "___ die Prüfung vorbei ist, gehen wir essen!"
       },
       {
         "id": "b1-u17-test-art",
@@ -9245,7 +9259,7 @@
       {
         "id": "b1-u18-e3",
         "type": "gap_fill",
-        "promptBn": "বিচ্ছিন্ন ক্রিয়া (nachdenken) + ohne...zu: \"Teilen Sie nichts, ohne vorher ___!\"",
+        "promptBn": "বিচ্ছিন্ন ক্রিয়া (nachdenken) + ohne...zu",
         "promptEn": "Separable verb \"nachdenken\" with zu:",
         "options": [
           "nachzudenken",
@@ -9255,7 +9269,8 @@
         ],
         "correctAnswer": "nachzudenken",
         "explanationBn": "\"nachdenken\" বিচ্ছিন্ন ক্রিয়া, তাই \"zu\" মাঝে বসে: nachzudenken।",
-        "explanationEn": "Separable verb \"nachdenken\" with zu:"
+        "explanationEn": "Separable verb \"nachdenken\" with zu:",
+        "promptDe": "Teilen Sie nichts, ohne vorher ___!"
       },
       {
         "id": "b1-u18-e4",
@@ -9496,7 +9511,7 @@
       {
         "id": "b1-u18-t2",
         "type": "gap_fill",
-        "promptBn": "\"___ zu spielen, üben wir heute Sprechen.\"",
+        "promptBn": "Choose \"instead of\":",
         "promptEn": "Choose \"instead of\":",
         "options": [
           "Statt",
@@ -9506,12 +9521,13 @@
         ],
         "correctAnswer": "Statt",
         "explanationBn": "খেলার পরিবর্তে (বদলে) = Statt।",
-        "explanationEn": "Choose \"instead of\":"
+        "explanationEn": "Choose \"instead of\":",
+        "promptDe": "___ zu spielen, üben wir heute Sprechen."
       },
       {
         "id": "b1-u18-t3",
         "type": "gap_fill",
-        "promptBn": "\"Er prüft die PDFs, ohne sie ___.\" (herunterladen)",
+        "promptBn": "(herunterladen)",
         "promptEn": "Separable verb \"herunterladen\" with zu:",
         "options": [
           "herunterzuladen",
@@ -9521,7 +9537,8 @@
         ],
         "correctAnswer": "herunterzuladen",
         "explanationBn": "herunter- প্রিফিক্সের পরে zu বসে: herunterzuladen।",
-        "explanationEn": "Separable verb \"herunterladen\" with zu:"
+        "explanationEn": "Separable verb \"herunterladen\" with zu:",
+        "promptDe": "Er prüft die PDFs, ohne sie ___."
       },
       {
         "id": "b1-u18-t4",
@@ -9746,7 +9763,7 @@
       {
         "id": "b1-u19-e2",
         "type": "gap_fill",
-        "promptBn": "\"Je weniger Plastik wir kaufen, ___ sauberer ist unsere Stadt.\"",
+        "promptBn": "What pairs with \"Je\"?",
         "promptEn": "What pairs with \"Je\"?",
         "options": [
           "desto",
@@ -9756,7 +9773,8 @@
         ],
         "correctAnswer": "desto",
         "explanationBn": "\"Je\"-এর সঙ্গী হলো \"desto\" (অথবা umso)।",
-        "explanationEn": "What pairs with \"Je\"?"
+        "explanationEn": "What pairs with \"Je\"?",
+        "promptDe": "Je weniger Plastik wir kaufen, ___ sauberer ist unsere Stadt."
       },
       {
         "id": "b1-u19-e3",
@@ -10013,7 +10031,7 @@
       {
         "id": "b1-u19-t2",
         "type": "gap_fill",
-        "promptBn": "\"Je früher wir losfahren, desto ___ erreichen wir München.\"",
+        "promptBn": "Choose the right comparative order:",
         "promptEn": "Choose the right comparative order:",
         "options": [
           "schneller",
@@ -10023,7 +10041,8 @@
         ],
         "correctAnswer": "schneller",
         "explanationBn": "desto-এর পর সবসময় Komparativ রূপ (-er) বসে: schneller।",
-        "explanationEn": "Choose the right comparative order:"
+        "explanationEn": "Choose the right comparative order:",
+        "promptDe": "Je früher wir losfahren, desto ___ erreichen wir München."
       },
       {
         "id": "b1-u19-t3",
@@ -10281,7 +10300,7 @@
       {
         "id": "b1-u20-e3",
         "type": "gap_fill",
-        "promptBn": "\"ক্ষতিগ্রস্ত স্ক্রিন\" (ein ..., das Display): \"Wir tauschen ein ___ Display sofort um.\"",
+        "promptBn": "\"ক্ষতিগ্রস্ত স্ক্রিন\" (ein ..., das Display)",
         "promptEn": "Decline the Partizip II adjective after \"ein\" (das Display):",
         "options": [
           "beschädigtes",
@@ -10291,7 +10310,8 @@
         ],
         "correctAnswer": "beschädigtes",
         "explanationBn": "das Display ক্লীবলিঙ্গ ও সামনে \"ein\" থাকায় -es যুক্ত হয়: beschädigtes।",
-        "explanationEn": "Decline the Partizip II adjective after \"ein\" (das Display):"
+        "explanationEn": "Decline the Partizip II adjective after \"ein\" (das Display):",
+        "promptDe": "Wir tauschen ein ___ Display sofort um."
       },
       {
         "id": "b1-u20-e4",
@@ -10577,7 +10597,7 @@
       {
         "id": "b1-u20-t5",
         "type": "gap_fill",
-        "promptBn": "পণ্য নষ্ট থাকলে বিক্রেতার কাছে দাবি জানানোকে বলে: \"Eine ___ schreiben.\"",
+        "promptBn": "পণ্য নষ্ট থাকলে বিক্রেতার কাছে দাবি জানানোকে বলে",
         "promptEn": "Official defect complaint:",
         "options": [
           "Reklamation",
@@ -10587,7 +10607,8 @@
         ],
         "correctAnswer": "Reklamation",
         "explanationBn": "die Reklamation = নষ্ট বা ভুল পণ্য নিয়ে আনুষ্ঠানিক দাবি।",
-        "explanationEn": "Official defect complaint:"
+        "explanationEn": "Official defect complaint:",
+        "promptDe": "Eine ___ schreiben."
       },
       {
         "id": "b1-u20-t6",
@@ -10795,7 +10816,7 @@
       {
         "id": "b1-u21-e3",
         "type": "gap_fill",
-        "promptBn": "n-বিভক্তি (der Name): \"Ich habe meinen ___ unten eingetragen.\"",
+        "promptBn": "n-বিভক্তি (der Name)",
         "promptEn": "Correct form of \"der Name\" in Akkusativ:",
         "options": [
           "Namen",
@@ -10805,7 +10826,8 @@
         ],
         "correctAnswer": "Namen",
         "explanationBn": "der Name-ও n-Deklination নিয়ম মানে: Akkusativ-এ \"den Namen\", তবে Genitiv-এ \"des Namens\"।",
-        "explanationEn": "Correct form of \"der Name\" in Akkusativ:"
+        "explanationEn": "Correct form of \"der Name\" in Akkusativ:",
+        "promptDe": "Ich habe meinen ___ unten eingetragen."
       },
       {
         "id": "b1-u21-e4",
@@ -11045,7 +11067,7 @@
       {
         "id": "b1-u21-t2",
         "type": "gap_fill",
-        "promptBn": "\"Wir folgen dem Rat eines echten ___.\" (der Experte — Genitiv)",
+        "promptBn": "(der Experte — Genitiv)",
         "promptEn": "Genitiv singular of \"der Experte\":",
         "options": [
           "Experten",
@@ -11055,7 +11077,8 @@
         ],
         "correctAnswer": "Experten",
         "explanationBn": "n-Deklination-এ Genitiv-এও (eines echten) শেষে -n হয়: Experten! (-s নয়)",
-        "explanationEn": "Genitiv singular of \"der Experte\":"
+        "explanationEn": "Genitiv singular of \"der Experte\":",
+        "promptDe": "Wir folgen dem Rat eines echten ___."
       },
       {
         "id": "b1-u21-t3",
@@ -11308,7 +11331,7 @@
       {
         "id": "b1-u22-e3",
         "type": "gap_fill",
-        "promptBn": "শব্দের শেষ ঠিক করুন (das Jahr): \"Innerhalb eines ___ habe ich Deutsch gelernt.\"",
+        "promptBn": "শব্দের শেষ ঠিক করুন (das Jahr)",
         "promptEn": "Genitive ending for \"das Jahr\" after \"eines\":",
         "options": [
           "Jahres",
@@ -11318,7 +11341,8 @@
         ],
         "correctAnswer": "Jahres",
         "explanationBn": "ছোট ১-সিলেবল ক্লীব/পুংলিঙ্গ শব্দে -es যোগ হয়: eines Jahres।",
-        "explanationEn": "Genitive ending for \"das Jahr\" after \"eines\":"
+        "explanationEn": "Genitive ending for \"das Jahr\" after \"eines\":",
+        "promptDe": "Innerhalb eines ___ habe ich Deutsch gelernt."
       },
       {
         "id": "b1-u22-e4",
@@ -11574,7 +11598,7 @@
       {
         "id": "b1-u22-t3",
         "type": "gap_fill",
-        "promptBn": "\"___ der Öffnungszeiten können Sie jederzeit anrufen.\" (ভেতরে / চলাকালীন)",
+        "promptBn": "(ভেতরে / চলাকালীন)",
         "promptEn": "\"Within opening hours...\" (die Öffnungszeiten Pl.):",
         "options": [
           "Innerhalb",
@@ -11584,7 +11608,8 @@
         ],
         "correctAnswer": "Innerhalb",
         "explanationBn": "সময়ের সীমার ভেতরে বোঝাতে Innerhalb + Genitiv (der Öffnungszeiten)।",
-        "explanationEn": "\"Within opening hours...\" (die Öffnungszeiten Pl.):"
+        "explanationEn": "\"Within opening hours...\" (die Öffnungszeiten Pl.):",
+        "promptDe": "___ der Öffnungszeiten können Sie jederzeit anrufen."
       },
       {
         "id": "b1-u22-t4",
@@ -11823,7 +11848,7 @@
       {
         "id": "b1-u23-e3",
         "type": "gap_fill",
-        "promptBn": "\"বাক্যাংশটি পুরো করুন (ärgern über): \"Ich ärgere mich ___, dass der Zug ausfällt.\"",
+        "promptBn": "\"বাক্যাংশটি পুরো করুন (ärgern über)",
         "promptEn": "Placeholder before a dass-clause (über):",
         "options": [
           "darüber",
@@ -11833,7 +11858,8 @@
         ],
         "correctAnswer": "darüber",
         "explanationBn": "\"sich ärgern über\"-এর আগে placeholder হিসেবে \"darüber\" বসে!",
-        "explanationEn": "Placeholder before a dass-clause (über):"
+        "explanationEn": "Placeholder before a dass-clause (über):",
+        "promptDe": "Ich ärgere mich ___, dass der Zug ausfällt."
       },
       {
         "id": "b1-u23-e4",
@@ -12087,7 +12113,7 @@
       {
         "id": "b1-u23-t3",
         "type": "gap_fill",
-        "promptBn": "\"___ telefonierst du gerade? – Mit meiner Schwester!\" (মানুষ!)",
+        "promptBn": "(মানুষ!)",
         "promptEn": "Person question with \"telefonieren mit\":",
         "options": [
           "Mit wem",
@@ -12097,7 +12123,8 @@
         ],
         "correctAnswer": "Mit wem",
         "explanationBn": "বোন একজন মানুষ (Person), আর \"mit\" Dativ নেয় -> তাই \"Mit wem?\"!",
-        "explanationEn": "Person question with \"telefonieren mit\":"
+        "explanationEn": "Person question with \"telefonieren mit\":",
+        "promptDe": "___ telefonierst du gerade? – Mit meiner Schwester!"
       },
       {
         "id": "b1-u23-t4",
@@ -12334,7 +12361,7 @@
       {
         "id": "b1-u24-e3",
         "type": "gap_fill",
-        "promptBn": "সঙ্গীর সাথে একমত হোন (\"zustimmen\" + Dativ): \"Da stimme ich ___ vollkommen zu!\"",
+        "promptBn": "সঙ্গীর সাথে একমত হোন (\"zustimmen\" + Dativ)",
         "promptEn": "Correct pronoun after \"zustimmen\":",
         "options": [
           "dir",
@@ -12344,7 +12371,8 @@
         ],
         "correctAnswer": "dir",
         "explanationBn": "\"zustimmen\" Dativ নেয় -> তাই \"ich stimme dir zu\" (তোমার সাথে একমত)।",
-        "explanationEn": "Correct pronoun after \"zustimmen\":"
+        "explanationEn": "Correct pronoun after \"zustimmen\":",
+        "promptDe": "Da stimme ich ___ vollkommen zu!"
       },
       {
         "id": "b1-u24-e4",
@@ -12582,7 +12610,7 @@
       {
         "id": "b1-u24-t2",
         "type": "gap_fill",
-        "promptBn": "\"Ich muss Ihrem Einwand leider ___.\" (+ Dativ, অসম্মতি জানানো)",
+        "promptBn": "(+ Dativ, অসম্মতি জানানো)",
         "promptEn": "Politely disagree with someone’s point:",
         "options": [
           "widersprechen",
@@ -12592,7 +12620,8 @@
         ],
         "correctAnswer": "widersprechen",
         "explanationBn": "widersprechen = কারো মতের বিরোধিতা করা / ভিন্নমত জানানো।",
-        "explanationEn": "Politely disagree with someone’s point:"
+        "explanationEn": "Politely disagree with someone’s point:",
+        "promptDe": "Ich muss Ihrem Einwand leider ___."
       },
       {
         "id": "b1-u24-t3",
@@ -12645,7 +12674,7 @@
       {
         "id": "b1-u24-t6",
         "type": "gap_fill",
-        "promptBn": "\"Ich schlage ___, dass wir gemeinsam den Text üben.\"",
+        "promptBn": "Separable verb \"vorschlagen\" prefix:",
         "promptEn": "Separable verb \"vorschlagen\" prefix:",
         "options": [
           "vor",
@@ -12655,7 +12684,8 @@
         ],
         "correctAnswer": "vor",
         "explanationBn": "vorschlagen -> Ich schlage ... vor।",
-        "explanationEn": "Separable verb \"vorschlagen\" prefix:"
+        "explanationEn": "Separable verb \"vorschlagen\" prefix:",
+        "promptDe": "Ich schlage ___, dass wir gemeinsam den Text üben."
       },
       {
         "id": "b1-u24-test-art",
@@ -12849,7 +12879,7 @@
       {
         "id": "b1-u25-e3",
         "type": "gap_fill",
-        "promptBn": "Relativsatz + Präposition (die Prüfung, auf + Akk.): \"Die Prüfung, ___ wir warten, beginnt gleich.\"",
+        "promptBn": "Relativsatz + Präposition (die Prüfung, auf + Akk.)",
         "promptEn": "Relative pronoun after \"auf\" for \"die Prüfung\":",
         "options": [
           "auf die",
@@ -12859,7 +12889,8 @@
         ],
         "correctAnswer": "auf die",
         "explanationBn": "নির্দিষ্ট বিশেষ্য (die Prüfung) সামনে থাকলে Relativpronomen \"auf die\" বসে (worauf নয়)।",
-        "explanationEn": "Relative pronoun after \"auf\" for \"die Prüfung\":"
+        "explanationEn": "Relative pronoun after \"auf\" for \"die Prüfung\":",
+        "promptDe": "Die Prüfung, ___ wir warten, beginnt gleich."
       },
       {
         "id": "b1-u25-e4",
@@ -13101,7 +13132,7 @@
       {
         "id": "b1-u25-t2",
         "type": "gap_fill",
-        "promptBn": "\"Ich schicke die E-Mail ab, ___ den Anhang zweimal zu prüfen.\" (\"ছাড়া\" বোঝাতে)",
+        "promptBn": "(\"ছাড়া\" বোঝাতে)",
         "promptEn": "\"without checking the attachment twice\":",
         "options": [
           "ohne",
@@ -13111,7 +13142,8 @@
         ],
         "correctAnswer": "ohne",
         "explanationBn": "কোনো কিছু না করেই -> ohne ... zu + Infinitiv।",
-        "explanationEn": "\"without checking the attachment twice\":"
+        "explanationEn": "\"without checking the attachment twice\":",
+        "promptDe": "Ich schicke die E-Mail ab, ___ den Anhang zweimal zu prüfen."
       },
       {
         "id": "b1-u25-t3",

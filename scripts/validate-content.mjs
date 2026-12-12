@@ -22,6 +22,9 @@ const checkExerciseList = (unitId, label, items) => {
       errors.push(`${unitId} ${label} item incomplete: ${item.id}`);
       continue;
     }
+    if (item.type === 'gap_fill' && !(item.promptDe ?? '').includes('___')) {
+      errors.push(`${unitId} ${item.id}: gap_fill needs promptDe containing ___`);
+    }
     if (item.type === 'sentence_builder') {
       if (!Array.isArray(item.tiles) || item.tiles.length < 3) {
         errors.push(`${unitId} ${item.id}: sentence_builder needs >=3 tiles`);

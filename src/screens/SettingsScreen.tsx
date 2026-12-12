@@ -648,7 +648,7 @@ export function SettingsScreen({
         <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
           <label className="stack-sm" style={{ flex: '1 1 200px', gap: '0.2rem' }}>
             <span className="muted" style={{ fontSize: '0.8rem' }}>
-              {t(lang, 'AI মডেল নাম (ডিফল্ট: gemini-2.5-flash)', 'Model name (default: gemini-2.5-flash)')}
+              {t(lang, `AI মডেল নাম (ডিফল্ট: ${DEFAULT_GEMINI_MODEL})`, `Model name (default: ${DEFAULT_GEMINI_MODEL})`)}
             </span>
             <input
               type="text"
