@@ -36,7 +36,7 @@ import {
   saveSettings,
 } from './services/storage';
 import { loadSyllabus, type LoadedSyllabus } from './services/contentLoader';
-import { mergeProgressStates } from './services/cloudSync';
+import { mergeProgressStates, subscribeGoogleAuth, syncProgressToCloud } from './services/cloudSync';
 import {
   createInitialCard,
   recordMistake,
@@ -120,6 +120,52 @@ export function App() {
       return next;
     });
   };
+
+  // Automatic cloud sync: only when already signed in, online, and the data really changed.
+  const settingsRef = useRef(settings);
+  const progressRef = useRef(progress);
+  const lastSyncedJson = useRef<string | null>(null);
+  const signedIn = useRef(false);
+  const syncing = useRef(false);
+  useEffect(() => {
+    settingsRef.current = settings;
+    progressRef.current = progress;
+  }, [settings, progress]);
+
+  useEffect(() => {
+    if (!ready || !settings.onboardingCompleted) return;
+    const unsub = subscribeGoogleAuth(settings, (user) => {
+      signedIn.current = Boolean(user);
+    });
+    return () => unsub();
+  }, [ready, settings]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const run = async () => {
+      if (!signedIn.current || syncing.current) return;
+      if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+      const json = JSON.stringify(progressRef.current);
+      if (json === lastSyncedJson.current) return;
+      syncing.current = true;
+      try {
+        const res = await syncProgressToCloud(settingsRef.current, progressRef.current);
+        if (res.ok && res.mergedProgress) {
+          lastSyncedJson.current = JSON.stringify(res.mergedProgress);
+          if (lastSyncedJson.current !== json) {
+            const merged = res.mergedProgress;
+            updateProgress((prev) => mergeProgressStates(prev, merged));
+          }
+          updateSettings({ lastSyncedAt: res.syncedAt ?? Date.now() });
+        }
+      } finally {
+        syncing.current = false;
+      }
+    };
+    const id = window.setTimeout(() => void run(), 30000);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ready, progress]);
 
   const vocabByUnit = useMemo(() => {
     const map = new Map<string, VocabWord[]>();
@@ -381,8 +427,18 @@ export function App() {
                     completedAt:
                       bestStars > 0 ? existing.completedAt ?? Date.now() : existing.completedAt,
                   };
+                  // Replays pay little XP: a step only pays in full the first time, or when the score improves.
+                  const improved =
+                    (patch.exercisesScore ?? 0) > existing.exercisesScore ||
+                    (patch.testScore ?? 0) > existing.testScore ||
+                    (patch.stars ?? 0) > existing.stars;
+                  const firstTime =
+                    (patch.wordsCompleted && !existing.wordsCompleted) ||
+                    (patch.dialogueCompleted && !existing.dialogueCompleted) ||
+                    (patch.grammarCompleted && !existing.grammarCompleted);
+                  const xpFactor = firstTime || improved ? 1 : 0.2;
                   const withLog = logStudyProgress(prev, {
-                    xp: patch.xpDelta ?? 0,
+                    xp: Math.round((patch.xpDelta ?? 0) * xpFactor),
                     minutes: patch.minutesDelta ?? 0,
                     exercises: patch.exercisesDelta ?? 0,
                   });
@@ -466,6 +522,16 @@ export function App() {
                         ...logged,
                         srsCards: { ...logged.srsCards, [wordId]: updatedCard },
                       };
+                    });
+                  }}
+                  onQuizAnswer={(wordId: string, correct: boolean) => {
+                    updateProgress((prev) => {
+                      const logged = logStudyProgress(prev, { xp: correct ? 2 : 0, minutes: 0, words: 1 });
+                      const card = logged.srsCards[wordId];
+                      // A miss always reschedules the word soon; a hit only counts when the card was due.
+                      if (!card || (correct && card.dueAt > Date.now())) return logged;
+                      const updated = reviewSRSCard(card, correct ? 'good' : 'again');
+                      return { ...logged, srsCards: { ...logged.srsCards, [wordId]: updated } };
                     });
                   }}
                   onResolveMistake={(mistakeId: string) => {

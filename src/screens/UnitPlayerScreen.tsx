@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { sameAnswer, shuffle } from '../engine/quizGen';
 import {
   ArrowLeft,
   ArrowRight,
@@ -84,6 +85,9 @@ export function UnitPlayerScreen({
   const [isCorrect, setIsCorrect] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [finalTestPct, setFinalTestPct] = useState<number | null>(null);
+  // Each run gets a fresh random order; missed items come back once at the end (a retry round).
+  const [queue, setQueue] = useState<ExerciseItem[]>([]);
+  const [baseTotal, setBaseTotal] = useState(0);
 
   useEffect(() => {
     return () => {
@@ -96,7 +100,7 @@ export function UnitPlayerScreen({
     return glossary.filter((g) => idSet.has(g.id));
   }, [glossary, unit.grammarTip.termIds]);
 
-  const activeItems = stage === 'test' ? unit.unitTest : unit.exercises;
+  const activeItems = queue;
   const currentItem = activeItems[itemIdx];
   const currentWord = words[wordIdx];
 
@@ -113,6 +117,13 @@ export function UnitPlayerScreen({
     void stopSpeaking();
     setPlayingLineIdx(-1);
     if (next === 'exercises' || next === 'test') {
+      const base = next === 'test' ? unit.unitTest : unit.exercises;
+      setQueue(
+        shuffle(base).map((it) =>
+          it.options && it.type !== 'article_tap' ? { ...it, options: shuffle(it.options) } : it
+        )
+      );
+      setBaseTotal(base.length);
       resetRunner();
     }
     setStage(next);
@@ -158,16 +169,18 @@ export function UnitPlayerScreen({
     const answer = currentAnswerText.trim();
     if (!answer) return;
 
-    const ok = answer === currentItem.correctAnswer.trim();
+    const ok = sameAnswer(answer, currentItem.correctAnswer);
+    const isRetry = itemIdx >= baseTotal;
     setSubmitted(true);
     setIsCorrect(ok);
     if (ok) {
-      setCorrectCount((c) => c + 1);
+      if (!isRetry) setCorrectCount((c) => c + 1);
       if (currentItem.audioText) {
         void speakGerman(currentItem.audioText, settings.ttsSpeed);
       }
     } else {
       onRecordMistake(unit.id, currentItem, answer);
+      if (!isRetry) setQueue((q) => [...q, currentItem]);
     }
   };
 
@@ -181,7 +194,7 @@ export function UnitPlayerScreen({
       return;
     }
 
-    const total = activeItems.length;
+    const total = baseTotal;
     const pct = Math.round((correctCount / Math.max(1, total)) * 100);
 
     if (stage === 'exercises') {
@@ -473,6 +486,11 @@ export function UnitPlayerScreen({
                 : t(lang, 'মিশ্র অনুশীলন', 'Interactive Drill')}{' '}
               ({itemIdx + 1} / {activeItems.length})
             </span>
+            {itemIdx >= baseTotal && (
+              <span className="muted" style={{ fontWeight: 700 }}>
+                {t(lang, '🔁 ভুলগুলো আবার', '🔁 Retry missed')}
+              </span>
+            )}
             <span className="muted" style={{ fontWeight: 700 }}>
               {t(lang, 'সঠিক:', 'Correct:')} {correctCount}
             </span>

@@ -77,9 +77,11 @@ describe('Wortweg App Smoke Flow', () => {
     await waitFor(() => {
       expect(screen.getByText(/Interactive Drill \(1 \/ 16\)/i)).toBeInTheDocument();
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Guten Morgen' }));
+    // Drill order and option order are shuffled, so pick the first option and just expect feedback.
+    const firstOption = document.querySelector('.option-btn') as HTMLElement;
+    fireEvent.click(firstOption);
     fireEvent.click(screen.getByRole('button', { name: /Check Answer/i }));
-    expect(screen.getByText(/Correct! Great job!/i)).toBeInTheDocument();
+    expect(document.querySelector('.option-btn.correct')).not.toBeNull();
 
     // Exit unit and test Skills Hub (Hören -> Transcript unlock, Lesen, Sprechen, Schreiben)
     fireEvent.click(screen.getByRole('button', { name: /Back/i }));

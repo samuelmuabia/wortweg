@@ -5,13 +5,15 @@ import type { UserProgressState, UserSettings } from '../types/progress';
 import { getDueCards, type ReviewQuality } from '../engine/sm2';
 import { ArticleBadge } from '../components/ArticleBadge';
 import { AudioButton } from '../components/AudioButton';
+import { WordQuiz } from '../components/WordQuiz';
 import { t } from '../i18n/labels';
 
 interface ReviewScreenProps {
   settings: UserSettings;
   progress: UserProgressState;
   vocab: VocabWord[];
-  initialTab?: 'srs' | 'mistakes' | 'wordlist';
+  initialTab?: 'srs' | 'mistakes' | 'wordlist' | 'quiz';
+  onQuizAnswer: (wordId: string, correct: boolean) => void;
   onReviewCard: (wordId: string, quality: ReviewQuality) => void;
   onResolveMistake: (mistakeId: string) => void;
 }
@@ -23,9 +25,10 @@ export function ReviewScreen({
   initialTab = 'srs',
   onReviewCard,
   onResolveMistake,
+  onQuizAnswer,
 }: ReviewScreenProps) {
   const lang = settings.language;
-  const [tab, setTab] = useState<'srs' | 'mistakes' | 'wordlist'>(initialTab);
+  const [tab, setTab] = useState<'srs' | 'mistakes' | 'wordlist' | 'quiz'>(initialTab);
   const [revealed, setRevealed] = useState(false);
   const [nowTs, setNowTs] = useState(() => Date.now());
 
@@ -83,6 +86,13 @@ export function ReviewScreen({
           </button>
           <button
             type="button"
+            className={`pill-btn ${tab === 'quiz' ? 'active' : ''}`}
+            onClick={() => setTab('quiz')}
+          >
+            {t(lang, 'কুইজ', 'Quiz')}
+          </button>
+          <button
+            type="button"
             className={`pill-btn ${tab === 'mistakes' ? 'active' : ''}`}
             onClick={() => setTab('mistakes')}
           >
@@ -99,6 +109,10 @@ export function ReviewScreen({
           </button>
         </div>
       </div>
+
+      {tab === 'quiz' && (
+        <WordQuiz settings={settings} progress={progress} vocab={vocab} onAnswer={onQuizAnswer} />
+      )}
 
       {/* TAB 1: SM-2 */}
       {tab === 'srs' && (
