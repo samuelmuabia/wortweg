@@ -4,13 +4,14 @@ import { Preferences } from '@capacitor/preferences';
 const PREF_KEY_API = 'wortweg_secret_gemini_key';
 const PREF_KEY_MODEL = 'wortweg_gemini_model';
 export const DEFAULT_GEMINI_MODEL = 'gemini-3.6-flash';
-/** The previous app default. New API keys often cannot use it, so it is upgraded automatically. */
-const LEGACY_DEFAULT_MODEL = 'gemini-2.5-flash';
 
-function sanitizeModelName(raw?: string | null): string {
-  const cleaned = (raw ?? '').trim();
-  if (!cleaned || cleaned === LEGACY_DEFAULT_MODEL) return DEFAULT_GEMINI_MODEL;
-  return cleaned;
+export function normalizeModelName(raw?: string | null): string {
+  return (raw ?? '').trim().replace(/^models\//i, '');
+}
+
+function resolveStoredModel(raw?: string | null): string {
+  const cleaned = normalizeModelName(raw);
+  return cleaned || DEFAULT_GEMINI_MODEL;
 }
 
 /**
@@ -30,7 +31,7 @@ export async function loadGeminiCredentials(): Promise<{ apiKey: string; model: 
       }
       return {
         apiKey: (keyRes.value ?? '').trim(),
-        model: sanitizeModelName(modelRes.value),
+        model: resolveStoredModel(modelRes.value),
       };
     } catch {
       // Fallback to web storage if Preferences is unavailable
@@ -40,7 +41,7 @@ export async function loadGeminiCredentials(): Promise<{ apiKey: string; model: 
   if (typeof localStorage !== 'undefined') {
     return {
       apiKey: (localStorage.getItem(PREF_KEY_API) ?? '').trim(),
-      model: sanitizeModelName(localStorage.getItem(PREF_KEY_MODEL)),
+      model: resolveStoredModel(localStorage.getItem(PREF_KEY_MODEL)),
     };
   }
 
@@ -77,7 +78,7 @@ export async function removeGeminiApiKey(): Promise<void> {
 }
 
 export async function saveGeminiModel(model: string): Promise<string> {
-  const cleaned = sanitizeModelName(model);
+  const cleaned = resolveStoredModel(model);
   if (Capacitor.isNativePlatform()) {
     try {
       await Preferences.set({ key: PREF_KEY_MODEL, value: cleaned });
@@ -86,7 +87,11 @@ export async function saveGeminiModel(model: string): Promise<string> {
     }
   }
   if (typeof localStorage !== 'undefined') {
-    localStorage.setItem(PREF_KEY_MODEL, cleaned);
+    try {
+      localStorage.setItem(PREF_KEY_MODEL, cleaned);
+    } catch {
+      // Ignore quota errors
+    }
   }
   return cleaned;
 }

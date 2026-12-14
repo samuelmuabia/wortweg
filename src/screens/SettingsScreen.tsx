@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 import type { FontScale, UserProgressState, UserSettings } from '../types/progress';
 import { testAICredentials, type AICredentials } from '../ai';
-import { DEFAULT_GEMINI_MODEL } from '../ai/keyStore';
+import { DEFAULT_GEMINI_MODEL, normalizeModelName } from '../ai/keyStore';
 import {
   DEFAULT_DEBUG_PACKAGE_NAME,
   DEFAULT_DEBUG_SHA1,
@@ -68,8 +68,10 @@ export function SettingsScreen({
   const [reminderStatus, setReminderStatus] = useState<string | null>(null);
 
   const [showApiKey, setShowApiKey] = useState(false);
+  const [modelDraft, setModelDraft] = useState<string | null>(null);
   const [testingKey, setTestingKey] = useState(false);
   const [keyTestStatus, setKeyTestStatus] = useState<{ ok: boolean; msg: string } | null>(null);
+  const modelInputValue = modelDraft ?? aiCredentials.model;
 
   const [cloudUser, setCloudUser] = useState<CloudUserSummary | null>(() =>
     getCurrentGoogleUser(settings)
@@ -609,8 +611,8 @@ export function SettingsScreen({
         <p className="muted" style={{ margin: 0, fontSize: '0.86rem' }}>
           {t(
             lang,
-            'এই কীটি শুধুমাত্র আপনার ডিভাইসে নিরাপদ লোকাল স্টোরেজে থাকে — ব্যাকআপ বা ক্লাউড সিঙ্কে যায় না। কী ছাড়াও সব অফলাইন পাঠ সম্পূর্ণ চালু থাকে।',
-            'Stored strictly locally on this device (never exported in backups or cloud sync). All built-in offline lessons work without it.'
+            'এই কীটি শুধুমাত্র আপনার ডিভাইসে নিরাপদ লোকাল স্টোরেজে থাকে — ব্যাকআপ বা ক্লাউড সিঙ্কে যায় না। Google AI Studio Key তৈরি করলে Application restriction "None" রাখুন। কী ছাড়াও সব অফলাইন পাঠ সম্পূর্ণ চালু থাকে।',
+            'Stored strictly locally on this device (never exported in backups or cloud sync). Keep API key application restrictions set to "None" in Google AI Studio. All built-in offline lessons work without it.'
           )}
         </p>
 
@@ -652,8 +654,23 @@ export function SettingsScreen({
             </span>
             <input
               type="text"
-              value={aiCredentials.model}
-              onChange={(e) => void onUpdateAICredentials({ model: e.target.value })}
+              value={modelInputValue}
+              onChange={(e) => {
+                const raw = e.target.value;
+                setModelDraft(raw);
+                setKeyTestStatus(null);
+                const normalized = normalizeModelName(raw);
+                if (normalized) {
+                  void onUpdateAICredentials({ model: normalized });
+                }
+              }}
+              onBlur={() => {
+                const finalModel = normalizeModelName(modelInputValue) || DEFAULT_GEMINI_MODEL;
+                setModelDraft(null);
+                if (finalModel !== aiCredentials.model) {
+                  void onUpdateAICredentials({ model: finalModel });
+                }
+              }}
               placeholder={DEFAULT_GEMINI_MODEL}
               aria-label="Gemini Model Name"
               style={{
@@ -689,6 +706,26 @@ export function SettingsScreen({
           </label>
         </div>
 
+        <div className="row-wrap" style={{ gap: '0.35rem' }}>
+          {(['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.6-flash'] as const).map(
+            (preset) => (
+              <button
+                key={preset}
+                type="button"
+                className={`pill-btn ${normalizeModelName(modelInputValue) === preset ? 'active' : ''}`}
+                style={{ fontSize: '0.76rem', padding: '0.25rem 0.6rem' }}
+                onClick={() => {
+                  setModelDraft(null);
+                  setKeyTestStatus(null);
+                  void onUpdateAICredentials({ model: preset });
+                }}
+              >
+                {preset}
+              </button>
+            )
+          )}
+        </div>
+
         <div className="row-wrap">
           <button
             type="button"
@@ -697,14 +734,32 @@ export function SettingsScreen({
             onClick={async () => {
               setTestingKey(true);
               setKeyTestStatus(null);
-              const res = await testAICredentials(aiCredentials);
-              setTestingKey(false);
-              setKeyTestStatus({
-                ok: res.ok,
-                msg: res.ok
-                  ? t(lang, 'সফল! আপনার Gemini Key সঠিকভাবে কাজ করছে।', 'Success! Gemini API key verified.')
-                  : t(lang, res.messageBn, res.messageEn),
+              const chosenModel = normalizeModelName(modelInputValue) || DEFAULT_GEMINI_MODEL;
+              const res = await testAICredentials({
+                apiKey: aiCredentials.apiKey,
+                model: chosenModel,
               });
+              setTestingKey(false);
+              if (res.ok) {
+                const verifiedModel = res.data.activeModel ?? chosenModel;
+                if (verifiedModel !== aiCredentials.model) {
+                  setModelDraft(null);
+                  await onUpdateAICredentials({ model: verifiedModel });
+                }
+                setKeyTestStatus({
+                  ok: true,
+                  msg: t(
+                    lang,
+                    `সফল! আপনার Gemini Key সঠিকভাবে কাজ করছে (${verifiedModel})।`,
+                    `Success! Gemini API key verified (${verifiedModel}).`
+                  ),
+                });
+              } else {
+                setKeyTestStatus({
+                  ok: false,
+                  msg: t(lang, res.messageBn, res.messageEn),
+                });
+              }
             }}
           >
             <ShieldCheck size={15} />

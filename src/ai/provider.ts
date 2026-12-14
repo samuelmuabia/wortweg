@@ -14,10 +14,11 @@ export interface AIStructuredRequest<T> {
   temperature: number;
   validator: (raw: unknown) => T | null;
   timeoutMs?: number;
+  maxOutputTokens?: number;
 }
 
 export type AIStructuredResult<T> =
-  | { ok: true; data: T }
+  | { ok: true; data: T; usedModel?: string }
   | {
       ok: false;
       code: AIErrorCode;
@@ -31,5 +32,8 @@ export interface AIProvider {
     credentials: { apiKey: string; model: string },
     req: AIStructuredRequest<T>
   ): Promise<AIStructuredResult<T>>;
-  testKey(credentials: { apiKey: string; model: string }): Promise<AIStructuredResult<{ ok: true }>>;
+  testKey(credentials: {
+    apiKey: string;
+    model: string;
+  }): Promise<AIStructuredResult<{ ok: true; activeModel?: string }>>;
 }

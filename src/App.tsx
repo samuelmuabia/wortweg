@@ -21,6 +21,7 @@ import type { SkillKey, UserProgressState, UserSettings } from './types/progress
 import {
   DEFAULT_GEMINI_MODEL,
   loadGeminiCredentials,
+  normalizeModelName,
   removeGeminiApiKey,
   saveGeminiApiKey,
   saveGeminiModel,
@@ -124,13 +125,15 @@ export function App() {
   // Automatic cloud sync: only when already signed in, online, and the data really changed.
   const settingsRef = useRef(settings);
   const progressRef = useRef(progress);
+  const aiCredentialsRef = useRef(aiCredentials);
   const lastSyncedJson = useRef<string | null>(null);
   const signedIn = useRef(false);
   const syncing = useRef(false);
   useEffect(() => {
     settingsRef.current = settings;
     progressRef.current = progress;
-  }, [settings, progress]);
+    aiCredentialsRef.current = aiCredentials;
+  }, [settings, progress, aiCredentials]);
 
   useEffect(() => {
     if (!ready || !settings.onboardingCompleted) return;
@@ -677,16 +680,22 @@ export function App() {
                   progress={progress}
                   onUpdateSettings={updateSettings}
                   onUpdateAICredentials={async (patch) => {
+                    const prev = aiCredentialsRef.current;
                     const nextKey =
-                      patch.apiKey !== undefined ? patch.apiKey.trim() : aiCredentials.apiKey;
+                      patch.apiKey !== undefined ? patch.apiKey.trim() : prev.apiKey;
                     const nextModel =
                       patch.model !== undefined
-                        ? await saveGeminiModel(patch.model)
-                        : aiCredentials.model;
+                        ? normalizeModelName(patch.model) || DEFAULT_GEMINI_MODEL
+                        : prev.model;
+                    const updated = { apiKey: nextKey, model: nextModel };
+                    aiCredentialsRef.current = updated;
+                    setAiCredentials(updated);
                     if (patch.apiKey !== undefined) {
                       await saveGeminiApiKey(nextKey);
                     }
-                    setAiCredentials({ apiKey: nextKey, model: nextModel });
+                    if (patch.model !== undefined) {
+                      await saveGeminiModel(nextModel);
+                    }
                   }}
                   onRemoveAIKey={async () => {
                     await removeGeminiApiKey();

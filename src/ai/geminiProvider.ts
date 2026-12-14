@@ -1,48 +1,103 @@
 import type { AIErrorCode, AIProvider, AIStructuredRequest, AIStructuredResult } from './provider';
-import { DEFAULT_GEMINI_MODEL } from './keyStore';
+import { DEFAULT_GEMINI_MODEL, normalizeModelName } from './keyStore';
 
 const GEMINI_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
 const DEFAULT_TIMEOUT_MS = 25_000;
+const FALLBACK_FLASH_MODELS = [
+  'gemini-2.5-flash',
+  'gemini-2.5-flash-lite',
+  'gemini-3-flash-preview',
+  'gemini-3.6-flash',
+] as const;
+
+function sanitizeApiMessage(msg: string): string {
+  return msg.replace(/AIza[0-9A-Za-z_-]+/g, '[redacted]').trim().slice(0, 180);
+}
+
+function isAbortError(err: unknown): boolean {
+  if (err instanceof DOMException && err.name === 'AbortError') return true;
+  return (
+    typeof err === 'object' &&
+    err !== null &&
+    'name' in err &&
+    (err as { name?: unknown }).name === 'AbortError'
+  );
+}
 
 function mapHttpError(
   status: number,
   apiMessage = ''
 ): { code: AIErrorCode; messageBn: string; messageEn: string } {
-  const keyProblem = /api key not valid|api_key_invalid|permission_denied|unregistered/i.test(apiMessage);
-  if (status === 404 || (status === 400 && /model/i.test(apiMessage) && !keyProblem)) {
+  const safeMsg = sanitizeApiMessage(apiMessage);
+  const keyProblem = /api key not valid|api_key_invalid|unregistered/i.test(safeMsg);
+
+  if (status === 404 || (status === 400 && /model|not found|is not supported/i.test(safeMsg) && !keyProblem)) {
     return {
       code: 'unknown',
       messageBn:
-        'এই AI মডেলের নাম পাওয়া যায়নি বা আপনার কীর জন্য চালু নেই। Settings-এ মডেলের নাম বদলে (যেমন gemini-3.6-flash) আবার চেষ্টা করুন।',
+        `এই AI মডেলটি আপনার কীর জন্য পাওয়া যায়নি (HTTP ${status})। Settings-এ "${DEFAULT_GEMINI_MODEL}" বা "কী পরীক্ষা করুন" চাপুন।${safeMsg ? ` (${safeMsg})` : ''}`,
       messageEn:
-        'This AI model name was not found or is not available for your key. Change the model name in Settings (for example gemini-3.6-flash) and try again.',
+        `This AI model is unavailable for your key (HTTP ${status}). Try "${DEFAULT_GEMINI_MODEL}" or tap "Test key" to auto-detect a working model.${safeMsg ? ` (${safeMsg})` : ''}`,
     };
   }
+
   if (status === 400 && !keyProblem) {
     return {
       code: 'unknown',
-      messageBn: `AI অনুরোধটি গ্রহণযোগ্য হয়নি (HTTP 400)। ${apiMessage ? `কারণ: ${apiMessage.slice(0, 160)}` : ''}`.trim(),
-      messageEn: `The AI request was rejected (HTTP 400). ${apiMessage ? `Reason: ${apiMessage.slice(0, 160)}` : ''}`.trim(),
+      messageBn: `AI অনুরোধটি গ্রহণযোগ্য হয়নি (HTTP 400)। ${safeMsg ? `কারণ: ${safeMsg}` : ''}`.trim(),
+      messageEn: `The AI request was rejected (HTTP 400). ${safeMsg ? `Reason: ${safeMsg}` : ''}`.trim(),
     };
   }
-  if (status === 400 || status === 401 || status === 403) {
+
+  if (status === 403) {
+    const restrictionHint = /referer|android|blocked|ip|origin/i.test(safeMsg);
+    const apiDisabledHint = /has not been used|disabled|not enabled/i.test(safeMsg);
+    if (restrictionHint) {
+      return {
+        code: 'invalid_key',
+        messageBn: `API Key-তে অ্যাপ/ওয়েবসাইট Restriction থাকার কারণে ব্লক হয়েছে (HTTP 403)। Google AI Studio / Cloud Console-এ Key restriction "None" রাখুন।${safeMsg ? ` (${safeMsg})` : ''}`,
+        messageEn: `API key was blocked by application/referrer restrictions (HTTP 403). Set Key restrictions to "None" in Google AI Studio / Cloud Console.${safeMsg ? ` (${safeMsg})` : ''}`,
+      };
+    }
+    if (apiDisabledHint) {
+      return {
+        code: 'invalid_key',
+        messageBn: `এই প্রজেক্টে Generative Language API চালু নেই (HTTP 403)। Google AI Studio থেকে নতুন কী তৈরি করুন।${safeMsg ? ` (${safeMsg})` : ''}`,
+        messageEn: `Generative Language API is not enabled for this key's project (HTTP 403). Create a new key in Google AI Studio.${safeMsg ? ` (${safeMsg})` : ''}`,
+      };
+    }
     return {
       code: 'invalid_key',
-      messageBn: 'Gemini API Key-টি সঠিক নয় বা অনুমোদিত নয়। Settings থেকে কীটি পরীক্ষা করুন।',
-      messageEn: 'Gemini API key is invalid or unauthorized. Please check your key in Settings.',
+      messageBn: `Gemini API Key-টি অনুমোদিত নয় বা বাতিল হয়েছে (HTTP 403)।${safeMsg ? ` (${safeMsg})` : ''}`,
+      messageEn: `Gemini API key is invalid or unauthorized (HTTP 403).${safeMsg ? ` (${safeMsg})` : ''}`,
     };
   }
+
+  if (status === 400 || status === 401) {
+    return {
+      code: 'invalid_key',
+      messageBn: `Gemini API Key-টি সঠিক নয় বা অনুমোদিত নয় (HTTP ${status})। Settings থেকে কীটি পরীক্ষা করুন।${safeMsg ? ` (${safeMsg})` : ''}`,
+      messageEn: `Gemini API key is invalid or unauthorized (HTTP ${status}). Please check your key in Settings.${safeMsg ? ` (${safeMsg})` : ''}`,
+    };
+  }
+
   if (status === 429) {
+    const zeroLimit = /limit:\s*0|free_tier/i.test(safeMsg);
     return {
       code: 'rate_limit',
-      messageBn: 'API ব্যবহারের সীমা (Quota/Rate limit) সাময়িকভাবে শেষ। একটু পর আবার চেষ্টা করুন।',
-      messageEn: 'Gemini quota/rate limit reached. Please wait a moment and try again.',
+      messageBn: zeroLimit
+        ? `এই মডেলের ফ্রি কোটা বর্তমানে বন্ধ/০ (HTTP 429)। অন্য মডেল (যেমন gemini-2.5-flash-lite) চেষ্টা করুন অথবা কী পরীক্ষা করুন।${safeMsg ? ` (${safeMsg})` : ''}`
+        : `API ব্যবহারের সীমা (Quota/Rate limit) সাময়িকভাবে শেষ (HTTP 429)। একটু পর আবার চেষ্টা করুন।${safeMsg ? ` (${safeMsg})` : ''}`,
+      messageEn: zeroLimit
+        ? `Free-tier quota for this model is 0 or restricted (HTTP 429). Try another Flash model (e.g. gemini-2.5-flash-lite) or tap "Test key".${safeMsg ? ` (${safeMsg})` : ''}`
+        : `Gemini quota/rate limit reached (HTTP 429). Please wait a moment and try again.${safeMsg ? ` (${safeMsg})` : ''}`,
     };
   }
+
   return {
     code: 'unknown',
-    messageBn: `সার্ভার থেকে ত্রুটি এসেছে (HTTP ${status})। অফলাইন কনটেন্ট চালু রয়েছে।`,
-    messageEn: `Gemini service returned HTTP ${status}. Offline content remains available.`,
+    messageBn: `সার্ভার থেকে ত্রুটি এসেছে (HTTP ${status})।${safeMsg ? ` (${safeMsg})` : ''}`,
+    messageEn: `Gemini service returned HTTP ${status}.${safeMsg ? ` (${safeMsg})` : ''}`,
   };
 }
 
@@ -83,7 +138,7 @@ async function callGeminiOnce<T>(
     }
 > {
   const key = credentials.apiKey.trim();
-  const model = (credentials.model || DEFAULT_GEMINI_MODEL).trim();
+  const model = normalizeModelName(credentials.model) || DEFAULT_GEMINI_MODEL;
   const endpoint = `${GEMINI_BASE}/${encodeURIComponent(model)}:generateContent`;
 
   const controller = new AbortController();
@@ -115,6 +170,9 @@ async function callGeminiOnce<T>(
           responseMimeType: 'application/json',
           responseSchema: req.responseSchema,
           temperature: Math.min(0.4, Math.max(0.1, req.temperature)),
+          ...(typeof req.maxOutputTokens === 'number'
+            ? { maxOutputTokens: req.maxOutputTokens }
+            : {}),
         },
       }),
     });
@@ -177,7 +235,7 @@ async function callGeminiOnce<T>(
     return { ok: true, data: validated };
   } catch (err) {
     clearTimeout(timer);
-    if (err instanceof DOMException && err.name === 'AbortError') {
+    if (isAbortError(err)) {
       return {
         ok: false,
         retryableSchema: false,
@@ -192,6 +250,79 @@ async function callGeminiOnce<T>(
       code: 'offline',
       messageBn: 'নেটওয়ার্ক সংযোগ পাওয়া যায়নি। আপনি অফলাইনে থাকলে বিল্ট-ইন পাঠ ব্যবহার করতে পারেন।',
       messageEn: 'Network unavailable. Built-in offline content remains fully usable.',
+    };
+  }
+}
+
+interface ListModelsOutcome {
+  ok: boolean;
+  models: string[];
+  code?: AIErrorCode;
+  messageBn?: string;
+  messageEn?: string;
+}
+
+async function listAvailableFlashModels(apiKey: string): Promise<ListModelsOutcome> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 7_000);
+  try {
+    const res = await fetch(`${GEMINI_BASE}?pageSize=50`, {
+      method: 'GET',
+      headers: { 'x-goog-api-key': apiKey.trim() },
+      signal: controller.signal,
+    });
+    clearTimeout(timer);
+    if (!res.ok) {
+      let apiMessage = '';
+      try {
+        const errBody = (await res.json()) as { error?: { message?: string } };
+        apiMessage = String(errBody?.error?.message ?? '');
+      } catch {
+        // Ignore body parse errors
+      }
+      const mapped = mapHttpError(res.status, apiMessage);
+      return { ok: false, models: [], ...mapped };
+    }
+    const data = (await res.json()) as {
+      models?: Array<{ name?: string; supportedGenerationMethods?: string[] }>;
+    };
+    const ids = (data.models ?? [])
+      .filter(
+        (m) =>
+          Array.isArray(m.supportedGenerationMethods) &&
+          m.supportedGenerationMethods.includes('generateContent')
+      )
+      .map((m) => normalizeModelName(m.name))
+      .filter(Boolean);
+    ids.sort((a, b) => {
+      const score = (id: string) =>
+        id === DEFAULT_GEMINI_MODEL
+          ? 0
+          : /flash-lite/i.test(id)
+            ? 2
+            : /flash/i.test(id) && !/image|tts|audio|live|thinking/i.test(id)
+              ? 1
+              : 3;
+      return score(a) - score(b);
+    });
+    return { ok: true, models: ids };
+  } catch (err) {
+    clearTimeout(timer);
+    if (isAbortError(err)) {
+      return {
+        ok: false,
+        models: [],
+        code: 'timeout',
+        messageBn: 'Google AI সার্ভারে (generativelanguage.googleapis.com) সংযোগ টাইমআউট হয়েছে। VPN/ফায়ারওয়াল/ইন্টারনেট পরীক্ষা করুন।',
+        messageEn: 'Connection to generativelanguage.googleapis.com timed out. Check VPN, firewall, ad-blocker, or network.',
+      };
+    }
+    return {
+      ok: false,
+      models: [],
+      code: 'offline',
+      messageBn: 'Google AI সার্ভারে পৌঁছানো যায়নি। নেটওয়ার্ক বা ব্রাউজার ব্লকার পরীক্ষা করুন।',
+      messageEn: 'Could not reach generativelanguage.googleapis.com. Check network or browser blockers.',
     };
   }
 }
@@ -233,18 +364,22 @@ export const geminiProvider: AIProvider = {
     };
 
     let first = await callWithRetry(credentials);
-    // If the chosen model keeps failing (overloaded or not available for this key), fall back once to the default model.
-    const chosen = (credentials.model || DEFAULT_GEMINI_MODEL).trim();
+    // If the chosen model keeps failing (overloaded, 404, 429 limit:0, or timeout), fall back to stable Flash.
+    const chosen = normalizeModelName(credentials.model) || DEFAULT_GEMINI_MODEL;
+    const secondaryFallback =
+      chosen !== DEFAULT_GEMINI_MODEL ? DEFAULT_GEMINI_MODEL : 'gemini-2.5-flash';
     if (
       !first.ok &&
-      chosen !== DEFAULT_GEMINI_MODEL &&
-      (first.retryableServer || first.status === 404)
+      chosen !== secondaryFallback &&
+      (first.retryableServer || first.status === 404 || first.status === 429 || first.code === 'timeout')
     ) {
-      const fallback = await callWithRetry({ ...credentials, model: DEFAULT_GEMINI_MODEL });
-      if (fallback.ok) return { ok: true, data: fallback.data };
+      const fallback = await callWithRetry({ ...credentials, model: secondaryFallback });
+      if (fallback.ok) {
+        return { ok: true, data: fallback.data, usedModel: secondaryFallback };
+      }
     }
     if (first.ok) {
-      return { ok: true, data: first.data };
+      return { ok: true, data: first.data, usedModel: chosen };
     }
 
     if (first.retryableSchema) {
@@ -255,7 +390,7 @@ export const geminiProvider: AIProvider = {
         'IMPORTANT RETRY: Your previous JSON failed strict schema validation. Return ONLY clean valid JSON matching all required fields, enum types, and exact option values.'
       );
       if (retry.ok) {
-        return { ok: true, data: retry.data };
+        return { ok: true, data: retry.data, usedModel: chosen };
       }
       return {
         ok: false,
@@ -274,7 +409,7 @@ export const geminiProvider: AIProvider = {
   },
 
   async testKey(credentials: { apiKey: string; model: string }) {
-    return this.generateStructured(credentials, {
+    const pingReq: AIStructuredRequest<{ ok: true }> = {
       systemInstruction: 'Return JSON {"ok": true}.',
       userPrompt: 'Ping check.',
       responseSchema: {
@@ -288,6 +423,75 @@ export const geminiProvider: AIProvider = {
         typeof raw === 'object' && raw !== null && (raw as { ok?: boolean }).ok === true
           ? { ok: true as const }
           : null,
-    });
+    };
+
+    const chosen = normalizeModelName(credentials.model) || DEFAULT_GEMINI_MODEL;
+    const primary = await this.generateStructured({ apiKey: credentials.apiKey, model: chosen }, pingReq);
+    if (primary.ok) {
+      return {
+        ok: true as const,
+        data: { ok: true as const, activeModel: primary.usedModel ?? chosen },
+      };
+    }
+
+    if (
+      primary.code === 'no_key' ||
+      primary.code === 'offline' ||
+      primary.code === 'invalid_key'
+    ) {
+      return primary;
+    }
+
+    // Check which models actually exist for this key on Google AI Studio before more timeouts.
+    const listOutcome = await listAvailableFlashModels(credentials.apiKey);
+    if (!listOutcome.ok) {
+      if (listOutcome.code === 'invalid_key' || listOutcome.code === 'timeout' || listOutcome.code === 'offline') {
+        return {
+          ok: false as const,
+          code: listOutcome.code,
+          messageBn: listOutcome.messageBn ?? primary.messageBn,
+          messageEn: listOutcome.messageEn ?? primary.messageEn,
+        };
+      }
+    }
+
+    const tried = new Set<string>([
+      chosen,
+      chosen !== DEFAULT_GEMINI_MODEL ? DEFAULT_GEMINI_MODEL : 'gemini-2.5-flash',
+    ]);
+    const candidates = [...new Set([...listOutcome.models, ...FALLBACK_FLASH_MODELS])].filter(
+      (id) =>
+        id &&
+        !tried.has(id) &&
+        /flash/i.test(id) &&
+        !/image|tts|audio|live|thinking|robotics/i.test(id)
+    );
+
+    for (const candidate of candidates.slice(0, 2)) {
+      const probe = await callGeminiOnce({ apiKey: credentials.apiKey, model: candidate }, pingReq);
+      if (probe.ok) {
+        return { ok: true as const, data: { ok: true as const, activeModel: candidate } };
+      }
+      if (probe.code === 'invalid_key') {
+        return {
+          ok: false as const,
+          code: probe.code,
+          messageBn: probe.messageBn,
+          messageEn: probe.messageEn,
+        };
+      }
+    }
+
+    if (listOutcome.ok && listOutcome.models.length > 0) {
+      const sample = listOutcome.models.slice(0, 4).join(', ');
+      return {
+        ok: false as const,
+        code: primary.code,
+        messageBn: `${primary.messageBn} (আপনার কীর জন্য চালু মডেল: ${sample})`,
+        messageEn: `${primary.messageEn} (Models available on your key: ${sample})`,
+      };
+    }
+
+    return primary;
   },
 };

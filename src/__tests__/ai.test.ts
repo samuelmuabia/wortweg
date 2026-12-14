@@ -314,10 +314,60 @@ describe('Gemini Provider HTTP Transport, Retry & Error Handling', () => {
     expect(urls[urls.length - 1]).toContain('gemini-3.6-flash');
   });
 
-  it('maps 401 and 429 cleanly without leaking the key', async () => {
+  it('allows switching to gemini-2.5-flash, strips models/ prefix, and auto-detects a working model in testKey', async () => {
+    await saveGeminiModel('models/gemini-2.5-flash');
+    const saved = await loadGeminiCredentials();
+    expect(saved.model).toBe('gemini-2.5-flash');
+
+    const urls: string[] = [];
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => ({ ok: false, status: 403 }))
+      vi.fn(async (url: string) => {
+        urls.push(url);
+        if (
+          url.includes('gemini-3.6-flash:generateContent') ||
+          url.includes('gemini-2.5-flash:generateContent')
+        ) {
+          return { ok: false, status: 404, json: async () => ({ error: { message: 'Model not found' } }) };
+        }
+        if (url.endsWith('/models?pageSize=50')) {
+          return {
+            ok: true,
+            json: async () => ({
+              models: [
+                {
+                  name: 'models/gemini-2.5-flash-lite',
+                  supportedGenerationMethods: ['generateContent'],
+                },
+              ],
+            }),
+          };
+        }
+        return {
+          ok: true,
+          json: async () => ({
+            candidates: [{ content: { parts: [{ text: JSON.stringify({ ok: true }) }] } }],
+          }),
+        };
+      })
+    );
+
+    const detected = await geminiProvider.testKey({ apiKey: 'AIza-test', model: 'gemini-3.6-flash' });
+    expect(detected.ok).toBe(true);
+    if (detected.ok) {
+      expect(detected.data.activeModel).toBe('gemini-2.5-flash-lite');
+    }
+    expect(urls.some((u) => u.includes('models%2F'))).toBe(false);
+  });
+
+  it('maps 403 and 429 cleanly with reasons without leaking the API key', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => ({
+        ok: false,
+        status: 403,
+        json: async () => ({ error: { message: 'Requests from referer https://localhost are blocked. AIza-secret-should-not-leak' } }),
+      }))
     );
     const badKey = await geminiProvider.testKey({
       apiKey: 'AIza-secret-should-not-leak',
@@ -326,12 +376,17 @@ describe('Gemini Provider HTTP Transport, Retry & Error Handling', () => {
     expect(badKey.ok).toBe(false);
     if (!badKey.ok) {
       expect(badKey.code).toBe('invalid_key');
+      expect(badKey.messageEn).toContain('HTTP 403');
       expect(badKey.messageEn).not.toContain('AIza-secret-should-not-leak');
     }
 
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => ({ ok: false, status: 429 }))
+      vi.fn(async () => ({
+        ok: false,
+        status: 429,
+        json: async () => ({ error: { message: 'Quota exceeded, limit: 0' } }),
+      }))
     );
     const quota = await geminiProvider.testKey({
       apiKey: 'AIza-test',
@@ -340,6 +395,32 @@ describe('Gemini Provider HTTP Transport, Retry & Error Handling', () => {
     expect(quota.ok).toBe(false);
     if (!quota.ok) {
       expect(quota.code).toBe('rate_limit');
+      expect(quota.messageEn).toContain('HTTP 429');
+    }
+  });
+
+  it('falls back to gemini-2.5-flash when the default model times out', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        if (url.includes('gemini-3.6-flash')) {
+          const abortErr = new Error('The operation was aborted.');
+          abortErr.name = 'AbortError';
+          throw abortErr;
+        }
+        return {
+          ok: true,
+          json: async () => ({
+            candidates: [{ content: { parts: [{ text: JSON.stringify({ ok: true }) }] } }],
+          }),
+        };
+      })
+    );
+
+    const res = await geminiProvider.testKey({ apiKey: 'AIza-test', model: 'gemini-3.6-flash' });
+    expect(res.ok).toBe(true);
+    if (res.ok) {
+      expect(res.data.activeModel).toBe('gemini-2.5-flash');
     }
   });
 });
