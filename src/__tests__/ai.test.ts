@@ -287,6 +287,33 @@ describe('Gemini Provider HTTP Transport, Retry & Error Handling', () => {
     expect(callCount).toBe(2);
   });
 
+  it('retries repeated 503s and then falls back to the default model', async () => {
+    vi.useFakeTimers();
+    const urls: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        urls.push(url);
+        if (url.includes('gemini-4-hydrogen')) {
+          return { ok: false, status: 503, json: async () => ({ error: { message: 'overloaded' } }) };
+        }
+        return {
+          ok: true,
+          json: async () => ({
+            candidates: [{ content: { parts: [{ text: JSON.stringify({ ok: true }) }] } }],
+          }),
+        };
+      })
+    );
+    const pending = geminiProvider.testKey({ apiKey: 'AIza-test', model: 'gemini-4-hydrogen' });
+    await vi.runAllTimersAsync();
+    const res = await pending;
+    vi.useRealTimers();
+    expect(res.ok).toBe(true);
+    expect(urls.filter((u) => u.includes('gemini-4-hydrogen'))).toHaveLength(4);
+    expect(urls[urls.length - 1]).toContain('gemini-3.6-flash');
+  });
+
   it('maps 401 and 429 cleanly without leaking the key', async () => {
     vi.stubGlobal(
       'fetch',

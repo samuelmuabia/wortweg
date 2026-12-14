@@ -76,6 +76,7 @@ async function callGeminiOnce<T>(
       ok: false;
       retryableSchema: boolean;
       retryableServer?: boolean;
+      status?: number;
       code: AIErrorCode;
       messageBn: string;
       messageEn: string;
@@ -132,6 +133,7 @@ async function callGeminiOnce<T>(
         ok: false,
         retryableSchema: false,
         retryableServer: res.status >= 500 && res.status < 600,
+        status: res.status,
         ...mapHttpError(res.status, apiMessage),
       };
     }
@@ -219,11 +221,27 @@ export const geminiProvider: AIProvider = {
       };
     }
 
-    let first = await callGeminiOnce(credentials, req);
-    if (!first.ok && first.retryableServer) {
-      // Gemini returns 503 "model overloaded" often; one short retry usually succeeds.
-      await new Promise((r) => setTimeout(r, 1200));
-      first = await callGeminiOnce(credentials, req);
+    // Gemini often answers 503 "overloaded" for a moment: retry with growing pauses (1.5s, 3s, 6s).
+    const callWithRetry = async (creds: { apiKey: string; model: string }) => {
+      let res = await callGeminiOnce(creds, req);
+      for (const wait of [1500, 3000, 6000]) {
+        if (res.ok || !res.retryableServer) break;
+        await new Promise((r) => setTimeout(r, wait));
+        res = await callGeminiOnce(creds, req);
+      }
+      return res;
+    };
+
+    let first = await callWithRetry(credentials);
+    // If the chosen model keeps failing (overloaded or not available for this key), fall back once to the default model.
+    const chosen = (credentials.model || DEFAULT_GEMINI_MODEL).trim();
+    if (
+      !first.ok &&
+      chosen !== DEFAULT_GEMINI_MODEL &&
+      (first.retryableServer || first.status === 404)
+    ) {
+      const fallback = await callWithRetry({ ...credentials, model: DEFAULT_GEMINI_MODEL });
+      if (fallback.ok) return { ok: true, data: fallback.data };
     }
     if (first.ok) {
       return { ok: true, data: first.data };
