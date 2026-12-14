@@ -6,13 +6,17 @@ import { getDueCards, type ReviewQuality } from '../engine/sm2';
 import { ArticleBadge } from '../components/ArticleBadge';
 import { AudioButton } from '../components/AudioButton';
 import { WordQuiz } from '../components/WordQuiz';
+import { DailySession } from '../components/DailySession';
+import type { QuizQuestion } from '../engine/quizGen';
 import { t } from '../i18n/labels';
 
 interface ReviewScreenProps {
   settings: UserSettings;
   progress: UserProgressState;
   vocab: VocabWord[];
-  initialTab?: 'srs' | 'mistakes' | 'wordlist' | 'quiz';
+  initialTab?: 'srs' | 'mistakes' | 'wordlist' | 'quiz' | 'session';
+  onSessionAnswer: (q: QuizQuestion, correct: boolean) => void;
+  onSessionComplete: (score: number, total: number) => void;
   onQuizAnswer: (wordId: string, correct: boolean) => void;
   onReviewCard: (wordId: string, quality: ReviewQuality) => void;
   onResolveMistake: (mistakeId: string) => void;
@@ -26,9 +30,11 @@ export function ReviewScreen({
   onReviewCard,
   onResolveMistake,
   onQuizAnswer,
+  onSessionAnswer,
+  onSessionComplete,
 }: ReviewScreenProps) {
   const lang = settings.language;
-  const [tab, setTab] = useState<'srs' | 'mistakes' | 'wordlist' | 'quiz'>(initialTab);
+  const [tab, setTab] = useState<'srs' | 'mistakes' | 'wordlist' | 'quiz' | 'session'>(initialTab);
   const [revealed, setRevealed] = useState(false);
   const [nowTs, setNowTs] = useState(() => Date.now());
 
@@ -86,6 +92,13 @@ export function ReviewScreen({
           </button>
           <button
             type="button"
+            className={`pill-btn ${tab === 'session' ? 'active' : ''}`}
+            onClick={() => setTab('session')}
+          >
+            {t(lang, 'আজকের সেশন', 'Session')}
+          </button>
+          <button
+            type="button"
             className={`pill-btn ${tab === 'quiz' ? 'active' : ''}`}
             onClick={() => setTab('quiz')}
           >
@@ -109,6 +122,16 @@ export function ReviewScreen({
           </button>
         </div>
       </div>
+
+      {tab === 'session' && (
+        <DailySession
+          settings={settings}
+          progress={progress}
+          vocab={vocab}
+          onAnswer={onSessionAnswer}
+          onComplete={onSessionComplete}
+        />
+      )}
 
       {tab === 'quiz' && (
         <WordQuiz settings={settings} progress={progress} vocab={vocab} onAnswer={onQuizAnswer} />

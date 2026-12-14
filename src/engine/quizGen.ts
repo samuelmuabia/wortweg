@@ -1,15 +1,19 @@
 import type { CEFRLevel, VocabWord } from '../types/content';
-import type { SRSCardProgress } from '../types/progress';
+import type { MistakeEntry, SRSCardProgress } from '../types/progress';
 
-export type QuizKind = 'de_to_meaning' | 'meaning_to_de' | 'article';
+export type QuizKind = 'de_to_meaning' | 'meaning_to_de' | 'article' | 'type_de' | 'type_mistake';
 
 export interface QuizQuestion {
   id: string;
   kind: QuizKind;
   wordId: string;
   prompt: string;
-  options: string[];
+  options: string[]; // empty = the learner types the answer
   answer: string;
+  hint?: string;
+  mistakeId?: string;
+  exampleDe?: string;
+  exampleTr?: string;
 }
 
 export function shuffle<T>(items: readonly T[], rand: () => number = Math.random): T[] {
@@ -46,67 +50,140 @@ export function weightWords(
   return [...words].sort((a, b) => score(b) - score(a));
 }
 
+function exampleOf(w: VocabWord, lang: 'bn' | 'en') {
+  const ex = w.examples?.[0];
+  return { exampleDe: ex?.de, exampleTr: ex ? (lang === 'bn' ? ex.bn : ex.en) : undefined };
+}
+
 export function buildQuiz(opts: {
   vocab: VocabWord[];
   cards: Record<string, SRSCardProgress>;
   levels: CEFRLevel[];
   lang: 'bn' | 'en';
   count?: number;
+  typed?: boolean;
   now?: number;
   rand?: () => number;
 }): QuizQuestion[] {
-  const { vocab, cards, levels, lang, count = 10, now = Date.now(), rand = Math.random } = opts;
+  const { vocab, cards, levels, lang, count = 10, typed = false, now = Date.now(), rand = Math.random } = opts;
   const pool = vocab.filter((w) => levels.includes(w.level));
   if (pool.length < 4) return [];
-  const meaning = (w: VocabWord) => (lang === 'bn' ? w.meaningBn : w.meaningEn);
   const picks = weightWords(pool, cards, now, rand).slice(0, count);
   const questions: QuizQuestion[] = [];
-
   picks.forEach((w, i) => {
-    const hasArticle = Boolean(w.article);
-    const roll = rand();
-    const kind: QuizKind = hasArticle && roll < 0.25 ? 'article' : roll < 0.65 ? 'de_to_meaning' : 'meaning_to_de';
-
-    if (kind === 'article') {
-      questions.push({
-        id: `q${i}-${w.id}`,
-        kind,
-        wordId: w.id,
-        prompt: w.word,
-        options: ['der', 'die', 'das'],
-        answer: w.article as string,
-      });
-      return;
-    }
-
-    const sameKind = pool.filter(
-      (o) => o.id !== w.id && o.partOfSpeech === w.partOfSpeech && meaning(o) !== meaning(w) && displayWord(o) !== displayWord(w)
-    );
-    const others = (sameKind.length >= 3 ? sameKind : pool.filter((o) => o.id !== w.id && meaning(o) !== meaning(w) && displayWord(o) !== displayWord(w)));
-    const distractors = shuffle(others, rand).slice(0, 3);
-    if (kind === 'de_to_meaning') {
-      questions.push({
-        id: `q${i}-${w.id}`,
-        kind,
-        wordId: w.id,
-        prompt: displayWord(w),
-        options: shuffle([meaning(w), ...distractors.map(meaning)], rand),
-        answer: meaning(w),
-      });
-    } else {
-      questions.push({
-        id: `q${i}-${w.id}`,
-        kind,
-        wordId: w.id,
-        prompt: meaning(w),
-        options: shuffle([displayWord(w), ...distractors.map(displayWord)], rand),
-        answer: displayWord(w),
-      });
-    }
+    const q = questionForWord(w, i, pool, lang, typed, rand);
+    if (q) questions.push(q);
   });
+  return questions;
+}
 
-  // options must be unique
-  return questions.filter((q) => new Set(q.options).size === q.options.length);
+function questionForWord(
+  w: VocabWord,
+  i: number,
+  pool: VocabWord[],
+  lang: 'bn' | 'en',
+  typed: boolean,
+  rand: () => number
+): QuizQuestion | null {
+  const meaning = (x: VocabWord) => (lang === 'bn' ? x.meaningBn : x.meaningEn);
+  const roll = rand();
+  let kind: QuizKind =
+    w.article && roll < 0.25 ? 'article' : roll < 0.65 ? 'de_to_meaning' : 'meaning_to_de';
+  if (typed && kind === 'meaning_to_de') kind = 'type_de';
+  const base = { id: `q${i}-${w.id}`, wordId: w.id, ...exampleOf(w, lang) };
+
+  if (kind === 'article') {
+    return { ...base, kind, prompt: w.word, options: ['der', 'die', 'das'], answer: w.article as string };
+  }
+  if (kind === 'type_de') {
+    return { ...base, kind, prompt: meaning(w), options: [], answer: displayWord(w) };
+  }
+  const others = pool.filter(
+    (o) => o.id !== w.id && meaning(o) !== meaning(w) && displayWord(o) !== displayWord(w)
+  );
+  const sameKind = others.filter((o) => o.partOfSpeech === w.partOfSpeech);
+  const distractors = shuffle(sameKind.length >= 3 ? sameKind : others, rand).slice(0, 3);
+  const options =
+    kind === 'de_to_meaning'
+      ? shuffle([meaning(w), ...distractors.map(meaning)], rand)
+      : shuffle([displayWord(w), ...distractors.map(displayWord)], rand);
+  if (new Set(options).size !== options.length) return null;
+  return {
+    ...base,
+    kind,
+    prompt: kind === 'de_to_meaning' ? displayWord(w) : meaning(w),
+    options,
+    answer: kind === 'de_to_meaning' ? meaning(w) : displayWord(w),
+  };
+}
+
+/** A mixed daily session: missed items (typed), due cards, then weak or new words. */
+export function buildSessionQuestions(opts: {
+  vocab: VocabWord[];
+  cards: Record<string, SRSCardProgress>;
+  mistakes: MistakeEntry[];
+  levels: CEFRLevel[];
+  lang: 'bn' | 'en';
+  count?: number;
+  now?: number;
+  rand?: () => number;
+}): QuizQuestion[] {
+  const { vocab, cards, mistakes, levels, lang, count = 15, now = Date.now(), rand = Math.random } = opts;
+  const out: QuizQuestion[] = [];
+
+  shuffle(mistakes.filter((m) => !m.resolved), rand)
+    .slice(0, Math.min(5, Math.floor(count / 3)))
+    .forEach((m, i) => {
+      out.push({
+        id: `m${i}-${m.id}`,
+        kind: 'type_mistake',
+        wordId: '',
+        mistakeId: m.id,
+        prompt: m.promptDe || m.promptEn || m.promptBn,
+        hint: m.promptDe ? m.promptEn || m.promptBn : undefined,
+        options: [],
+        answer: m.correctAnswer,
+      });
+    });
+
+  const pool = vocab.filter((w) => levels.includes(w.level));
+  if (pool.length >= 4) {
+    const dueIds = new Set(
+      Object.values(cards)
+        .filter((c) => c.dueAt <= now)
+        .map((c) => c.wordId)
+    );
+    const due = pool.filter((w) => dueIds.has(w.id));
+    const rest = weightWords(
+      pool.filter((w) => !dueIds.has(w.id)),
+      cards,
+      now,
+      rand
+    );
+    const words = [...shuffle(due, rand).slice(0, 6), ...rest].slice(0, count - out.length);
+    words.forEach((w, i) => {
+      const q = questionForWord(w, 100 + i, pool, lang, i % 3 === 0, rand);
+      if (q) out.push(q);
+    });
+  }
+  return shuffle(out, rand).slice(0, count);
+}
+
+/** German typing tolerance: ä=ae, ö=oe, ü=ue, ß=ss so learners without a German keyboard are not punished. */
+export function foldGerman(s: string): string {
+  return s
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/[.!?]+$/u, '')
+    .toLowerCase()
+    .replace(/ä/g, 'ae')
+    .replace(/ö/g, 'oe')
+    .replace(/ü/g, 'ue')
+    .replace(/ß/g, 'ss');
+}
+
+export function sameGerman(a: string, b: string): boolean {
+  return foldGerman(a) === foldGerman(b);
 }
 
 /** Case/spacing/trailing-punctuation tolerant comparison for typed-style answers. */

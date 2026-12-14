@@ -73,7 +73,7 @@ export function App() {
 
   const [tab, setTab] = useState<NavTab>('home');
   const [pathLevel, setPathLevel] = useState<CEFRLevel>('A1');
-  const [reviewSubTab, setReviewSubTab] = useState<'srs' | 'mistakes' | 'wordlist'>('srs');
+  const [reviewSubTab, setReviewSubTab] = useState<'srs' | 'mistakes' | 'wordlist' | 'quiz' | 'session'>('srs');
   const [activeSkill, setActiveSkill] = useState<SkillKey>('hoeren');
   const [activeUnitId, setActiveUnitId] = useState<string | null>(null);
 
@@ -166,6 +166,17 @@ export function App() {
     return () => window.clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, progress]);
+
+  const answerWord = (wordId: string, correct: boolean) => {
+    updateProgress((prev) => {
+      const logged = logStudyProgress(prev, { xp: correct ? 2 : 0, minutes: 0, words: 1 });
+      const card = logged.srsCards[wordId];
+      // A miss always reschedules the word soon; a hit only counts when the card was due.
+      if (!card || (correct && card.dueAt > Date.now())) return logged;
+      const updated = reviewSRSCard(card, correct ? 'good' : 'again');
+      return { ...logged, srsCards: { ...logged.srsCards, [wordId]: updated } };
+    });
+  };
 
   const vocabByUnit = useMemo(() => {
     const map = new Map<string, VocabWord[]>();
@@ -524,15 +535,21 @@ export function App() {
                       };
                     });
                   }}
-                  onQuizAnswer={(wordId: string, correct: boolean) => {
-                    updateProgress((prev) => {
-                      const logged = logStudyProgress(prev, { xp: correct ? 2 : 0, minutes: 0, words: 1 });
-                      const card = logged.srsCards[wordId];
-                      // A miss always reschedules the word soon; a hit only counts when the card was due.
-                      if (!card || (correct && card.dueAt > Date.now())) return logged;
-                      const updated = reviewSRSCard(card, correct ? 'good' : 'again');
-                      return { ...logged, srsCards: { ...logged.srsCards, [wordId]: updated } };
-                    });
+                  onQuizAnswer={(wordId: string, correct: boolean) => answerWord(wordId, correct)}
+                  onSessionAnswer={(q, correct) => {
+                    if (q.mistakeId) {
+                      if (correct) {
+                        const id = q.mistakeId;
+                        updateProgress((prev) => ({ ...prev, mistakes: resolveMistake(prev.mistakes, id) }));
+                      }
+                    } else {
+                      answerWord(q.wordId, correct);
+                    }
+                  }}
+                  onSessionComplete={(score, total) => {
+                    updateProgress((prev) =>
+                      logStudyProgress(prev, { xp: 10 + score * 2, minutes: Math.max(1, Math.round(total / 2)) })
+                    );
                   }}
                   onResolveMistake={(mistakeId: string) => {
                     updateProgress((prev) => {

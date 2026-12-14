@@ -53,3 +53,34 @@ describe('quizGen', () => {
     expect(sameAnswer('der', 'die')).toBe(false);
   });
 });
+
+import { buildSessionQuestions, sameGerman } from '../engine/quizGen';
+import type { MistakeEntry } from '../types/progress';
+
+describe('typed answers and daily session', () => {
+  it('accepts ae/oe/ue/ss for umlauts and ß, ignores case and final dot', () => {
+    expect(sameGerman('Maedchen', 'Mädchen')).toBe(true);
+    expect(sameGerman('die strasse.', 'die Straße')).toBe(true);
+    expect(sameGerman('der Tisch', 'die Tisch')).toBe(false);
+  });
+
+  it('builds typed questions in typed mode', () => {
+    const qs = buildQuiz({ vocab, cards: {}, levels: ['A1'], lang: 'en', count: 20, typed: true, rand: () => 0.9 });
+    expect(qs.some((q) => q.kind === 'type_de' && q.options.length === 0)).toBe(true);
+  });
+
+  it('mixes open mistakes (typed) with word questions and skips resolved ones', () => {
+    const m = (id: string, resolved: boolean): MistakeEntry => ({
+      id, unitId: 'u', promptDe: 'Ich ___ müde.', promptBn: 'x', promptEn: 'I am tired', userAnswer: 'a',
+      correctAnswer: 'bin', explanationBn: '', explanationEn: '', wrongCount: 1, resolved, updatedAt: 1,
+    });
+    const qs = buildSessionQuestions({
+      vocab, cards: {}, mistakes: [m('m1', false), m('m2', true)], levels: ['A1'], lang: 'en', count: 15,
+    });
+    const mistakeQs = qs.filter((q) => q.kind === 'type_mistake');
+    expect(mistakeQs).toHaveLength(1);
+    expect(mistakeQs[0].mistakeId).toBe('m1');
+    expect(qs.length).toBeLessThanOrEqual(15);
+    expect(qs.length).toBeGreaterThan(5);
+  });
+});
