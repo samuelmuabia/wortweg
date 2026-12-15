@@ -1,0 +1,1119 @@
+{
+ "families": [
+  {
+   "id": "fahren",
+   "root": "fahr-",
+   "titleBn": "চালানো / যাওয়া (গাড়ি, ট্রেনে)",
+   "members": [
+    {
+     "word": "fahren",
+     "meaningBn": "চালানো, (যানে) যাওয়া",
+     "meaningEn": "to drive, to go (by vehicle)"
+    },
+    {
+     "word": "die Fahrt",
+     "meaningBn": "যাত্রা",
+     "meaningEn": "journey"
+    },
+    {
+     "word": "der Fahrer",
+     "meaningBn": "চালক",
+     "meaningEn": "driver"
+    },
+    {
+     "word": "die Fahrkarte",
+     "meaningBn": "টিকিট",
+     "meaningEn": "ticket"
+    },
+    {
+     "word": "der Fahrplan",
+     "meaningBn": "সময়সূচি",
+     "meaningEn": "timetable"
+    },
+    {
+     "word": "abfahren",
+     "meaningBn": "ছেড়ে যাওয়া",
+     "meaningEn": "to depart"
+    },
+    {
+     "word": "die Abfahrt",
+     "meaningBn": "প্রস্থান",
+     "meaningEn": "departure"
+    }
+   ]
+  },
+  {
+   "id": "arbeiten",
+   "root": "arbeit-",
+   "titleBn": "কাজ",
+   "members": [
+    {
+     "word": "arbeiten",
+     "meaningBn": "কাজ করা",
+     "meaningEn": "to work"
+    },
+    {
+     "word": "die Arbeit",
+     "meaningBn": "কাজ",
+     "meaningEn": "work"
+    },
+    {
+     "word": "der Arbeiter",
+     "meaningBn": "শ্রমিক",
+     "meaningEn": "worker"
+    },
+    {
+     "word": "der Arbeitgeber",
+     "meaningBn": "নিয়োগকর্তা",
+     "meaningEn": "employer"
+    },
+    {
+     "word": "der Arbeitsplatz",
+     "meaningBn": "কর্মস্থল",
+     "meaningEn": "workplace"
+    },
+    {
+     "word": "arbeitslos",
+     "meaningBn": "বেকার",
+     "meaningEn": "unemployed"
+    },
+    {
+     "word": "die Zusammenarbeit",
+     "meaningBn": "সহযোগিতা",
+     "meaningEn": "cooperation"
+    }
+   ]
+  },
+  {
+   "id": "sprechen",
+   "root": "sprech- / sprach-",
+   "titleBn": "কথা বলা",
+   "members": [
+    {
+     "word": "sprechen",
+     "meaningBn": "কথা বলা",
+     "meaningEn": "to speak"
+    },
+    {
+     "word": "die Sprache",
+     "meaningBn": "ভাষা",
+     "meaningEn": "language"
+    },
+    {
+     "word": "das Gespräch",
+     "meaningBn": "কথোপকথন",
+     "meaningEn": "conversation"
+    },
+    {
+     "word": "die Aussprache",
+     "meaningBn": "উচ্চারণ",
+     "meaningEn": "pronunciation"
+    },
+    {
+     "word": "besprechen",
+     "meaningBn": "আলোচনা করা",
+     "meaningEn": "to discuss"
+    },
+    {
+     "word": "versprechen",
+     "meaningBn": "প্রতিশ্রুতি দেওয়া",
+     "meaningEn": "to promise"
+    },
+    {
+     "word": "der Sprecher",
+     "meaningBn": "বক্তা",
+     "meaningEn": "speaker"
+    }
+   ]
+  },
+  {
+   "id": "schreiben",
+   "root": "schreib- / schrift-",
+   "titleBn": "লেখা",
+   "members": [
+    {
+     "word": "schreiben",
+     "meaningBn": "লেখা",
+     "meaningEn": "to write"
+    },
+    {
+     "word": "die Schrift",
+     "meaningBn": "লেখা / হরফ",
+     "meaningEn": "writing / script"
+    },
+    {
+     "word": "schriftlich",
+     "meaningBn": "লিখিতভাবে",
+     "meaningEn": "in writing"
+    },
+    {
+     "word": "beschreiben",
+     "meaningBn": "বর্ণনা করা",
+     "meaningEn": "to describe"
+    },
+    {
+     "word": "die Beschreibung",
+     "meaningBn": "বর্ণনা",
+     "meaningEn": "description"
+    },
+    {
+     "word": "unterschreiben",
+     "meaningBn": "সই করা",
+     "meaningEn": "to sign"
+    },
+    {
+     "word": "die Unterschrift",
+     "meaningBn": "স্বাক্ষর",
+     "meaningEn": "signature"
+    }
+   ]
+  },
+  {
+   "id": "leben",
+   "root": "leb-",
+   "titleBn": "জীবন / বাঁচা",
+   "members": [
+    {
+     "word": "leben",
+     "meaningBn": "বাঁচা, থাকা",
+     "meaningEn": "to live"
+    },
+    {
+     "word": "das Leben",
+     "meaningBn": "জীবন",
+     "meaningEn": "life"
+    },
+    {
+     "word": "lebendig",
+     "meaningBn": "জীবন্ত",
+     "meaningEn": "alive, lively"
+    },
+    {
+     "word": "der Lebenslauf",
+     "meaningBn": "সিভি",
+     "meaningEn": "CV"
+    },
+    {
+     "word": "die Lebensmittel",
+     "meaningBn": "খাদ্যদ্রব্য",
+     "meaningEn": "groceries, food"
+    },
+    {
+     "word": "erleben",
+     "meaningBn": "অভিজ্ঞতা করা",
+     "meaningEn": "to experience"
+    },
+    {
+     "word": "das Erlebnis",
+     "meaningBn": "অভিজ্ঞতা",
+     "meaningEn": "experience"
+    }
+   ]
+  },
+  {
+   "id": "kaufen",
+   "root": "kauf- / verkauf-",
+   "titleBn": "কেনা-বেচা",
+   "members": [
+    {
+     "word": "kaufen",
+     "meaningBn": "কেনা",
+     "meaningEn": "to buy"
+    },
+    {
+     "word": "einkaufen",
+     "meaningBn": "কেনাকাটা করা",
+     "meaningEn": "to shop"
+    },
+    {
+     "word": "der Einkauf",
+     "meaningBn": "কেনাকাটা",
+     "meaningEn": "purchase, shopping"
+    },
+    {
+     "word": "verkaufen",
+     "meaningBn": "বিক্রি করা",
+     "meaningEn": "to sell"
+    },
+    {
+     "word": "der Verkäufer",
+     "meaningBn": "বিক্রেতা",
+     "meaningEn": "seller, shop assistant"
+    },
+    {
+     "word": "der Verkauf",
+     "meaningBn": "বিক্রি",
+     "meaningEn": "sale"
+    },
+    {
+     "word": "der Käufer",
+     "meaningBn": "ক্রেতা",
+     "meaningEn": "buyer"
+    }
+   ]
+  },
+  {
+   "id": "wohnen",
+   "root": "wohn-",
+   "titleBn": "বাস করা",
+   "members": [
+    {
+     "word": "wohnen",
+     "meaningBn": "বাস করা",
+     "meaningEn": "to live (reside)"
+    },
+    {
+     "word": "die Wohnung",
+     "meaningBn": "বাসা, ফ্ল্যাট",
+     "meaningEn": "flat"
+    },
+    {
+     "word": "der Bewohner",
+     "meaningBn": "বাসিন্দা",
+     "meaningEn": "resident"
+    },
+    {
+     "word": "der Wohnort",
+     "meaningBn": "বাসস্থান",
+     "meaningEn": "place of residence"
+    },
+    {
+     "word": "das Wohnzimmer",
+     "meaningBn": "বসার ঘর",
+     "meaningEn": "living room"
+    },
+    {
+     "word": "die Wohngemeinschaft",
+     "meaningBn": "শেয়ার করা বাসা",
+     "meaningEn": "shared flat"
+    },
+    {
+     "word": "der Einwohner",
+     "meaningBn": "অধিবাসী",
+     "meaningEn": "inhabitant"
+    }
+   ]
+  },
+  {
+   "id": "denken",
+   "root": "denk- / dank-",
+   "titleBn": "ভাবা",
+   "members": [
+    {
+     "word": "denken",
+     "meaningBn": "ভাবা",
+     "meaningEn": "to think"
+    },
+    {
+     "word": "der Gedanke",
+     "meaningBn": "চিন্তা",
+     "meaningEn": "thought"
+    },
+    {
+     "word": "nachdenken",
+     "meaningBn": "গভীরভাবে ভাবা",
+     "meaningEn": "to think about"
+    },
+    {
+     "word": "bedenken",
+     "meaningBn": "বিবেচনা করা",
+     "meaningEn": "to consider"
+    },
+    {
+     "word": "das Andenken",
+     "meaningBn": "স্মৃতিচিহ্ন",
+     "meaningEn": "souvenir, memento"
+    }
+   ]
+  },
+  {
+   "id": "gehen",
+   "root": "geh- / gang",
+   "titleBn": "যাওয়া / হাঁটা",
+   "members": [
+    {
+     "word": "gehen",
+     "meaningBn": "যাওয়া",
+     "meaningEn": "to go, to walk"
+    },
+    {
+     "word": "der Eingang",
+     "meaningBn": "প্রবেশপথ",
+     "meaningEn": "entrance"
+    },
+    {
+     "word": "der Ausgang",
+     "meaningBn": "বের হওয়ার পথ",
+     "meaningEn": "exit"
+    },
+    {
+     "word": "der Spaziergang",
+     "meaningBn": "হাঁটাহাঁটি",
+     "meaningEn": "walk, stroll"
+    },
+    {
+     "word": "weggehen",
+     "meaningBn": "চলে যাওয়া",
+     "meaningEn": "to leave"
+    },
+    {
+     "word": "ausgehen",
+     "meaningBn": "বাইরে যাওয়া",
+     "meaningEn": "to go out"
+    },
+    {
+     "word": "der Gehweg",
+     "meaningBn": "ফুটপাথ",
+     "meaningEn": "pavement"
+    }
+   ]
+  },
+  {
+   "id": "lesen",
+   "root": "les-",
+   "titleBn": "পড়া",
+   "members": [
+    {
+     "word": "lesen",
+     "meaningBn": "পড়া",
+     "meaningEn": "to read"
+    },
+    {
+     "word": "der Leser",
+     "meaningBn": "পাঠক",
+     "meaningEn": "reader"
+    },
+    {
+     "word": "leserlich",
+     "meaningBn": "পড়ার মতো স্পষ্ট",
+     "meaningEn": "legible"
+    },
+    {
+     "word": "vorlesen",
+     "meaningBn": "জোরে পড়ে শোনানো",
+     "meaningEn": "to read aloud"
+    },
+    {
+     "word": "die Vorlesung",
+     "meaningBn": "লেকচার",
+     "meaningEn": "lecture"
+    },
+    {
+     "word": "die Lesung",
+     "meaningBn": "পাঠ-অনুষ্ঠান",
+     "meaningEn": "reading (event)"
+    }
+   ]
+  },
+  {
+   "id": "hoeren",
+   "root": "hör-",
+   "titleBn": "শোনা",
+   "members": [
+    {
+     "word": "hören",
+     "meaningBn": "শোনা",
+     "meaningEn": "to hear"
+    },
+    {
+     "word": "zuhören",
+     "meaningBn": "মন দিয়ে শোনা",
+     "meaningEn": "to listen"
+    },
+    {
+     "word": "aufhören",
+     "meaningBn": "থামা",
+     "meaningEn": "to stop"
+    },
+    {
+     "word": "gehören",
+     "meaningBn": "মালিকানাধীন হওয়া",
+     "meaningEn": "to belong"
+    },
+    {
+     "word": "der Hörer",
+     "meaningBn": "শ্রোতা",
+     "meaningEn": "listener"
+    },
+    {
+     "word": "das Hörbuch",
+     "meaningBn": "অডিওবুক",
+     "meaningEn": "audiobook"
+    }
+   ]
+  },
+  {
+   "id": "fragen",
+   "root": "frag-",
+   "titleBn": "জিজ্ঞাসা করা",
+   "members": [
+    {
+     "word": "fragen",
+     "meaningBn": "জিজ্ঞাসা করা",
+     "meaningEn": "to ask"
+    },
+    {
+     "word": "die Frage",
+     "meaningBn": "প্রশ্ন",
+     "meaningEn": "question"
+    },
+    {
+     "word": "anfragen",
+     "meaningBn": "অনুসন্ধান করা",
+     "meaningEn": "to enquire"
+    },
+    {
+     "word": "die Anfrage",
+     "meaningBn": "অনুসন্ধান",
+     "meaningEn": "enquiry"
+    },
+    {
+     "word": "nachfragen",
+     "meaningBn": "আবার জিজ্ঞাসা করা",
+     "meaningEn": "to ask again"
+    },
+    {
+     "word": "befragen",
+     "meaningBn": "জিজ্ঞাসাবাদ করা",
+     "meaningEn": "to question"
+    }
+   ]
+  },
+  {
+   "id": "zahlen",
+   "root": "zahl-",
+   "titleBn": "টাকা দেওয়া",
+   "members": [
+    {
+     "word": "zahlen",
+     "meaningBn": "টাকা দেওয়া",
+     "meaningEn": "to pay"
+    },
+    {
+     "word": "bezahlen",
+     "meaningBn": "পরিশোধ করা",
+     "meaningEn": "to pay for"
+    },
+    {
+     "word": "die Zahlung",
+     "meaningBn": "পরিশোধ",
+     "meaningEn": "payment"
+    },
+    {
+     "word": "die Anzahlung",
+     "meaningBn": "অগ্রিম টাকা",
+     "meaningEn": "down payment"
+    },
+    {
+     "word": "auszahlen",
+     "meaningBn": "টাকা তুলে দেওয়া",
+     "meaningEn": "to pay out"
+    },
+    {
+     "word": "die Auszahlung",
+     "meaningBn": "টাকা প্রদান",
+     "meaningEn": "payout"
+    }
+   ]
+  },
+  {
+   "id": "melden",
+   "root": "meld-",
+   "titleBn": "জানানো / নিবন্ধন",
+   "members": [
+    {
+     "word": "melden",
+     "meaningBn": "জানানো",
+     "meaningEn": "to report"
+    },
+    {
+     "word": "anmelden",
+     "meaningBn": "নিবন্ধন করা",
+     "meaningEn": "to register"
+    },
+    {
+     "word": "die Anmeldung",
+     "meaningBn": "নিবন্ধন",
+     "meaningEn": "registration"
+    },
+    {
+     "word": "abmelden",
+     "meaningBn": "নিবন্ধন বাতিল করা",
+     "meaningEn": "to deregister"
+    },
+    {
+     "word": "die Abmeldung",
+     "meaningBn": "নিবন্ধন বাতিল",
+     "meaningEn": "deregistration"
+    },
+    {
+     "word": "die Meldung",
+     "meaningBn": "সংবাদ, বিজ্ঞপ্তি",
+     "meaningEn": "message, report"
+    }
+   ]
+  },
+  {
+   "id": "schlafen",
+   "root": "schlaf-",
+   "titleBn": "ঘুম",
+   "members": [
+    {
+     "word": "schlafen",
+     "meaningBn": "ঘুমানো",
+     "meaningEn": "to sleep"
+    },
+    {
+     "word": "der Schlaf",
+     "meaningBn": "ঘুম",
+     "meaningEn": "sleep"
+    },
+    {
+     "word": "einschlafen",
+     "meaningBn": "ঘুমিয়ে পড়া",
+     "meaningEn": "to fall asleep"
+    },
+    {
+     "word": "das Schlafzimmer",
+     "meaningBn": "শোবার ঘর",
+     "meaningEn": "bedroom"
+    },
+    {
+     "word": "schläfrig",
+     "meaningBn": "ঘুমঘুম",
+     "meaningEn": "sleepy"
+    },
+    {
+     "word": "der Schlafsack",
+     "meaningBn": "স্লিপিং ব্যাগ",
+     "meaningEn": "sleeping bag"
+    }
+   ]
+  },
+  {
+   "id": "spielen",
+   "root": "spiel-",
+   "titleBn": "খেলা",
+   "members": [
+    {
+     "word": "spielen",
+     "meaningBn": "খেলা",
+     "meaningEn": "to play"
+    },
+    {
+     "word": "das Spiel",
+     "meaningBn": "খেলা",
+     "meaningEn": "game"
+    },
+    {
+     "word": "der Spieler",
+     "meaningBn": "খেলোয়াড়",
+     "meaningEn": "player"
+    },
+    {
+     "word": "der Spielplatz",
+     "meaningBn": "খেলার মাঠ",
+     "meaningEn": "playground"
+    },
+    {
+     "word": "das Spielzeug",
+     "meaningBn": "খেলনা",
+     "meaningEn": "toy"
+    },
+    {
+     "word": "die Spielregel",
+     "meaningBn": "খেলার নিয়ম",
+     "meaningEn": "rule of the game"
+    }
+   ]
+  }
+ ],
+ "compounds": [
+  {
+   "word": "Krankenhaus",
+   "article": "das",
+   "parts": [
+    {
+     "de": "krank",
+     "bn": "অসুস্থ",
+     "en": "ill"
+    },
+    {
+     "de": "Haus",
+     "bn": "বাড়ি",
+     "en": "house"
+    }
+   ],
+   "meaningBn": "হাসপাতাল",
+   "meaningEn": "hospital"
+  },
+  {
+   "word": "Handschuh",
+   "article": "der",
+   "parts": [
+    {
+     "de": "Hand",
+     "bn": "হাত",
+     "en": "hand"
+    },
+    {
+     "de": "Schuh",
+     "bn": "জুতো",
+     "en": "shoe"
+    }
+   ],
+   "meaningBn": "দস্তানা",
+   "meaningEn": "glove"
+  },
+  {
+   "word": "Schlafzimmer",
+   "article": "das",
+   "parts": [
+    {
+     "de": "schlafen",
+     "bn": "ঘুমানো",
+     "en": "sleep"
+    },
+    {
+     "de": "Zimmer",
+     "bn": "ঘর",
+     "en": "room"
+    }
+   ],
+   "meaningBn": "শোবার ঘর",
+   "meaningEn": "bedroom"
+  },
+  {
+   "word": "Wohnzimmer",
+   "article": "das",
+   "parts": [
+    {
+     "de": "wohnen",
+     "bn": "বাস করা",
+     "en": "live"
+    },
+    {
+     "de": "Zimmer",
+     "bn": "ঘর",
+     "en": "room"
+    }
+   ],
+   "meaningBn": "বসার ঘর",
+   "meaningEn": "living room"
+  },
+  {
+   "word": "Arbeitsplatz",
+   "article": "der",
+   "parts": [
+    {
+     "de": "Arbeit",
+     "bn": "কাজ",
+     "en": "work"
+    },
+    {
+     "de": "Platz",
+     "bn": "জায়গা",
+     "en": "place"
+    }
+   ],
+   "meaningBn": "কর্মস্থল",
+   "meaningEn": "workplace"
+  },
+  {
+   "word": "Bahnhof",
+   "article": "der",
+   "parts": [
+    {
+     "de": "Bahn",
+     "bn": "রেল",
+     "en": "railway"
+    },
+    {
+     "de": "Hof",
+     "bn": "চত্বর",
+     "en": "yard"
+    }
+   ],
+   "meaningBn": "রেলস্টেশন",
+   "meaningEn": "train station"
+  },
+  {
+   "word": "Flughafen",
+   "article": "der",
+   "parts": [
+    {
+     "de": "Flug",
+     "bn": "উড়ান",
+     "en": "flight"
+    },
+    {
+     "de": "Hafen",
+     "bn": "বন্দর",
+     "en": "port"
+    }
+   ],
+   "meaningBn": "বিমানবন্দর",
+   "meaningEn": "airport"
+  },
+  {
+   "word": "Fahrrad",
+   "article": "das",
+   "parts": [
+    {
+     "de": "fahren",
+     "bn": "চালানো",
+     "en": "ride"
+    },
+    {
+     "de": "Rad",
+     "bn": "চাকা",
+     "en": "wheel"
+    }
+   ],
+   "meaningBn": "সাইকেল",
+   "meaningEn": "bicycle"
+  },
+  {
+   "word": "Kühlschrank",
+   "article": "der",
+   "parts": [
+    {
+     "de": "kühl",
+     "bn": "ঠান্ডা",
+     "en": "cool"
+    },
+    {
+     "de": "Schrank",
+     "bn": "আলমারি",
+     "en": "cupboard"
+    }
+   ],
+   "meaningBn": "ফ্রিজ",
+   "meaningEn": "refrigerator"
+  },
+  {
+   "word": "Staubsauger",
+   "article": "der",
+   "parts": [
+    {
+     "de": "Staub",
+     "bn": "ধুলো",
+     "en": "dust"
+    },
+    {
+     "de": "Sauger",
+     "bn": "শোষক",
+     "en": "sucker"
+    }
+   ],
+   "meaningBn": "ভ্যাকুয়াম ক্লিনার",
+   "meaningEn": "vacuum cleaner"
+  },
+  {
+   "word": "Zahnarzt",
+   "article": "der",
+   "parts": [
+    {
+     "de": "Zahn",
+     "bn": "দাঁত",
+     "en": "tooth"
+    },
+    {
+     "de": "Arzt",
+     "bn": "ডাক্তার",
+     "en": "doctor"
+    }
+   ],
+   "meaningBn": "দাঁতের ডাক্তার",
+   "meaningEn": "dentist"
+  },
+  {
+   "word": "Hausaufgabe",
+   "article": "die",
+   "parts": [
+    {
+     "de": "Haus",
+     "bn": "বাড়ি",
+     "en": "house"
+    },
+    {
+     "de": "Aufgabe",
+     "bn": "কাজ",
+     "en": "task"
+    }
+   ],
+   "meaningBn": "বাড়ির কাজ",
+   "meaningEn": "homework"
+  },
+  {
+   "word": "Schreibtisch",
+   "article": "der",
+   "parts": [
+    {
+     "de": "schreiben",
+     "bn": "লেখা",
+     "en": "write"
+    },
+    {
+     "de": "Tisch",
+     "bn": "টেবিল",
+     "en": "table"
+    }
+   ],
+   "meaningBn": "পড়ার/লেখার টেবিল",
+   "meaningEn": "desk"
+  },
+  {
+   "word": "Geburtstag",
+   "article": "der",
+   "parts": [
+    {
+     "de": "Geburt",
+     "bn": "জন্ম",
+     "en": "birth"
+    },
+    {
+     "de": "Tag",
+     "bn": "দিন",
+     "en": "day"
+    }
+   ],
+   "meaningBn": "জন্মদিন",
+   "meaningEn": "birthday"
+  },
+  {
+   "word": "Mittagessen",
+   "article": "das",
+   "parts": [
+    {
+     "de": "Mittag",
+     "bn": "দুপুর",
+     "en": "noon"
+    },
+    {
+     "de": "Essen",
+     "bn": "খাবার",
+     "en": "meal"
+    }
+   ],
+   "meaningBn": "দুপুরের খাবার",
+   "meaningEn": "lunch"
+  },
+  {
+   "word": "Waschmaschine",
+   "article": "die",
+   "parts": [
+    {
+     "de": "waschen",
+     "bn": "ধোয়া",
+     "en": "wash"
+    },
+    {
+     "de": "Maschine",
+     "bn": "মেশিন",
+     "en": "machine"
+    }
+   ],
+   "meaningBn": "কাপড় ধোয়ার মেশিন",
+   "meaningEn": "washing machine"
+  },
+  {
+   "word": "Taschentuch",
+   "article": "das",
+   "parts": [
+    {
+     "de": "Tasche",
+     "bn": "পকেট/ব্যাগ",
+     "en": "pocket, bag"
+    },
+    {
+     "de": "Tuch",
+     "bn": "কাপড়",
+     "en": "cloth"
+    }
+   ],
+   "meaningBn": "রুমাল / টিস্যু",
+   "meaningEn": "handkerchief"
+  },
+  {
+   "word": "Regenschirm",
+   "article": "der",
+   "parts": [
+    {
+     "de": "Regen",
+     "bn": "বৃষ্টি",
+     "en": "rain"
+    },
+    {
+     "de": "Schirm",
+     "bn": "ছাতা",
+     "en": "screen, shade"
+    }
+   ],
+   "meaningBn": "ছাতা",
+   "meaningEn": "umbrella"
+  },
+  {
+   "word": "Sonnenbrille",
+   "article": "die",
+   "parts": [
+    {
+     "de": "Sonne",
+     "bn": "সূর্য",
+     "en": "sun"
+    },
+    {
+     "de": "Brille",
+     "bn": "চশমা",
+     "en": "glasses"
+    }
+   ],
+   "meaningBn": "রোদচশমা",
+   "meaningEn": "sunglasses"
+  },
+  {
+   "word": "Lebensmittel",
+   "article": "das",
+   "parts": [
+    {
+     "de": "Leben",
+     "bn": "জীবন",
+     "en": "life"
+    },
+    {
+     "de": "Mittel",
+     "bn": "উপায়/বস্তু",
+     "en": "means"
+    }
+   ],
+   "meaningBn": "খাদ্যদ্রব্য",
+   "meaningEn": "groceries"
+  },
+  {
+   "word": "Krankenkasse",
+   "article": "die",
+   "parts": [
+    {
+     "de": "krank",
+     "bn": "অসুস্থ",
+     "en": "ill"
+    },
+    {
+     "de": "Kasse",
+     "bn": "তহবিল",
+     "en": "fund"
+    }
+   ],
+   "meaningBn": "স্বাস্থ্যবিমা",
+   "meaningEn": "health insurance"
+  },
+  {
+   "word": "Mietvertrag",
+   "article": "der",
+   "parts": [
+    {
+     "de": "Miete",
+     "bn": "ভাড়া",
+     "en": "rent"
+    },
+    {
+     "de": "Vertrag",
+     "bn": "চুক্তি",
+     "en": "contract"
+    }
+   ],
+   "meaningBn": "ভাড়ার চুক্তি",
+   "meaningEn": "rental contract"
+  },
+  {
+   "word": "Speisekarte",
+   "article": "die",
+   "parts": [
+    {
+     "de": "Speise",
+     "bn": "খাবার",
+     "en": "dish"
+    },
+    {
+     "de": "Karte",
+     "bn": "কার্ড",
+     "en": "card"
+    }
+   ],
+   "meaningBn": "মেনু",
+   "meaningEn": "menu"
+  },
+  {
+   "word": "Briefmarke",
+   "article": "die",
+   "parts": [
+    {
+     "de": "Brief",
+     "bn": "চিঠি",
+     "en": "letter"
+    },
+    {
+     "de": "Marke",
+     "bn": "চিহ্ন/স্ট্যাম্প",
+     "en": "stamp"
+    }
+   ],
+   "meaningBn": "ডাকটিকিট",
+   "meaningEn": "postage stamp"
+  },
+  {
+   "word": "Hochschule",
+   "article": "die",
+   "parts": [
+    {
+     "de": "hoch",
+     "bn": "উঁচু",
+     "en": "high"
+    },
+    {
+     "de": "Schule",
+     "bn": "স্কুল",
+     "en": "school"
+    }
+   ],
+   "meaningBn": "উচ্চশিক্ষা প্রতিষ্ঠান",
+   "meaningEn": "university of applied sciences"
+  },
+  {
+   "word": "Kaffeemaschine",
+   "article": "die",
+   "parts": [
+    {
+     "de": "Kaffee",
+     "bn": "কফি",
+     "en": "coffee"
+    },
+    {
+     "de": "Maschine",
+     "bn": "মেশিন",
+     "en": "machine"
+    }
+   ],
+   "meaningBn": "কফি মেশিন",
+   "meaningEn": "coffee machine"
+  },
+  {
+   "word": "Handy-Akku",
+   "article": "der",
+   "parts": [
+    {
+     "de": "Handy",
+     "bn": "মোবাইল",
+     "en": "mobile"
+    },
+    {
+     "de": "Akku",
+     "bn": "ব্যাটারি",
+     "en": "battery"
+    }
+   ],
+   "meaningBn": "ফোনের ব্যাটারি",
+   "meaningEn": "phone battery"
+  }
+ ]
+}

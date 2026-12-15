@@ -1,0 +1,1413 @@
+{
+ "themes": [
+  {
+   "id": "behoerde",
+   "titleDe": "Auf dem Amt",
+   "titleBn": "অফিস ও সরকারি দপ্তর",
+   "titleEn": "At the Office (Behörde)",
+   "level": "A2",
+   "icon": "building",
+   "words": [
+    {
+     "article": "der",
+     "word": "Ausweis",
+     "plural": "die Ausweise",
+     "partOfSpeech": "noun",
+     "meaningBn": "পরিচয়পত্র",
+     "meaningEn": "ID card",
+     "exampleDe": "Ich zeige meinen Ausweis am Schalter.",
+     "exampleBn": "আমি কাউন্টারে আমার পরিচয়পত্র দেখাই।",
+     "exampleEn": "I show my ID card at the counter."
+    },
+    {
+     "article": "das",
+     "word": "Formular",
+     "plural": "die Formulare",
+     "partOfSpeech": "noun",
+     "meaningBn": "ফর্ম",
+     "meaningEn": "form",
+     "exampleDe": "Bitte füllen Sie das Formular aus.",
+     "exampleBn": "দয়া করে ফর্মটি পূরণ করুন।",
+     "exampleEn": "Please fill out the form."
+    },
+    {
+     "article": "der",
+     "word": "Antrag",
+     "plural": "die Anträge",
+     "partOfSpeech": "noun",
+     "meaningBn": "আবেদন",
+     "meaningEn": "application",
+     "exampleDe": "Ich stelle einen Antrag auf Wohngeld.",
+     "exampleBn": "আমি বাসা ভাতার জন্য আবেদন করছি।",
+     "exampleEn": "I am applying for housing benefit."
+    },
+    {
+     "article": "die",
+     "word": "Anmeldung",
+     "plural": "die Anmeldungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "নিবন্ধন (ঠিকানা নিবন্ধন)",
+     "meaningEn": "registration",
+     "exampleDe": "Die Anmeldung dauert zehn Minuten.",
+     "exampleBn": "নিবন্ধন করতে দশ মিনিট লাগে।",
+     "exampleEn": "The registration takes ten minutes."
+    },
+    {
+     "article": "der",
+     "word": "Termin",
+     "plural": "die Termine",
+     "partOfSpeech": "noun",
+     "meaningBn": "অ্যাপয়েন্টমেন্ট",
+     "meaningEn": "appointment",
+     "exampleDe": "Ich habe morgen einen Termin im Bürgeramt.",
+     "exampleBn": "কাল আমার নাগরিক দপ্তরে অ্যাপয়েন্টমেন্ট আছে।",
+     "exampleEn": "I have an appointment at the citizens' office tomorrow."
+    },
+    {
+     "article": "die",
+     "word": "Unterschrift",
+     "plural": "die Unterschriften",
+     "partOfSpeech": "noun",
+     "meaningBn": "স্বাক্ষর",
+     "meaningEn": "signature",
+     "exampleDe": "Hier fehlt noch Ihre Unterschrift.",
+     "exampleBn": "এখানে আপনার স্বাক্ষর বাকি আছে।",
+     "exampleEn": "Your signature is still missing here."
+    },
+    {
+     "article": "die",
+     "word": "Gebühr",
+     "plural": "die Gebühren",
+     "partOfSpeech": "noun",
+     "meaningBn": "ফি",
+     "meaningEn": "fee",
+     "exampleDe": "Die Gebühr beträgt 30 Euro.",
+     "exampleBn": "ফি ৩০ ইউরো।",
+     "exampleEn": "The fee is 30 euros."
+    },
+    {
+     "article": "die",
+     "word": "Bescheinigung",
+     "plural": "die Bescheinigungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "প্রত্যয়নপত্র",
+     "meaningEn": "certificate",
+     "exampleDe": "Ich brauche eine Bescheinigung vom Arbeitgeber.",
+     "exampleBn": "আমার নিয়োগকর্তার কাছ থেকে একটা প্রত্যয়নপত্র দরকার।",
+     "exampleEn": "I need a certificate from my employer."
+    },
+    {
+     "article": "die",
+     "word": "Wartenummer",
+     "plural": "die Wartenummern",
+     "partOfSpeech": "noun",
+     "meaningBn": "অপেক্ষার নম্বর (টোকেন)",
+     "meaningEn": "queue number",
+     "exampleDe": "Ziehen Sie bitte eine Wartenummer.",
+     "exampleBn": "দয়া করে একটা টোকেন নিন।",
+     "exampleEn": "Please take a queue number."
+    },
+    {
+     "article": "der",
+     "word": "Schalter",
+     "plural": "die Schalter",
+     "partOfSpeech": "noun",
+     "meaningBn": "কাউন্টার",
+     "meaningEn": "counter",
+     "exampleDe": "Gehen Sie bitte zu Schalter drei.",
+     "exampleBn": "দয়া করে তিন নম্বর কাউন্টারে যান।",
+     "exampleEn": "Please go to counter three."
+    },
+    {
+     "article": null,
+     "word": "beantragen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "আবেদন করা",
+     "meaningEn": "to apply for",
+     "exampleDe": "Ich möchte eine Aufenthaltserlaubnis beantragen.",
+     "exampleBn": "আমি রেসিডেন্স পারমিটের জন্য আবেদন করতে চাই।",
+     "exampleEn": "I would like to apply for a residence permit."
+    },
+    {
+     "article": null,
+     "word": "ausfüllen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "পূরণ করা",
+     "meaningEn": "to fill out",
+     "exampleDe": "Können Sie mir beim Ausfüllen helfen?",
+     "exampleBn": "আপনি কি পূরণ করতে আমাকে সাহায্য করতে পারেন?",
+     "exampleEn": "Can you help me fill it out?"
+    }
+   ]
+  },
+  {
+   "id": "arzt",
+   "titleDe": "Beim Arzt",
+   "titleBn": "ডাক্তার ও স্বাস্থ্য",
+   "titleEn": "At the Doctor",
+   "level": "A2",
+   "icon": "stethoscope",
+   "words": [
+    {
+     "article": "die",
+     "word": "Praxis",
+     "plural": "die Praxen",
+     "partOfSpeech": "noun",
+     "meaningBn": "ডাক্তারের চেম্বার",
+     "meaningEn": "doctor's practice",
+     "exampleDe": "Die Praxis öffnet um acht Uhr.",
+     "exampleBn": "চেম্বার আটটায় খোলে।",
+     "exampleEn": "The practice opens at eight o'clock."
+    },
+    {
+     "article": "die",
+     "word": "Krankenkasse",
+     "plural": "die Krankenkassen",
+     "partOfSpeech": "noun",
+     "meaningBn": "স্বাস্থ্যবিমা প্রতিষ্ঠান",
+     "meaningEn": "health insurance",
+     "exampleDe": "Meine Krankenkasse zahlt die Behandlung.",
+     "exampleBn": "আমার স্বাস্থ্যবিমা চিকিৎসার খরচ দেয়।",
+     "exampleEn": "My health insurance pays for the treatment."
+    },
+    {
+     "article": "das",
+     "word": "Rezept",
+     "plural": "die Rezepte",
+     "partOfSpeech": "noun",
+     "meaningBn": "প্রেসক্রিপশন",
+     "meaningEn": "prescription",
+     "exampleDe": "Der Arzt gibt mir ein Rezept.",
+     "exampleBn": "ডাক্তার আমাকে একটা প্রেসক্রিপশন দেন।",
+     "exampleEn": "The doctor gives me a prescription."
+    },
+    {
+     "article": "die",
+     "word": "Apotheke",
+     "plural": "die Apotheken",
+     "partOfSpeech": "noun",
+     "meaningBn": "ওষুধের দোকান",
+     "meaningEn": "pharmacy",
+     "exampleDe": "Die Apotheke ist gleich um die Ecke.",
+     "exampleBn": "ওষুধের দোকানটা ঠিক কোণেই।",
+     "exampleEn": "The pharmacy is right around the corner."
+    },
+    {
+     "article": "das",
+     "word": "Fieber",
+     "plural": null,
+     "partOfSpeech": "noun",
+     "meaningBn": "জ্বর",
+     "meaningEn": "fever",
+     "exampleDe": "Ich habe seit zwei Tagen Fieber.",
+     "exampleBn": "আমার দুদিন ধরে জ্বর।",
+     "exampleEn": "I have had a fever for two days."
+    },
+    {
+     "article": "der",
+     "word": "Husten",
+     "plural": null,
+     "partOfSpeech": "noun",
+     "meaningBn": "কাশি",
+     "meaningEn": "cough",
+     "exampleDe": "Der Husten wird nicht besser.",
+     "exampleBn": "কাশি ভালো হচ্ছে না।",
+     "exampleEn": "The cough is not getting better."
+    },
+    {
+     "article": "die",
+     "word": "Halsschmerzen",
+     "plural": null,
+     "partOfSpeech": "noun",
+     "meaningBn": "গলাব্যথা (বহুবচন)",
+     "meaningEn": "sore throat",
+     "exampleDe": "Ich habe starke Halsschmerzen.",
+     "exampleBn": "আমার গলায় খুব ব্যথা।",
+     "exampleEn": "I have a bad sore throat."
+    },
+    {
+     "article": "die",
+     "word": "Kopfschmerzen",
+     "plural": null,
+     "partOfSpeech": "noun",
+     "meaningBn": "মাথাব্যথা (বহুবচন)",
+     "meaningEn": "headache",
+     "exampleDe": "Ich habe Kopfschmerzen und bin müde.",
+     "exampleBn": "আমার মাথাব্যথা আর ক্লান্ত লাগছে।",
+     "exampleEn": "I have a headache and I am tired."
+    },
+    {
+     "article": "die",
+     "word": "Krankschreibung",
+     "plural": "die Krankschreibungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "অসুস্থতার ছুটির সনদ",
+     "meaningEn": "sick note",
+     "exampleDe": "Ich brauche eine Krankschreibung für meinen Chef.",
+     "exampleBn": "আমার বসের জন্য অসুস্থতার সনদ দরকার।",
+     "exampleEn": "I need a sick note for my boss."
+    },
+    {
+     "article": "das",
+     "word": "Medikament",
+     "plural": "die Medikamente",
+     "partOfSpeech": "noun",
+     "meaningBn": "ওষুধ",
+     "meaningEn": "medicine",
+     "exampleDe": "Nehmen Sie das Medikament dreimal täglich.",
+     "exampleBn": "ওষুধটা দিনে তিনবার খান।",
+     "exampleEn": "Take the medicine three times a day."
+    },
+    {
+     "article": "die",
+     "word": "Tablette",
+     "plural": "die Tabletten",
+     "partOfSpeech": "noun",
+     "meaningBn": "ট্যাবলেট",
+     "meaningEn": "tablet",
+     "exampleDe": "Eine Tablette nach dem Essen, bitte.",
+     "exampleBn": "খাওয়ার পর একটা ট্যাবলেট, দয়া করে।",
+     "exampleEn": "One tablet after meals, please."
+    },
+    {
+     "article": null,
+     "word": "wehtun",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "ব্যথা করা",
+     "meaningEn": "to hurt",
+     "exampleDe": "Mein Rücken tut weh.",
+     "exampleBn": "আমার পিঠে ব্যথা করছে।",
+     "exampleEn": "My back hurts."
+    }
+   ]
+  },
+  {
+   "id": "wohnung",
+   "titleDe": "Wohnen",
+   "titleBn": "বাসা ও থাকা",
+   "titleEn": "Housing",
+   "level": "A2",
+   "icon": "home",
+   "words": [
+    {
+     "article": "die",
+     "word": "Miete",
+     "plural": "die Mieten",
+     "partOfSpeech": "noun",
+     "meaningBn": "ভাড়া",
+     "meaningEn": "rent",
+     "exampleDe": "Die Miete kostet 600 Euro im Monat.",
+     "exampleBn": "ভাড়া মাসে ৬০০ ইউরো।",
+     "exampleEn": "The rent costs 600 euros a month."
+    },
+    {
+     "article": "die",
+     "word": "Kaution",
+     "plural": "die Kautionen",
+     "partOfSpeech": "noun",
+     "meaningBn": "জামানত (ডিপোজিট)",
+     "meaningEn": "deposit",
+     "exampleDe": "Die Kaution bekomme ich beim Auszug zurück.",
+     "exampleBn": "বাসা ছাড়ার সময় জামানত ফেরত পাব।",
+     "exampleEn": "I get the deposit back when I move out."
+    },
+    {
+     "article": "die",
+     "word": "Nebenkosten",
+     "plural": null,
+     "partOfSpeech": "noun",
+     "meaningBn": "অতিরিক্ত খরচ (পানি, গরম ইত্যাদি)",
+     "meaningEn": "additional costs",
+     "exampleDe": "Sind die Nebenkosten schon dabei?",
+     "exampleBn": "অতিরিক্ত খরচ কি এর মধ্যেই ধরা আছে?",
+     "exampleEn": "Are the additional costs already included?"
+    },
+    {
+     "article": "der",
+     "word": "Vermieter",
+     "plural": "die Vermieter",
+     "partOfSpeech": "noun",
+     "meaningBn": "বাড়িওয়ালা",
+     "meaningEn": "landlord",
+     "exampleDe": "Der Vermieter wohnt im ersten Stock.",
+     "exampleBn": "বাড়িওয়ালা দোতলায় থাকেন।",
+     "exampleEn": "The landlord lives on the first floor."
+    },
+    {
+     "article": "der",
+     "word": "Mietvertrag",
+     "plural": "die Mietverträge",
+     "partOfSpeech": "noun",
+     "meaningBn": "ভাড়ার চুক্তি",
+     "meaningEn": "rental contract",
+     "exampleDe": "Ich unterschreibe den Mietvertrag morgen.",
+     "exampleBn": "আমি কাল ভাড়ার চুক্তিতে সই করব।",
+     "exampleEn": "I sign the rental contract tomorrow."
+    },
+    {
+     "article": "die",
+     "word": "Kündigung",
+     "plural": "die Kündigungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "চুক্তি বাতিলের নোটিস",
+     "meaningEn": "notice (termination)",
+     "exampleDe": "Die Kündigung muss schriftlich sein.",
+     "exampleBn": "নোটিস লিখিত হতে হবে।",
+     "exampleEn": "The notice has to be in writing."
+    },
+    {
+     "article": "die",
+     "word": "Heizung",
+     "plural": "die Heizungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "হিটার",
+     "meaningEn": "heating",
+     "exampleDe": "Die Heizung funktioniert nicht.",
+     "exampleBn": "হিটার কাজ করছে না।",
+     "exampleEn": "The heating does not work."
+    },
+    {
+     "article": "der",
+     "word": "Strom",
+     "plural": null,
+     "partOfSpeech": "noun",
+     "meaningBn": "বিদ্যুৎ",
+     "meaningEn": "electricity",
+     "exampleDe": "Wir zahlen den Strom extra.",
+     "exampleBn": "আমরা বিদ্যুতের বিল আলাদা দিই।",
+     "exampleEn": "We pay for electricity separately."
+    },
+    {
+     "article": "der",
+     "word": "Nachbar",
+     "plural": "die Nachbarn",
+     "partOfSpeech": "noun",
+     "meaningBn": "প্রতিবেশী",
+     "meaningEn": "neighbour",
+     "exampleDe": "Mein Nachbar ist sehr freundlich.",
+     "exampleBn": "আমার প্রতিবেশী খুব বন্ধুসুলভ।",
+     "exampleEn": "My neighbour is very friendly."
+    },
+    {
+     "article": "die",
+     "word": "WG",
+     "plural": "die WGs",
+     "partOfSpeech": "noun",
+     "meaningBn": "শেয়ার করা বাসা",
+     "meaningEn": "shared flat",
+     "exampleDe": "Ich suche ein Zimmer in einer WG.",
+     "exampleBn": "আমি শেয়ার বাসায় একটা রুম খুঁজছি।",
+     "exampleEn": "I am looking for a room in a shared flat."
+    },
+    {
+     "article": null,
+     "word": "einziehen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "নতুন বাসায় ওঠা",
+     "meaningEn": "to move in",
+     "exampleDe": "Wann können Sie einziehen?",
+     "exampleBn": "আপনি কবে উঠতে পারবেন?",
+     "exampleEn": "When can you move in?"
+    },
+    {
+     "article": null,
+     "word": "ausziehen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "বাসা ছেড়ে যাওয়া",
+     "meaningEn": "to move out",
+     "exampleDe": "Ich ziehe Ende des Monats aus.",
+     "exampleBn": "আমি মাসের শেষে বাসা ছাড়ছি।",
+     "exampleEn": "I move out at the end of the month."
+    }
+   ]
+  },
+  {
+   "id": "arbeit",
+   "titleDe": "Arbeit und Beruf",
+   "titleBn": "কাজ ও চাকরি",
+   "titleEn": "Work and Job",
+   "level": "A2",
+   "icon": "briefcase",
+   "words": [
+    {
+     "article": "der",
+     "word": "Arbeitgeber",
+     "plural": "die Arbeitgeber",
+     "partOfSpeech": "noun",
+     "meaningBn": "নিয়োগকর্তা",
+     "meaningEn": "employer",
+     "exampleDe": "Mein Arbeitgeber zahlt pünktlich.",
+     "exampleBn": "আমার নিয়োগকর্তা সময়মতো বেতন দেন।",
+     "exampleEn": "My employer pays on time."
+    },
+    {
+     "article": "der",
+     "word": "Arbeitsvertrag",
+     "plural": "die Arbeitsverträge",
+     "partOfSpeech": "noun",
+     "meaningBn": "চাকরির চুক্তি",
+     "meaningEn": "employment contract",
+     "exampleDe": "Im Arbeitsvertrag steht die Arbeitszeit.",
+     "exampleBn": "চাকরির চুক্তিতে কাজের সময় লেখা আছে।",
+     "exampleEn": "The working hours are in the employment contract."
+    },
+    {
+     "article": "das",
+     "word": "Gehalt",
+     "plural": "die Gehälter",
+     "partOfSpeech": "noun",
+     "meaningBn": "বেতন (মাসিক)",
+     "meaningEn": "salary",
+     "exampleDe": "Das Gehalt kommt am Monatsende.",
+     "exampleBn": "বেতন মাসের শেষে আসে।",
+     "exampleEn": "The salary arrives at the end of the month."
+    },
+    {
+     "article": "die",
+     "word": "Schicht",
+     "plural": "die Schichten",
+     "partOfSpeech": "noun",
+     "meaningBn": "শিফট",
+     "meaningEn": "shift",
+     "exampleDe": "Ich habe heute Spätschicht.",
+     "exampleBn": "আজ আমার সন্ধ্যার শিফট।",
+     "exampleEn": "I have the late shift today."
+    },
+    {
+     "article": "der",
+     "word": "Kollege",
+     "plural": "die Kollegen",
+     "partOfSpeech": "noun",
+     "meaningBn": "সহকর্মী",
+     "meaningEn": "colleague",
+     "exampleDe": "Meine Kollegen helfen mir viel.",
+     "exampleBn": "আমার সহকর্মীরা আমাকে অনেক সাহায্য করে।",
+     "exampleEn": "My colleagues help me a lot."
+    },
+    {
+     "article": "die",
+     "word": "Bewerbung",
+     "plural": "die Bewerbungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "চাকরির আবেদন",
+     "meaningEn": "job application",
+     "exampleDe": "Ich schreibe heute eine Bewerbung.",
+     "exampleBn": "আমি আজ একটা চাকরির আবেদন লিখছি।",
+     "exampleEn": "I am writing a job application today."
+    },
+    {
+     "article": "der",
+     "word": "Lebenslauf",
+     "plural": "die Lebensläufe",
+     "partOfSpeech": "noun",
+     "meaningBn": "সিভি",
+     "meaningEn": "CV",
+     "exampleDe": "Bitte schicken Sie Ihren Lebenslauf.",
+     "exampleBn": "দয়া করে আপনার সিভি পাঠান।",
+     "exampleEn": "Please send your CV."
+    },
+    {
+     "article": "das",
+     "word": "Vorstellungsgespräch",
+     "plural": "die Vorstellungsgespräche",
+     "partOfSpeech": "noun",
+     "meaningBn": "ইন্টারভিউ",
+     "meaningEn": "job interview",
+     "exampleDe": "Morgen habe ich ein Vorstellungsgespräch.",
+     "exampleBn": "কাল আমার ইন্টারভিউ আছে।",
+     "exampleEn": "Tomorrow I have a job interview."
+    },
+    {
+     "article": "der",
+     "word": "Urlaub",
+     "plural": "die Urlaube",
+     "partOfSpeech": "noun",
+     "meaningBn": "ছুটি",
+     "meaningEn": "holiday / leave",
+     "exampleDe": "Ich möchte zwei Wochen Urlaub nehmen.",
+     "exampleBn": "আমি দুই সপ্তাহের ছুটি নিতে চাই।",
+     "exampleEn": "I would like to take two weeks of leave."
+    },
+    {
+     "article": "die",
+     "word": "Überstunden",
+     "plural": null,
+     "partOfSpeech": "noun",
+     "meaningBn": "ওভারটাইম (বহুবচন)",
+     "meaningEn": "overtime",
+     "exampleDe": "Diese Woche mache ich viele Überstunden.",
+     "exampleBn": "এই সপ্তাহে আমি অনেক ওভারটাইম করছি।",
+     "exampleEn": "I am doing a lot of overtime this week."
+    },
+    {
+     "article": null,
+     "word": "sich bewerben",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "আবেদন করা (চাকরিতে)",
+     "meaningEn": "to apply (for a job)",
+     "exampleDe": "Ich bewerbe mich als Verkäufer.",
+     "exampleBn": "আমি বিক্রেতা পদে আবেদন করছি।",
+     "exampleEn": "I am applying as a sales assistant."
+    },
+    {
+     "article": null,
+     "word": "kündigen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "চাকরি/চুক্তি ছাড়া",
+     "meaningEn": "to give notice",
+     "exampleDe": "Er hat seine Stelle gekündigt.",
+     "exampleBn": "সে তার চাকরি ছেড়ে দিয়েছে।",
+     "exampleEn": "He has quit his job."
+    }
+   ]
+  },
+  {
+   "id": "restaurant",
+   "titleDe": "Im Restaurant arbeiten",
+   "titleBn": "রেস্টুরেন্টে কাজ",
+   "titleEn": "Working in a Restaurant",
+   "level": "A2",
+   "icon": "utensils",
+   "words": [
+    {
+     "article": "die",
+     "word": "Küche",
+     "plural": "die Küchen",
+     "partOfSpeech": "noun",
+     "meaningBn": "রান্নাঘর",
+     "meaningEn": "kitchen",
+     "exampleDe": "Die Küche ist sehr heiß.",
+     "exampleBn": "রান্নাঘর খুব গরম।",
+     "exampleEn": "The kitchen is very hot."
+    },
+    {
+     "article": "die",
+     "word": "Bestellung",
+     "plural": "die Bestellungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "অর্ডার",
+     "meaningEn": "order",
+     "exampleDe": "Die Bestellung ist fertig.",
+     "exampleBn": "অর্ডার তৈরি।",
+     "exampleEn": "The order is ready."
+    },
+    {
+     "article": "der",
+     "word": "Gast",
+     "plural": "die Gäste",
+     "partOfSpeech": "noun",
+     "meaningBn": "গ্রাহক / অতিথি",
+     "meaningEn": "guest",
+     "exampleDe": "Der Gast wartet an Tisch fünf.",
+     "exampleBn": "গ্রাহক পাঁচ নম্বর টেবিলে অপেক্ষা করছেন।",
+     "exampleEn": "The guest is waiting at table five."
+    },
+    {
+     "article": "das",
+     "word": "Tablett",
+     "plural": "die Tabletts",
+     "partOfSpeech": "noun",
+     "meaningBn": "ট্রে",
+     "meaningEn": "tray",
+     "exampleDe": "Bitte bring das Tablett zum Tisch.",
+     "exampleBn": "দয়া করে ট্রেটা টেবিলে নিয়ে যাও।",
+     "exampleEn": "Please bring the tray to the table."
+    },
+    {
+     "article": "die",
+     "word": "Reinigung",
+     "plural": "die Reinigungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "পরিষ্কার করা",
+     "meaningEn": "cleaning",
+     "exampleDe": "Nach der Schicht machen wir die Reinigung.",
+     "exampleBn": "শিফটের পর আমরা পরিষ্কার করি।",
+     "exampleEn": "After the shift we do the cleaning."
+    },
+    {
+     "article": "die",
+     "word": "Hygiene",
+     "plural": null,
+     "partOfSpeech": "noun",
+     "meaningBn": "স্বাস্থ্যবিধি",
+     "meaningEn": "hygiene",
+     "exampleDe": "Hygiene ist hier sehr wichtig.",
+     "exampleBn": "এখানে স্বাস্থ্যবিধি খুব গুরুত্বপূর্ণ।",
+     "exampleEn": "Hygiene is very important here."
+    },
+    {
+     "article": "der",
+     "word": "Dienstplan",
+     "plural": "die Dienstpläne",
+     "partOfSpeech": "noun",
+     "meaningBn": "ডিউটির তালিকা",
+     "meaningEn": "duty roster",
+     "exampleDe": "Der Dienstplan hängt an der Wand.",
+     "exampleBn": "ডিউটির তালিকা দেয়ালে ঝোলানো।",
+     "exampleEn": "The duty roster hangs on the wall."
+    },
+    {
+     "article": "die",
+     "word": "Pause",
+     "plural": "die Pausen",
+     "partOfSpeech": "noun",
+     "meaningBn": "বিরতি",
+     "meaningEn": "break",
+     "exampleDe": "Wir haben dreißig Minuten Pause.",
+     "exampleBn": "আমাদের ত্রিশ মিনিট বিরতি।",
+     "exampleEn": "We have a thirty-minute break."
+    },
+    {
+     "article": "die",
+     "word": "Frühschicht",
+     "plural": "die Frühschichten",
+     "partOfSpeech": "noun",
+     "meaningBn": "সকালের শিফট",
+     "meaningEn": "early shift",
+     "exampleDe": "Morgen habe ich Frühschicht.",
+     "exampleBn": "কাল আমার সকালের শিফট।",
+     "exampleEn": "Tomorrow I have the early shift."
+    },
+    {
+     "article": "das",
+     "word": "Team",
+     "plural": "die Teams",
+     "partOfSpeech": "noun",
+     "meaningBn": "দল",
+     "meaningEn": "team",
+     "exampleDe": "Unser Team ist freundlich.",
+     "exampleBn": "আমাদের দলটা বন্ধুসুলভ।",
+     "exampleEn": "Our team is friendly."
+    },
+    {
+     "article": null,
+     "word": "bedienen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "পরিবেশন করা / সেবা দেওয়া",
+     "meaningEn": "to serve",
+     "exampleDe": "Ich bediene die Gäste an der Kasse.",
+     "exampleBn": "আমি কাউন্টারে গ্রাহকদের সেবা দিই।",
+     "exampleEn": "I serve the guests at the till."
+    },
+    {
+     "article": null,
+     "word": "vorbereiten",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "প্রস্তুত করা",
+     "meaningEn": "to prepare",
+     "exampleDe": "Wir bereiten alles vor dem Öffnen vor.",
+     "exampleBn": "খোলার আগে আমরা সব প্রস্তুত করি।",
+     "exampleEn": "We prepare everything before opening."
+    }
+   ]
+  },
+  {
+   "id": "einkaufen",
+   "titleDe": "Einkaufen und Essen",
+   "titleBn": "কেনাকাটা ও খাবার",
+   "titleEn": "Shopping and Eating",
+   "level": "A1",
+   "icon": "cart",
+   "words": [
+    {
+     "article": "der",
+     "word": "Supermarkt",
+     "plural": "die Supermärkte",
+     "partOfSpeech": "noun",
+     "meaningBn": "সুপারমার্কেট",
+     "meaningEn": "supermarket",
+     "exampleDe": "Der Supermarkt ist bis 22 Uhr geöffnet.",
+     "exampleBn": "সুপারমার্কেট রাত ১০টা পর্যন্ত খোলা।",
+     "exampleEn": "The supermarket is open until 10 p.m."
+    },
+    {
+     "article": "die",
+     "word": "Kasse",
+     "plural": "die Kassen",
+     "partOfSpeech": "noun",
+     "meaningBn": "ক্যাশ কাউন্টার",
+     "meaningEn": "checkout",
+     "exampleDe": "Bitte zahlen Sie an der Kasse.",
+     "exampleBn": "দয়া করে ক্যাশ কাউন্টারে দিন।",
+     "exampleEn": "Please pay at the checkout."
+    },
+    {
+     "article": "der",
+     "word": "Preis",
+     "plural": "die Preise",
+     "partOfSpeech": "noun",
+     "meaningBn": "দাম",
+     "meaningEn": "price",
+     "exampleDe": "Was ist der Preis?",
+     "exampleBn": "দাম কত?",
+     "exampleEn": "What is the price?"
+    },
+    {
+     "article": "das",
+     "word": "Angebot",
+     "plural": "die Angebote",
+     "partOfSpeech": "noun",
+     "meaningBn": "অফার",
+     "meaningEn": "offer",
+     "exampleDe": "Heute gibt es Äpfel im Angebot.",
+     "exampleBn": "আজ আপেল অফারে আছে।",
+     "exampleEn": "Today apples are on offer."
+    },
+    {
+     "article": "der",
+     "word": "Kassenbon",
+     "plural": "die Kassenbons",
+     "partOfSpeech": "noun",
+     "meaningBn": "রসিদ",
+     "meaningEn": "receipt",
+     "exampleDe": "Brauchen Sie den Kassenbon?",
+     "exampleBn": "আপনার কি রসিদ লাগবে?",
+     "exampleEn": "Do you need the receipt?"
+    },
+    {
+     "article": "das",
+     "word": "Pfand",
+     "plural": null,
+     "partOfSpeech": "noun",
+     "meaningBn": "বোতলের জামানত",
+     "meaningEn": "bottle deposit",
+     "exampleDe": "Auf der Flasche ist Pfand.",
+     "exampleBn": "বোতলে জামানত আছে।",
+     "exampleEn": "There is a deposit on the bottle."
+    },
+    {
+     "article": "die",
+     "word": "Tüte",
+     "plural": "die Tüten",
+     "partOfSpeech": "noun",
+     "meaningBn": "ব্যাগ",
+     "meaningEn": "bag",
+     "exampleDe": "Brauchen Sie eine Tüte?",
+     "exampleBn": "আপনার কি ব্যাগ লাগবে?",
+     "exampleEn": "Do you need a bag?"
+    },
+    {
+     "article": "die",
+     "word": "Speisekarte",
+     "plural": "die Speisekarten",
+     "partOfSpeech": "noun",
+     "meaningBn": "মেনু",
+     "meaningEn": "menu",
+     "exampleDe": "Die Speisekarte, bitte.",
+     "exampleBn": "মেনুটা দিন, দয়া করে।",
+     "exampleEn": "The menu, please."
+    },
+    {
+     "article": "die",
+     "word": "Rechnung",
+     "plural": "die Rechnungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "বিল",
+     "meaningEn": "bill",
+     "exampleDe": "Die Rechnung, bitte!",
+     "exampleBn": "বিলটা দিন, দয়া করে!",
+     "exampleEn": "The bill, please!"
+    },
+    {
+     "article": "das",
+     "word": "Trinkgeld",
+     "plural": null,
+     "partOfSpeech": "noun",
+     "meaningBn": "টিপ",
+     "meaningEn": "tip",
+     "exampleDe": "Ich gebe zwei Euro Trinkgeld.",
+     "exampleBn": "আমি দুই ইউরো টিপ দিই।",
+     "exampleEn": "I give a two-euro tip."
+    },
+    {
+     "article": null,
+     "word": "bezahlen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "টাকা দেওয়া",
+     "meaningEn": "to pay",
+     "exampleDe": "Ich möchte mit Karte bezahlen.",
+     "exampleBn": "আমি কার্ড দিয়ে দিতে চাই।",
+     "exampleEn": "I would like to pay by card."
+    },
+    {
+     "article": null,
+     "word": "bestellen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "অর্ডার করা",
+     "meaningEn": "to order",
+     "exampleDe": "Ich bestelle einen Tee.",
+     "exampleBn": "আমি একটা চা অর্ডার করি।",
+     "exampleEn": "I order a tea."
+    }
+   ]
+  },
+  {
+   "id": "verkehr",
+   "titleDe": "Unterwegs",
+   "titleBn": "যাতায়াত",
+   "titleEn": "Getting Around",
+   "level": "A1",
+   "icon": "train",
+   "words": [
+    {
+     "article": "der",
+     "word": "Bahnhof",
+     "plural": "die Bahnhöfe",
+     "partOfSpeech": "noun",
+     "meaningBn": "রেলস্টেশন",
+     "meaningEn": "train station",
+     "exampleDe": "Der Bahnhof ist nicht weit.",
+     "exampleBn": "স্টেশন দূরে নয়।",
+     "exampleEn": "The station is not far."
+    },
+    {
+     "article": "die",
+     "word": "Fahrkarte",
+     "plural": "die Fahrkarten",
+     "partOfSpeech": "noun",
+     "meaningBn": "টিকিট",
+     "meaningEn": "ticket",
+     "exampleDe": "Ich kaufe eine Fahrkarte nach Köln.",
+     "exampleBn": "আমি কলোনের একটা টিকিট কিনি।",
+     "exampleEn": "I buy a ticket to Cologne."
+    },
+    {
+     "article": "das",
+     "word": "Deutschlandticket",
+     "plural": null,
+     "partOfSpeech": "noun",
+     "meaningBn": "জার্মানি জুড়ে মাসিক টিকিট",
+     "meaningEn": "Germany ticket",
+     "exampleDe": "Mit dem Deutschlandticket fahre ich überall.",
+     "exampleBn": "ডয়েচল্যান্ডটিকেট দিয়ে আমি সবখানে যাই।",
+     "exampleEn": "With the Germany ticket I can travel everywhere."
+    },
+    {
+     "article": "die",
+     "word": "Verspätung",
+     "plural": "die Verspätungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "দেরি",
+     "meaningEn": "delay",
+     "exampleDe": "Der Zug hat zehn Minuten Verspätung.",
+     "exampleBn": "ট্রেনটা দশ মিনিট দেরিতে।",
+     "exampleEn": "The train is ten minutes late."
+    },
+    {
+     "article": "das",
+     "word": "Gleis",
+     "plural": "die Gleise",
+     "partOfSpeech": "noun",
+     "meaningBn": "প্ল্যাটফর্ম / লাইন",
+     "meaningEn": "platform / track",
+     "exampleDe": "Der Zug fährt auf Gleis vier ab.",
+     "exampleBn": "ট্রেনটা চার নম্বর প্ল্যাটফর্ম থেকে ছাড়ে।",
+     "exampleEn": "The train leaves from platform four."
+    },
+    {
+     "article": "die",
+     "word": "Haltestelle",
+     "plural": "die Haltestellen",
+     "partOfSpeech": "noun",
+     "meaningBn": "স্টপ",
+     "meaningEn": "stop",
+     "exampleDe": "An der nächsten Haltestelle steige ich aus.",
+     "exampleBn": "পরের স্টপে আমি নামি।",
+     "exampleEn": "I get off at the next stop."
+    },
+    {
+     "article": "der",
+     "word": "Fahrplan",
+     "plural": "die Fahrpläne",
+     "partOfSpeech": "noun",
+     "meaningBn": "সময়সূচি",
+     "meaningEn": "timetable",
+     "exampleDe": "Im Fahrplan steht die Abfahrtszeit.",
+     "exampleBn": "সময়সূচিতে ছাড়ার সময় লেখা আছে।",
+     "exampleEn": "The departure time is in the timetable."
+    },
+    {
+     "article": "die",
+     "word": "Straßenbahn",
+     "plural": "die Straßenbahnen",
+     "partOfSpeech": "noun",
+     "meaningBn": "ট্রাম",
+     "meaningEn": "tram",
+     "exampleDe": "Die Straßenbahn kommt gleich.",
+     "exampleBn": "ট্রামটা এখনই আসছে।",
+     "exampleEn": "The tram is coming soon."
+    },
+    {
+     "article": null,
+     "word": "umsteigen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "গাড়ি বদলানো",
+     "meaningEn": "to change (trains)",
+     "exampleDe": "Ich muss in Hamm umsteigen.",
+     "exampleBn": "আমাকে হ্যামে গাড়ি বদলাতে হবে।",
+     "exampleEn": "I have to change in Hamm."
+    },
+    {
+     "article": null,
+     "word": "abfahren",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "ছেড়ে যাওয়া",
+     "meaningEn": "to depart",
+     "exampleDe": "Wann fährt der nächste Bus ab?",
+     "exampleBn": "পরের বাস কখন ছাড়ে?",
+     "exampleEn": "When does the next bus depart?"
+    },
+    {
+     "article": null,
+     "word": "ankommen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "পৌঁছানো",
+     "meaningEn": "to arrive",
+     "exampleDe": "Wir kommen um 18 Uhr an.",
+     "exampleBn": "আমরা সন্ধ্যা ৬টায় পৌঁছাই।",
+     "exampleEn": "We arrive at 6 p.m."
+    },
+    {
+     "article": null,
+     "word": "aussteigen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "নামা",
+     "meaningEn": "to get off",
+     "exampleDe": "Hier müssen Sie aussteigen.",
+     "exampleBn": "এখানে আপনাকে নামতে হবে।",
+     "exampleEn": "You have to get off here."
+    }
+   ]
+  },
+  {
+   "id": "bank_post",
+   "titleDe": "Bank und Post",
+   "titleBn": "ব্যাংক ও ডাক",
+   "titleEn": "Bank and Post",
+   "level": "A2",
+   "icon": "landmark",
+   "words": [
+    {
+     "article": "das",
+     "word": "Konto",
+     "plural": "die Konten",
+     "partOfSpeech": "noun",
+     "meaningBn": "ব্যাংক অ্যাকাউন্ট",
+     "meaningEn": "account",
+     "exampleDe": "Ich möchte ein Konto eröffnen.",
+     "exampleBn": "আমি একটা অ্যাকাউন্ট খুলতে চাই।",
+     "exampleEn": "I would like to open an account."
+    },
+    {
+     "article": "die",
+     "word": "Überweisung",
+     "plural": "die Überweisungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "ব্যাংক ট্রান্সফার",
+     "meaningEn": "transfer",
+     "exampleDe": "Die Überweisung dauert einen Tag.",
+     "exampleBn": "ট্রান্সফার হতে একদিন লাগে।",
+     "exampleEn": "The transfer takes one day."
+    },
+    {
+     "article": "der",
+     "word": "Dauerauftrag",
+     "plural": "die Daueraufträge",
+     "partOfSpeech": "noun",
+     "meaningBn": "স্থায়ী নির্দেশ (নিয়মিত পেমেন্ট)",
+     "meaningEn": "standing order",
+     "exampleDe": "Die Miete läuft über einen Dauerauftrag.",
+     "exampleBn": "ভাড়া স্থায়ী নির্দেশে যায়।",
+     "exampleEn": "The rent is paid by standing order."
+    },
+    {
+     "article": "die",
+     "word": "Bankkarte",
+     "plural": "die Bankkarten",
+     "partOfSpeech": "noun",
+     "meaningBn": "ব্যাংক কার্ড",
+     "meaningEn": "bank card",
+     "exampleDe": "Ich habe meine Bankkarte verloren.",
+     "exampleBn": "আমি আমার ব্যাংক কার্ড হারিয়েছি।",
+     "exampleEn": "I have lost my bank card."
+    },
+    {
+     "article": "das",
+     "word": "Paket",
+     "plural": "die Pakete",
+     "partOfSpeech": "noun",
+     "meaningBn": "পার্সেল",
+     "meaningEn": "parcel",
+     "exampleDe": "Das Paket kommt morgen an.",
+     "exampleBn": "পার্সেলটা কাল পৌঁছাবে।",
+     "exampleEn": "The parcel arrives tomorrow."
+    },
+    {
+     "article": "der",
+     "word": "Brief",
+     "plural": "die Briefe",
+     "partOfSpeech": "noun",
+     "meaningBn": "চিঠি",
+     "meaningEn": "letter",
+     "exampleDe": "Ich schicke einen Brief nach Bangladesch.",
+     "exampleBn": "আমি বাংলাদেশে একটা চিঠি পাঠাই।",
+     "exampleEn": "I send a letter to Bangladesh."
+    },
+    {
+     "article": "die",
+     "word": "Briefmarke",
+     "plural": "die Briefmarken",
+     "partOfSpeech": "noun",
+     "meaningBn": "ডাকটিকিট",
+     "meaningEn": "stamp",
+     "exampleDe": "Eine Briefmarke kostet 95 Cent.",
+     "exampleBn": "একটা ডাকটিকিটের দাম ৯৫ সেন্ট।",
+     "exampleEn": "A stamp costs 95 cents."
+    },
+    {
+     "article": "die",
+     "word": "Sendung",
+     "plural": "die Sendungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "চালান / প্যাকেজ",
+     "meaningEn": "shipment",
+     "exampleDe": "Meine Sendung ist noch nicht da.",
+     "exampleBn": "আমার প্যাকেজ এখনো আসেনি।",
+     "exampleEn": "My shipment has not arrived yet."
+    },
+    {
+     "article": null,
+     "word": "abheben",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "টাকা তোলা",
+     "meaningEn": "to withdraw",
+     "exampleDe": "Ich hebe 100 Euro ab.",
+     "exampleBn": "আমি ১০০ ইউরো তুলি।",
+     "exampleEn": "I withdraw 100 euros."
+    },
+    {
+     "article": null,
+     "word": "einzahlen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "টাকা জমা দেওয়া",
+     "meaningEn": "to deposit",
+     "exampleDe": "Ich zahle Geld auf mein Konto ein.",
+     "exampleBn": "আমি আমার অ্যাকাউন্টে টাকা জমা দিই।",
+     "exampleEn": "I pay money into my account."
+    },
+    {
+     "article": null,
+     "word": "abholen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "নিয়ে আসা (সংগ্রহ করা)",
+     "meaningEn": "to pick up",
+     "exampleDe": "Ich hole das Paket morgen ab.",
+     "exampleBn": "আমি কাল পার্সেলটা নিয়ে আসব।",
+     "exampleEn": "I pick up the parcel tomorrow."
+    }
+   ]
+  },
+  {
+   "id": "uni",
+   "titleDe": "An der Uni",
+   "titleBn": "বিশ্ববিদ্যালয়",
+   "titleEn": "At University",
+   "level": "B1",
+   "icon": "graduation",
+   "words": [
+    {
+     "article": "das",
+     "word": "Semester",
+     "plural": "die Semester",
+     "partOfSpeech": "noun",
+     "meaningBn": "সেমিস্টার",
+     "meaningEn": "semester",
+     "exampleDe": "Das Semester beginnt im Oktober.",
+     "exampleBn": "সেমিস্টার অক্টোবরে শুরু হয়।",
+     "exampleEn": "The semester begins in October."
+    },
+    {
+     "article": "die",
+     "word": "Vorlesung",
+     "plural": "die Vorlesungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "লেকচার",
+     "meaningEn": "lecture",
+     "exampleDe": "Die Vorlesung beginnt um zehn Uhr.",
+     "exampleBn": "লেকচার দশটায় শুরু।",
+     "exampleEn": "The lecture begins at ten."
+    },
+    {
+     "article": "das",
+     "word": "Seminar",
+     "plural": "die Seminare",
+     "partOfSpeech": "noun",
+     "meaningBn": "সেমিনার",
+     "meaningEn": "seminar",
+     "exampleDe": "Im Seminar halten wir Referate.",
+     "exampleBn": "সেমিনারে আমরা উপস্থাপনা দিই।",
+     "exampleEn": "In the seminar we give presentations."
+    },
+    {
+     "article": "die",
+     "word": "Prüfung",
+     "plural": "die Prüfungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "পরীক্ষা",
+     "meaningEn": "exam",
+     "exampleDe": "Ich habe nächste Woche eine Prüfung.",
+     "exampleBn": "আমার পরের সপ্তাহে পরীক্ষা।",
+     "exampleEn": "I have an exam next week."
+    },
+    {
+     "article": "die",
+     "word": "Klausur",
+     "plural": "die Klausuren",
+     "partOfSpeech": "noun",
+     "meaningBn": "লিখিত পরীক্ষা",
+     "meaningEn": "written exam",
+     "exampleDe": "Die Klausur dauert zwei Stunden.",
+     "exampleBn": "লিখিত পরীক্ষা দুই ঘণ্টার।",
+     "exampleEn": "The written exam lasts two hours."
+    },
+    {
+     "article": "die",
+     "word": "Hausarbeit",
+     "plural": "die Hausarbeiten",
+     "partOfSpeech": "noun",
+     "meaningBn": "টার্ম পেপার",
+     "meaningEn": "term paper",
+     "exampleDe": "Ich schreibe eine Hausarbeit über KI.",
+     "exampleBn": "আমি এআই নিয়ে একটা টার্ম পেপার লিখছি।",
+     "exampleEn": "I am writing a term paper about AI."
+    },
+    {
+     "article": "das",
+     "word": "Referat",
+     "plural": "die Referate",
+     "partOfSpeech": "noun",
+     "meaningBn": "উপস্থাপনা",
+     "meaningEn": "presentation",
+     "exampleDe": "Mein Referat ist am Montag.",
+     "exampleBn": "আমার উপস্থাপনা সোমবার।",
+     "exampleEn": "My presentation is on Monday."
+    },
+    {
+     "article": "die",
+     "word": "Bibliothek",
+     "plural": "die Bibliotheken",
+     "partOfSpeech": "noun",
+     "meaningBn": "লাইব্রেরি",
+     "meaningEn": "library",
+     "exampleDe": "Ich lerne oft in der Bibliothek.",
+     "exampleBn": "আমি প্রায়ই লাইব্রেরিতে পড়ি।",
+     "exampleEn": "I often study in the library."
+    },
+    {
+     "article": "die",
+     "word": "Mensa",
+     "plural": "die Mensen",
+     "partOfSpeech": "noun",
+     "meaningBn": "বিশ্ববিদ্যালয়ের ক্যান্টিন",
+     "meaningEn": "university canteen",
+     "exampleDe": "In der Mensa essen wir günstig.",
+     "exampleBn": "ক্যান্টিনে আমরা সস্তায় খাই।",
+     "exampleEn": "We eat cheaply in the canteen."
+    },
+    {
+     "article": "die",
+     "word": "Immatrikulation",
+     "plural": "die Immatrikulationen",
+     "partOfSpeech": "noun",
+     "meaningBn": "ভর্তি নিবন্ধন",
+     "meaningEn": "enrolment",
+     "exampleDe": "Die Immatrikulation ist online möglich.",
+     "exampleBn": "ভর্তি নিবন্ধন অনলাইনে করা যায়।",
+     "exampleEn": "Enrolment is possible online."
+    },
+    {
+     "article": "der",
+     "word": "Studentenausweis",
+     "plural": "die Studentenausweise",
+     "partOfSpeech": "noun",
+     "meaningBn": "ছাত্র পরিচয়পত্র",
+     "meaningEn": "student ID",
+     "exampleDe": "Mit dem Studentenausweis fahre ich gratis.",
+     "exampleBn": "ছাত্র পরিচয়পত্র দিয়ে আমি বিনামূল্যে চড়ি।",
+     "exampleEn": "With the student ID I travel for free."
+    },
+    {
+     "article": null,
+     "word": "teilnehmen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "অংশ নেওয়া",
+     "meaningEn": "to take part",
+     "exampleDe": "Ich nehme am Kurs teil.",
+     "exampleBn": "আমি কোর্সে অংশ নিই।",
+     "exampleEn": "I take part in the course."
+    }
+   ]
+  },
+  {
+   "id": "handy",
+   "titleDe": "Handy und Internet",
+   "titleBn": "মোবাইল ও ইন্টারনেট",
+   "titleEn": "Phone and Internet",
+   "level": "A2",
+   "icon": "phone",
+   "words": [
+    {
+     "article": "das",
+     "word": "Handy",
+     "plural": "die Handys",
+     "partOfSpeech": "noun",
+     "meaningBn": "মোবাইল ফোন",
+     "meaningEn": "mobile phone",
+     "exampleDe": "Mein Handy ist kaputt.",
+     "exampleBn": "আমার মোবাইল নষ্ট।",
+     "exampleEn": "My phone is broken."
+    },
+    {
+     "article": "der",
+     "word": "Tarif",
+     "plural": "die Tarife",
+     "partOfSpeech": "noun",
+     "meaningBn": "প্যাকেজ",
+     "meaningEn": "plan / tariff",
+     "exampleDe": "Welchen Tarif haben Sie?",
+     "exampleBn": "আপনার কোন প্যাকেজ?",
+     "exampleEn": "Which plan do you have?"
+    },
+    {
+     "article": "das",
+     "word": "Datenvolumen",
+     "plural": null,
+     "partOfSpeech": "noun",
+     "meaningBn": "ডেটা সীমা",
+     "meaningEn": "data allowance",
+     "exampleDe": "Mein Datenvolumen ist aufgebraucht.",
+     "exampleBn": "আমার ডেটা শেষ।",
+     "exampleEn": "My data allowance is used up."
+    },
+    {
+     "article": "das",
+     "word": "WLAN",
+     "plural": null,
+     "partOfSpeech": "noun",
+     "meaningBn": "ওয়াইফাই",
+     "meaningEn": "Wi-Fi",
+     "exampleDe": "Wie ist das WLAN-Passwort?",
+     "exampleBn": "ওয়াইফাইয়ের পাসওয়ার্ড কী?",
+     "exampleEn": "What is the Wi-Fi password?"
+    },
+    {
+     "article": "das",
+     "word": "Passwort",
+     "plural": "die Passwörter",
+     "partOfSpeech": "noun",
+     "meaningBn": "পাসওয়ার্ড",
+     "meaningEn": "password",
+     "exampleDe": "Ich habe mein Passwort vergessen.",
+     "exampleBn": "আমি আমার পাসওয়ার্ড ভুলে গেছি।",
+     "exampleEn": "I have forgotten my password."
+    },
+    {
+     "article": "der",
+     "word": "Akku",
+     "plural": "die Akkus",
+     "partOfSpeech": "noun",
+     "meaningBn": "ব্যাটারি",
+     "meaningEn": "battery",
+     "exampleDe": "Der Akku ist leer.",
+     "exampleBn": "ব্যাটারি শেষ।",
+     "exampleEn": "The battery is empty."
+    },
+    {
+     "article": "die",
+     "word": "SIM-Karte",
+     "plural": "die SIM-Karten",
+     "partOfSpeech": "noun",
+     "meaningBn": "সিম কার্ড",
+     "meaningEn": "SIM card",
+     "exampleDe": "Ich brauche eine neue SIM-Karte.",
+     "exampleBn": "আমার একটা নতুন সিম কার্ড দরকার।",
+     "exampleEn": "I need a new SIM card."
+    },
+    {
+     "article": "die",
+     "word": "Nachricht",
+     "plural": "die Nachrichten",
+     "partOfSpeech": "noun",
+     "meaningBn": "বার্তা",
+     "meaningEn": "message",
+     "exampleDe": "Ich schicke dir eine Nachricht.",
+     "exampleBn": "আমি তোমাকে একটা বার্তা পাঠাই।",
+     "exampleEn": "I will send you a message."
+    },
+    {
+     "article": "die",
+     "word": "Störung",
+     "plural": "die Störungen",
+     "partOfSpeech": "noun",
+     "meaningBn": "সমস্যা (নেটওয়ার্ক)",
+     "meaningEn": "disruption",
+     "exampleDe": "Es gibt eine Störung im Netz.",
+     "exampleBn": "নেটওয়ার্কে সমস্যা আছে।",
+     "exampleEn": "There is a disruption in the network."
+    },
+    {
+     "article": "der",
+     "word": "Anbieter",
+     "plural": "die Anbieter",
+     "partOfSpeech": "noun",
+     "meaningBn": "প্রদানকারী কোম্পানি",
+     "meaningEn": "provider",
+     "exampleDe": "Mein Anbieter ist günstig.",
+     "exampleBn": "আমার কোম্পানিটা সস্তা।",
+     "exampleEn": "My provider is cheap."
+    },
+    {
+     "article": null,
+     "word": "aufladen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "চার্জ/রিচার্জ করা",
+     "meaningEn": "to charge / top up",
+     "exampleDe": "Ich lade das Handy auf.",
+     "exampleBn": "আমি ফোন চার্জ দিই।",
+     "exampleEn": "I charge the phone."
+    },
+    {
+     "article": null,
+     "word": "anrufen",
+     "plural": null,
+     "partOfSpeech": "verb",
+     "meaningBn": "ফোন করা",
+     "meaningEn": "to call",
+     "exampleDe": "Ich rufe dich später an.",
+     "exampleBn": "আমি পরে তোমাকে ফোন করব।",
+     "exampleEn": "I will call you later."
+    }
+   ]
+  }
+ ]
+}

@@ -30,7 +30,7 @@ interface HomeScreenProps {
   units: UnitDefinition[];
   onStartUnit: (unitId: string) => void;
   onNavigate: (
-    tab: 'path' | 'skills' | 'review' | 'grammar' | 'progress' | 'exam' | 'ai' | 'settings',
+    tab: 'path' | 'skills' | 'review' | 'grammar' | 'progress' | 'exam' | 'ai' | 'settings' | 'explore',
     subTab?: 'srs' | 'mistakes' | 'quiz' | 'session',
     skill?: SkillKey
   ) => void;
@@ -240,6 +240,9 @@ export function HomeScreen({
         <div className="stack-sm">
           <button type="button" className="btn-primary" onClick={() => onNavigate('review', 'session')}>
             {t(lang, '▶ আজকের সেশন শুরু (~১৫ মিনিট)', "▶ Start today's session (~15 min)")}
+          </button>
+          <button type="button" className="pill-btn" onClick={() => onNavigate('explore')}>
+            {t(lang, '🧭 থিম শব্দ, শব্দ-পরিবার ও গল্প', '🧭 Theme words, word families and stories')}
           </button>
           {steps.map((step) => {
             const Icon = step.done

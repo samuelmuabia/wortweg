@@ -1,0 +1,668 @@
+{
+ "stories": [
+  {
+   "id": "s-a1-berlin",
+   "level": "A1",
+   "titleDe": "Ein Tag in Berlin",
+   "titleBn": "বার্লিনে একটা দিন",
+   "titleEn": "A Day in Berlin",
+   "paragraphs": [
+    "Anna wohnt in Berlin. Sie steht um sieben Uhr auf. Zum Frühstück trinkt sie Kaffee und isst ein Brötchen.",
+    "Um acht Uhr fährt sie mit der U-Bahn zur Arbeit. Sie arbeitet in einem Büro. Dort hat sie nette Kollegen.",
+    "Am Abend kauft Anna im Supermarkt Brot und Käse ein. Danach kocht sie zu Hause und ruft ihre Mutter an."
+   ],
+   "glossary": {
+    "steht auf": {
+     "bn": "ঘুম থেকে ওঠে (aufstehen)",
+     "en": "gets up (aufstehen)"
+    },
+    "brötchen": {
+     "bn": "ছোট রুটি",
+     "en": "bread roll"
+    },
+    "u-bahn": {
+     "bn": "পাতালরেল",
+     "en": "underground train"
+    },
+    "büro": {
+     "bn": "অফিস",
+     "en": "office"
+    },
+    "kollegen": {
+     "bn": "সহকর্মীরা",
+     "en": "colleagues"
+    },
+    "käse": {
+     "bn": "পনির",
+     "en": "cheese"
+    },
+    "kocht": {
+     "bn": "রান্না করে",
+     "en": "cooks"
+    },
+    "ruft": {
+     "bn": "ফোন করে (anrufen)",
+     "en": "calls (anrufen)"
+    }
+   },
+   "questions": [
+    {
+     "promptDe": "Wann steht Anna auf?",
+     "options": [
+      "Um sechs Uhr",
+      "Um sieben Uhr",
+      "Um acht Uhr"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "প্রথম বাক্যের পরে লেখা: \"um sieben Uhr\".",
+     "explanationEn": "The text says \"um sieben Uhr\"."
+    },
+    {
+     "promptDe": "Wie fährt Anna zur Arbeit?",
+     "options": [
+      "Mit dem Bus",
+      "Mit dem Auto",
+      "Mit der U-Bahn"
+     ],
+     "correctIndex": 2,
+     "explanationBn": "\"fährt sie mit der U-Bahn\".",
+     "explanationEn": "\"fährt sie mit der U-Bahn\"."
+    },
+    {
+     "promptDe": "Was kauft Anna am Abend?",
+     "options": [
+      "Brot und Käse",
+      "Kaffee und Milch",
+      "Obst und Fisch"
+     ],
+     "correctIndex": 0,
+     "explanationBn": "\"kauft Anna ... Brot und Käse ein\".",
+     "explanationEn": "\"kauft Anna ... Brot und Käse ein\"."
+    }
+   ]
+  },
+  {
+   "id": "s-a1-supermarkt",
+   "level": "A1",
+   "titleDe": "Im Supermarkt",
+   "titleBn": "সুপারমার্কেটে",
+   "titleEn": "At the Supermarket",
+   "paragraphs": [
+    "Ali geht in den Supermarkt. Er braucht Milch, Eier und Reis. Die Milch kostet einen Euro zwanzig.",
+    "An der Kasse fragt die Verkäuferin: \"Brauchen Sie eine Tüte?\" Ali sagt: \"Ja, bitte.\" Er bezahlt mit Karte.",
+    "Dann nimmt er den Kassenbon und geht nach Hause."
+   ],
+   "glossary": {
+    "eier": {
+     "bn": "ডিম",
+     "en": "eggs"
+    },
+    "reis": {
+     "bn": "ভাত/চাল",
+     "en": "rice"
+    },
+    "kostet": {
+     "bn": "দাম হয়",
+     "en": "costs"
+    },
+    "verkäuferin": {
+     "bn": "মহিলা বিক্রেতা",
+     "en": "saleswoman"
+    },
+    "tüte": {
+     "bn": "ব্যাগ",
+     "en": "bag"
+    },
+    "bezahlt": {
+     "bn": "টাকা দেয়",
+     "en": "pays"
+    },
+    "kassenbon": {
+     "bn": "রসিদ",
+     "en": "receipt"
+    }
+   },
+   "questions": [
+    {
+     "promptDe": "Was braucht Ali nicht?",
+     "options": [
+      "Milch",
+      "Eier",
+      "Brot"
+     ],
+     "correctIndex": 2,
+     "explanationBn": "Er braucht Milch, Eier und Reis.",
+     "explanationEn": "He needs milk, eggs and rice."
+    },
+    {
+     "promptDe": "Wie bezahlt Ali?",
+     "options": [
+      "Bar",
+      "Mit Karte",
+      "Mit dem Handy"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "\"Er bezahlt mit Karte.\"",
+     "explanationEn": "\"Er bezahlt mit Karte.\""
+    },
+    {
+     "promptDe": "Was nimmt Ali am Ende?",
+     "options": [
+      "Eine Tüte",
+      "Den Kassenbon",
+      "Die Milch nicht"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "\"Dann nimmt er den Kassenbon\".",
+     "explanationEn": "\"Dann nimmt er den Kassenbon\"."
+    }
+   ]
+  },
+  {
+   "id": "s-a1-wochenende",
+   "level": "A1",
+   "titleDe": "Mein Wochenende",
+   "titleBn": "আমার সপ্তাহান্ত",
+   "titleEn": "My Weekend",
+   "paragraphs": [
+    "Am Samstag schlafe ich lange. Dann mache ich Frühstück mit meiner Frau. Wir essen Eier und Brot.",
+    "Am Nachmittag gehen wir im Park spazieren. Das Wetter ist schön. Die Sonne scheint.",
+    "Am Sonntag lerne ich Deutsch. Ich schreibe zehn neue Wörter in mein Heft."
+   ],
+   "glossary": {
+    "lange": {
+     "bn": "অনেকক্ষণ",
+     "en": "for a long time"
+    },
+    "spazieren": {
+     "bn": "হাঁটতে (spazieren gehen)",
+     "en": "for a walk"
+    },
+    "wetter": {
+     "bn": "আবহাওয়া",
+     "en": "weather"
+    },
+    "scheint": {
+     "bn": "আলো দেয়",
+     "en": "shines"
+    },
+    "heft": {
+     "bn": "খাতা",
+     "en": "notebook"
+    },
+    "wörter": {
+     "bn": "শব্দগুলো",
+     "en": "words"
+    }
+   },
+   "questions": [
+    {
+     "promptDe": "Wann schläft der Mann lange?",
+     "options": [
+      "Am Freitag",
+      "Am Samstag",
+      "Am Sonntag"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "\"Am Samstag schlafe ich lange.\"",
+     "explanationEn": "\"Am Samstag schlafe ich lange.\""
+    },
+    {
+     "promptDe": "Wie ist das Wetter?",
+     "options": [
+      "Schön",
+      "Kalt",
+      "Regnerisch"
+     ],
+     "correctIndex": 0,
+     "explanationBn": "\"Das Wetter ist schön.\"",
+     "explanationEn": "\"Das Wetter ist schön.\""
+    },
+    {
+     "promptDe": "Was macht er am Sonntag?",
+     "options": [
+      "Er arbeitet",
+      "Er lernt Deutsch",
+      "Er geht ins Kino"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "\"Am Sonntag lerne ich Deutsch.\"",
+     "explanationEn": "\"Am Sonntag lerne ich Deutsch.\""
+    }
+   ]
+  },
+  {
+   "id": "s-a2-wohnung",
+   "level": "A2",
+   "titleDe": "Die neue Wohnung",
+   "titleBn": "নতুন বাসা",
+   "titleEn": "The New Flat",
+   "paragraphs": [
+    "Seit drei Monaten sucht Samira eine Wohnung. Endlich findet sie eine kleine Wohnung mit zwei Zimmern. Die Miete beträgt 650 Euro warm.",
+    "Beim Besichtigungstermin fragt sie den Vermieter nach der Kaution. Er antwortet: \"Die Kaution ist drei Monatsmieten.\" Samira findet das viel, aber sie nimmt die Wohnung trotzdem.",
+    "Am Wochenende zieht sie mit Freunden um. Der Nachbar hilft ihnen, die Kisten in den dritten Stock zu tragen. Abends bestellen alle zusammen Pizza."
+   ],
+   "glossary": {
+    "seit": {
+     "bn": "থেকে (সময়)",
+     "en": "for / since"
+    },
+    "beträgt": {
+     "bn": "হয় (অঙ্কে)",
+     "en": "amounts to"
+    },
+    "warm": {
+     "bn": "অতিরিক্ত খরচসহ",
+     "en": "including utilities"
+    },
+    "besichtigungstermin": {
+     "bn": "বাসা দেখার সময়",
+     "en": "viewing appointment"
+    },
+    "kaution": {
+     "bn": "জামানত",
+     "en": "deposit"
+    },
+    "trotzdem": {
+     "bn": "তবুও",
+     "en": "nevertheless"
+    },
+    "zieht um": {
+     "bn": "বাসা বদলায় (umziehen)",
+     "en": "moves (umziehen)"
+    },
+    "kisten": {
+     "bn": "বাক্সগুলো",
+     "en": "boxes"
+    },
+    "stock": {
+     "bn": "তলা",
+     "en": "floor"
+    },
+    "tragen": {
+     "bn": "বহন করা",
+     "en": "to carry"
+    }
+   },
+   "questions": [
+    {
+     "promptDe": "Wie viele Zimmer hat die Wohnung?",
+     "options": [
+      "Eins",
+      "Zwei",
+      "Drei"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "\"eine kleine Wohnung mit zwei Zimmern\".",
+     "explanationEn": "\"eine kleine Wohnung mit zwei Zimmern\"."
+    },
+    {
+     "promptDe": "Wie hoch ist die Kaution?",
+     "options": [
+      "Eine Monatsmiete",
+      "Zwei Monatsmieten",
+      "Drei Monatsmieten"
+     ],
+     "correctIndex": 2,
+     "explanationBn": "\"Die Kaution ist drei Monatsmieten.\"",
+     "explanationEn": "\"Die Kaution ist drei Monatsmieten.\""
+    },
+    {
+     "promptDe": "Wer hilft beim Umzug?",
+     "options": [
+      "Der Vermieter",
+      "Der Nachbar",
+      "Die Mutter"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "\"Der Nachbar hilft ihnen\".",
+     "explanationEn": "\"Der Nachbar hilft ihnen\"."
+    }
+   ]
+  },
+  {
+   "id": "s-a2-arzt",
+   "level": "A2",
+   "titleDe": "Beim Arzt",
+   "titleBn": "ডাক্তারের কাছে",
+   "titleEn": "At the Doctor",
+   "paragraphs": [
+    "Tim hat seit drei Tagen Fieber und starke Halsschmerzen. Er ruft in der Praxis an und bekommt einen Termin für 10 Uhr.",
+    "Die Ärztin untersucht ihn und sagt: \"Sie haben eine Erkältung. Sie sollen viel trinken und im Bett bleiben.\" Sie schreibt ihm ein Rezept für Tabletten und eine Krankschreibung für eine Woche.",
+    "In der Apotheke gibt Tim das Rezept ab. Zu Hause legt er sich sofort hin."
+   ],
+   "glossary": {
+    "erkältung": {
+     "bn": "সর্দি-কাশি",
+     "en": "a cold"
+    },
+    "untersucht": {
+     "bn": "পরীক্ষা করে",
+     "en": "examines"
+    },
+    "sollen": {
+     "bn": "উচিত",
+     "en": "should"
+    },
+    "rezept": {
+     "bn": "প্রেসক্রিপশন",
+     "en": "prescription"
+    },
+    "krankschreibung": {
+     "bn": "অসুস্থতার সনদ",
+     "en": "sick note"
+    },
+    "abgibt": {
+     "bn": "জমা দেয়",
+     "en": "hands in"
+    },
+    "gibt": {
+     "bn": "দেয়",
+     "en": "gives"
+    },
+    "legt": {
+     "bn": "শুয়ে পড়ে (sich hinlegen)",
+     "en": "lies down"
+    },
+    "sofort": {
+     "bn": "সঙ্গে সঙ্গে",
+     "en": "immediately"
+    }
+   },
+   "questions": [
+    {
+     "promptDe": "Seit wann hat Tim Fieber?",
+     "options": [
+      "Seit einem Tag",
+      "Seit drei Tagen",
+      "Seit einer Woche"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "\"seit drei Tagen Fieber\".",
+     "explanationEn": "\"seit drei Tagen Fieber\"."
+    },
+    {
+     "promptDe": "Was soll Tim tun?",
+     "options": [
+      "Viel trinken und im Bett bleiben",
+      "Sofort arbeiten",
+      "Nichts essen"
+     ],
+     "correctIndex": 0,
+     "explanationBn": "Die Ärztin sagt: viel trinken, im Bett bleiben.",
+     "explanationEn": "The doctor says to drink a lot and stay in bed."
+    },
+    {
+     "promptDe": "Wie lange gilt die Krankschreibung?",
+     "options": [
+      "Einen Tag",
+      "Drei Tage",
+      "Eine Woche"
+     ],
+     "correctIndex": 2,
+     "explanationBn": "\"eine Krankschreibung für eine Woche\".",
+     "explanationEn": "\"eine Krankschreibung für eine Woche\"."
+    }
+   ]
+  },
+  {
+   "id": "s-a2-bewerbung",
+   "level": "A2",
+   "titleDe": "Das Vorstellungsgespräch",
+   "titleBn": "চাকরির ইন্টারভিউ",
+   "titleEn": "The Job Interview",
+   "paragraphs": [
+    "Karim hat sich bei einem Restaurant als Küchenhilfe beworben. Heute hat er sein Vorstellungsgespräch. Er ist ein bisschen nervös.",
+    "Die Chefin fragt: \"Haben Sie schon Erfahrung?\" Karim antwortet: \"Ja, ich habe zwei Jahre in einer Küche gearbeitet. Ich kann auch im Schichtdienst arbeiten.\"",
+    "Am Ende sagt die Chefin: \"Sie können nächsten Montag anfangen. Bitte bringen Sie Ihren Ausweis und Ihre Steuernummer mit.\""
+   ],
+   "glossary": {
+    "beworben": {
+     "bn": "আবেদন করেছে (sich bewerben)",
+     "en": "applied (sich bewerben)"
+    },
+    "küchenhilfe": {
+     "bn": "রান্নাঘরের সহকারী",
+     "en": "kitchen assistant"
+    },
+    "nervös": {
+     "bn": "নার্ভাস",
+     "en": "nervous"
+    },
+    "erfahrung": {
+     "bn": "অভিজ্ঞতা",
+     "en": "experience"
+    },
+    "schichtdienst": {
+     "bn": "শিফটের কাজ",
+     "en": "shift work"
+    },
+    "anfangen": {
+     "bn": "শুরু করা",
+     "en": "to start"
+    },
+    "steuernummer": {
+     "bn": "কর নম্বর",
+     "en": "tax number"
+    },
+    "mit": {
+     "bn": "সঙ্গে",
+     "en": "along"
+    }
+   },
+   "questions": [
+    {
+     "promptDe": "Als was bewirbt sich Karim?",
+     "options": [
+      "Als Kellner",
+      "Als Küchenhilfe",
+      "Als Koch"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "\"als Küchenhilfe beworben\".",
+     "explanationEn": "\"als Küchenhilfe beworben\"."
+    },
+    {
+     "promptDe": "Wie lange hat Karim Erfahrung?",
+     "options": [
+      "Ein Jahr",
+      "Zwei Jahre",
+      "Fünf Jahre"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "\"zwei Jahre in einer Küche\".",
+     "explanationEn": "\"zwei Jahre in einer Küche\"."
+    },
+    {
+     "promptDe": "Was soll Karim mitbringen?",
+     "options": [
+      "Zeugnis und Foto",
+      "Ausweis und Steuernummer",
+      "Nur den Lebenslauf"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "\"Ihren Ausweis und Ihre Steuernummer\".",
+     "explanationEn": "\"Ihren Ausweis und Ihre Steuernummer\"."
+    }
+   ]
+  },
+  {
+   "id": "s-b1-vermieter",
+   "level": "B1",
+   "titleDe": "Ein Brief vom Vermieter",
+   "titleBn": "বাড়িওয়ালার চিঠি",
+   "titleEn": "A Letter from the Landlord",
+   "paragraphs": [
+    "Letzte Woche lag ein Brief vom Vermieter im Briefkasten. Darin stand, dass die Nebenkosten ab nächstem Monat um 40 Euro steigen, weil die Heizkosten gestiegen sind.",
+    "Yusuf war überrascht, denn niemand hatte ihm das vorher gesagt. Er las den Mietvertrag noch einmal genau durch und stellte fest, dass der Vermieter Änderungen mindestens vier Wochen vorher ankündigen muss.",
+    "Er schrieb eine höfliche E-Mail und bat um eine genaue Abrechnung. Außerdem sprach er mit seinen Nachbarn, weil sie wahrscheinlich dasselbe Problem hatten."
+   ],
+   "glossary": {
+    "briefkasten": {
+     "bn": "চিঠির বাক্স",
+     "en": "letterbox"
+    },
+    "steigen": {
+     "bn": "বাড়া",
+     "en": "to rise"
+    },
+    "heizkosten": {
+     "bn": "গরম রাখার খরচ",
+     "en": "heating costs"
+    },
+    "überrascht": {
+     "bn": "অবাক",
+     "en": "surprised"
+    },
+    "feststellen": {
+     "bn": "লক্ষ্য করা",
+     "en": "to notice"
+    },
+    "ankündigen": {
+     "bn": "আগে জানানো",
+     "en": "to announce"
+    },
+    "höflich": {
+     "bn": "ভদ্র",
+     "en": "polite"
+    },
+    "abrechnung": {
+     "bn": "হিসাব বিবরণী",
+     "en": "statement of account"
+    },
+    "wahrscheinlich": {
+     "bn": "সম্ভবত",
+     "en": "probably"
+    },
+    "dasselbe": {
+     "bn": "একই জিনিস",
+     "en": "the same"
+    }
+   },
+   "questions": [
+    {
+     "promptDe": "Warum steigen die Nebenkosten?",
+     "options": [
+      "Wegen neuer Möbel",
+      "Weil die Heizkosten gestiegen sind",
+      "Weil die Miete sinkt"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "\"weil die Heizkosten gestiegen sind\".",
+     "explanationEn": "\"weil die Heizkosten gestiegen sind\"."
+    },
+    {
+     "promptDe": "Was fand Yusuf im Mietvertrag?",
+     "options": [
+      "Der Vermieter muss Änderungen vier Wochen vorher ankündigen",
+      "Der Vermieter darf jederzeit erhöhen",
+      "Nichts über Nebenkosten"
+     ],
+     "correctIndex": 0,
+     "explanationBn": "Er stellte fest: mindestens vier Wochen vorher.",
+     "explanationEn": "He found: at least four weeks in advance."
+    },
+    {
+     "promptDe": "Was tat Yusuf außerdem?",
+     "options": [
+      "Er zog aus",
+      "Er sprach mit den Nachbarn",
+      "Er rief die Polizei"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "\"sprach er mit seinen Nachbarn\".",
+     "explanationEn": "\"sprach er mit seinen Nachbarn\"."
+    }
+   ]
+  },
+  {
+   "id": "s-b1-studium",
+   "level": "B1",
+   "titleDe": "Studieren in Deutschland",
+   "titleBn": "জার্মানিতে পড়াশোনা",
+   "titleEn": "Studying in Germany",
+   "paragraphs": [
+    "Viele internationale Studierende kommen nach Deutschland, weil die Studiengebühren an staatlichen Universitäten niedrig sind. Man zahlt meistens nur einen Semesterbeitrag, der oft das Semesterticket enthält.",
+    "Am Anfang ist der Alltag allerdings nicht leicht. Man muss sich anmelden, ein Konto eröffnen und eine Krankenversicherung abschließen. Außerdem sollte man früh eine Wohnung suchen, denn Zimmer in Unistädten sind knapp.",
+    "Wer gut Deutsch spricht, findet schneller Anschluss und kann leichter einen Nebenjob bekommen. Deshalb lohnt es sich, schon vor dem Studium regelmäßig zu üben."
+   ],
+   "glossary": {
+    "studiengebühren": {
+     "bn": "পড়ার ফি",
+     "en": "tuition fees"
+    },
+    "staatlich": {
+     "bn": "সরকারি",
+     "en": "state-run"
+    },
+    "semesterbeitrag": {
+     "bn": "সেমিস্টার ফি",
+     "en": "semester fee"
+    },
+    "enthält": {
+     "bn": "অন্তর্ভুক্ত করে",
+     "en": "includes"
+    },
+    "allerdings": {
+     "bn": "তবে",
+     "en": "however"
+    },
+    "abschließen": {
+     "bn": "সম্পন্ন করা (চুক্তি)",
+     "en": "to take out"
+    },
+    "knapp": {
+     "bn": "দুষ্প্রাপ্য",
+     "en": "scarce"
+    },
+    "anschluss": {
+     "bn": "মেলামেশা / যোগাযোগ",
+     "en": "social contact"
+    },
+    "nebenjob": {
+     "bn": "খণ্ডকালীন কাজ",
+     "en": "part-time job"
+    },
+    "lohnt": {
+     "bn": "সার্থক হয় (sich lohnen)",
+     "en": "is worthwhile"
+    }
+   },
+   "questions": [
+    {
+     "promptDe": "Warum kommen viele nach Deutschland?",
+     "options": [
+      "Wegen niedriger Gebühren",
+      "Wegen des Wetters",
+      "Wegen der Sprache"
+     ],
+     "correctIndex": 0,
+     "explanationBn": "\"weil die Studiengebühren ... niedrig sind\".",
+     "explanationEn": "\"weil die Studiengebühren ... niedrig sind\"."
+    },
+    {
+     "promptDe": "Was ist in Unistädten schwierig?",
+     "options": [
+      "Ein Konto zu eröffnen",
+      "Ein Zimmer zu finden",
+      "Einen Nebenjob zu behalten"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "\"Zimmer in Unistädten sind knapp.\"",
+     "explanationEn": "\"Zimmer in Unistädten sind knapp.\""
+    },
+    {
+     "promptDe": "Wozu rät der Text?",
+     "options": [
+      "Erst nach dem Studium Deutsch zu lernen",
+      "Schon vor dem Studium regelmäßig zu üben",
+      "Keinen Nebenjob zu suchen"
+     ],
+     "correctIndex": 1,
+     "explanationBn": "\"schon vor dem Studium regelmäßig zu üben\".",
+     "explanationEn": "\"schon vor dem Studium regelmäßig zu üben\"."
+    }
+   ]
+  }
+ ]
+}

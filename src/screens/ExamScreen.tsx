@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { clearExamSnapshot, loadExamSnapshot, saveExamSnapshot } from '../services/examSnapshot';
 import {
   AlertTriangle,
   Award,
@@ -105,6 +106,62 @@ export function ExamScreen({
       void stopSpeaking();
     };
   }, []);
+
+  // A running exam is saved every few seconds and when you leave, so it can be resumed later.
+  const [savedExam, setSavedExam] = useState(() => loadExamSnapshot());
+  const latest = useRef<Parameters<typeof saveExamSnapshot>[0] | null>(null);
+  useEffect(() => {
+    latest.current = activeExam
+      ? {
+          examId: activeExam.id,
+          level: selectedLevel,
+          isAi: isAiGeneratedExam,
+          section,
+          secondsLeft,
+          hoerenPlays,
+          hoerenAnswers,
+          lesenAnswers,
+          schreibenDraft,
+          sprechenTranscripts,
+          sprechenScores,
+          sprechenChecklists,
+        }
+      : null;
+  });
+  useEffect(() => {
+    if (examPhase !== 'running') return;
+    const save = () => {
+      if (latest.current) saveExamSnapshot(latest.current);
+    };
+    const id = window.setInterval(save, 4000);
+    return () => {
+      window.clearInterval(id);
+      save();
+    };
+  }, [examPhase]);
+
+  const resumableExam = savedExam
+    ? savedExam.isAi
+      ? cachedAiExams.find((e) => e.id === savedExam.examId)
+      : examBundle.exams.find((e) => e.id === savedExam.examId)
+    : undefined;
+  const resumeExam = () => {
+    if (!savedExam || !resumableExam) return;
+    setSelectedLevel(savedExam.level);
+    setSelectedAiExamId(savedExam.isAi ? savedExam.examId : null);
+    setHoerenPlays(savedExam.hoerenPlays);
+    setHoerenAnswers(savedExam.hoerenAnswers);
+    setLesenAnswers(savedExam.lesenAnswers);
+    setSchreibenDraft(savedExam.schreibenDraft);
+    setSprechenTranscripts(savedExam.sprechenTranscripts);
+    setSprechenScores(savedExam.sprechenScores);
+    setSprechenChecklists(savedExam.sprechenChecklists);
+    setSection(savedExam.section as ExamSectionKey);
+    setSecondsLeft(savedExam.secondsLeft);
+    setTimerPaused(true); // starts paused so you can get ready
+    setSavedExam(null);
+    setExamPhase('running');
+  };
 
   const timerActive = examPhase === 'running' && !timerPaused && secondsLeft > 0;
   useEffect(() => {
@@ -237,6 +294,8 @@ export function ExamScreen({
       }
     }
 
+    clearExamSnapshot();
+    setSavedExam(null);
     setLastResult(evaluated);
     setExamPhase('report');
     onSaveAttempt(evaluated);
@@ -373,6 +432,29 @@ export function ExamScreen({
       {/* ======================================================= */}
       {viewMode === 'mock' && examPhase === 'intro' && activeExam && (
         <div className="stack-md">
+          {savedExam && resumableExam && (
+            <div className="card stack-sm" style={{ borderColor: 'var(--primary)' }}>
+              <strong>{t(lang, 'অসমাপ্ত পরীক্ষা পাওয়া গেছে', 'Unfinished exam found')}</strong>
+              <span className="muted">
+                {resumableExam.level} · {t(lang, 'আপনার উত্তরগুলো সংরক্ষিত আছে। টাইমার থামানো অবস্থায় শুরু হবে।', 'Your answers are saved. It resumes with the timer paused.')}
+              </span>
+              <div className="row-wrap">
+                <button type="button" className="btn-primary" onClick={resumeExam}>
+                  {t(lang, 'চালিয়ে যান', 'Resume')}
+                </button>
+                <button
+                  type="button"
+                  className="pill-btn"
+                  onClick={() => {
+                    clearExamSnapshot();
+                    setSavedExam(null);
+                  }}
+                >
+                  {t(lang, 'বাদ দিন', 'Discard')}
+                </button>
+              </div>
+            </div>
+          )}
           <div
             className="card stack-md"
             style={{

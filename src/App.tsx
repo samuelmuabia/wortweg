@@ -51,6 +51,7 @@ import { HomeScreen } from './screens/HomeScreen';
 import { PathScreen } from './screens/PathScreen';
 import { SkillsScreen } from './screens/SkillsScreen';
 import { UnitPlayerScreen } from './screens/UnitPlayerScreen';
+import { ExploreScreen } from './screens/ExploreScreen';
 import { ReviewScreen } from './screens/ReviewScreen';
 import { GrammarScreen } from './screens/GrammarScreen';
 import { ProgressScreen } from './screens/ProgressScreen';
@@ -59,7 +60,7 @@ import { AITutorScreen } from './screens/AITutorScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { t } from './i18n/labels';
 
-type NavTab = 'home' | 'path' | 'skills' | 'review' | 'grammar' | 'progress' | 'exam' | 'ai' | 'settings';
+type NavTab = 'home' | 'path' | 'skills' | 'review' | 'grammar' | 'progress' | 'exam' | 'ai' | 'settings' | 'explore';
 
 export function App() {
   const [ready, setReady] = useState(false);
@@ -519,6 +520,19 @@ export function App() {
                     });
                   }}
                   onOpenSettings={() => setTab('settings')}
+                />
+              )}
+              {tab === 'explore' && (
+                <ExploreScreen
+                  settings={settings}
+                  progress={progress}
+                  vocab={syllabus.allVocab}
+                  onQuizAnswer={(wordId, correct) => answerWord(wordId, correct)}
+                  onStoryComplete={(score, total) => {
+                    updateProgress((prev) =>
+                      logStudyProgress(prev, { xp: 6 + score * 3, minutes: Math.max(2, total) })
+                    );
+                  }}
                 />
               )}
               {tab === 'review' && (

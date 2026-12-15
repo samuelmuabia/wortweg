@@ -11,13 +11,16 @@ interface WordQuizProps {
   progress: UserProgressState;
   vocab: VocabWord[];
   onAnswer: (wordId: string, correct: boolean) => void;
+  /** Use all levels and hide the level buttons (for a fixed word list such as a theme). */
+  lockLevels?: boolean;
+  title?: string;
 }
 
 const LEVELS: CEFRLevel[] = ['A1', 'A2', 'B1'];
 
-export function WordQuiz({ settings, progress, vocab, onAnswer }: WordQuizProps) {
+export function WordQuiz({ settings, progress, vocab, onAnswer, lockLevels = false, title }: WordQuizProps) {
   const lang = settings.language;
-  const [levels, setLevels] = useState<CEFRLevel[]>([settings.startLevel]);
+  const [levels, setLevels] = useState<CEFRLevel[]>(lockLevels ? LEVELS : [settings.startLevel]);
   const [typed, setTyped] = useState(false);
   const [round, setRound] = useState(0);
 
@@ -38,10 +41,10 @@ export function WordQuiz({ settings, progress, vocab, onAnswer }: WordQuizProps)
     <div className="card stack-md">
       <div className="row-wrap">
         <Sparkles size={18} />
-        <strong>{t(lang, 'দ্রুত কুইজ (অসীম)', 'Quick quiz (endless)')}</strong>
+        <strong>{title ?? t(lang, 'দ্রুত কুইজ (অসীম)', 'Quick quiz (endless)')}</strong>
       </div>
       <div className="row-wrap">
-        {LEVELS.map((l) => (
+        {(lockLevels ? [] : LEVELS).map((l) => (
           <button
             key={l}
             type="button"
