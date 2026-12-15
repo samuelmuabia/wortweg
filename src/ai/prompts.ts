@@ -128,7 +128,7 @@ export function buildPersonalisedDrillsPrompt(params: {
     `Allowed types: "multiple_choice", "gap_fill", "sentence_builder", "translation".`,
     `CRITICAL VALIDATION RULES:`,
     `- For "multiple_choice", "gap_fill", and "translation": include 3 or 4 clear choices in "options", and "correctAnswer" MUST match one item in "options" character-for-character.`,
-    `- For "sentence_builder": set "options": [], set "correctAnswer" to a complete natural German sentence (4-9 words), and do NOT generate tiles.`,
+    `- For "sentence_builder": set "options": [], set "correctAnswer" to a complete natural German sentence (4-9 words), and do NOT generate tiles. Never list the sentence words in "promptDe" and never include the answer in any prompt.`,
     `- Keep Bengali prompts/explanations simple and encouraging. Set "focusWordDe" to 1 target German word per exercise.`,
     `Learner's recent mistakes (up to 30):\n${mistakesBlock}`,
   ].join('\n\n');

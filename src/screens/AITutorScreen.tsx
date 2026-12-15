@@ -345,6 +345,7 @@ export function AITutorScreen({
   const [drillTilesBuilt, setDrillTilesBuilt] = useState<number[]>([]);
   const [drillChecked, setDrillChecked] = useState(false);
   const [drillCorrectCount, setDrillCorrectCount] = useState(0);
+  const [drillFinished, setDrillFinished] = useState(false);
 
   const [dynTopic, setDynTopic] = useState('Arzttermin & Apotheke');
   const [dynGenre, setDynGenre] = useState<LesenTask['genre']>('email');
@@ -496,6 +497,7 @@ export function AITutorScreen({
       setDrillTilesBuilt([]);
       setDrillChecked(false);
       setDrillCorrectCount(0);
+      setDrillFinished(false);
     } else {
       setPracticeError(t(lang, res.messageBn, res.messageEn));
     }
@@ -1107,6 +1109,7 @@ export function AITutorScreen({
                           setDrillTilesBuilt([]);
                           setDrillChecked(false);
                           setDrillCorrectCount(0);
+                          setDrillFinished(false);
                         }}
                       >
                         [{pk.level}] {t(lang, pk.titleBn, pk.titleEn)} ({pk.exercises.length})
@@ -1115,7 +1118,43 @@ export function AITutorScreen({
                   </div>
                 )}
 
-                {activePack && currentDrill && (
+                {activePack && drillFinished && (
+                  <div className="card stack-md drill-done" aria-live="polite">
+                    <CheckCircle2 size={36} color="var(--success)" />
+                    <h3 style={{ margin: 0 }}>{t(lang, 'অনুশীলন শেষ!', 'Practice complete!')}</h3>
+                    <div className="drill-score">
+                      {drillCorrectCount} / {activePack.exercises.length}
+                    </div>
+                    <p className="muted" style={{ margin: 0 }}>
+                      {drillCorrectCount === activePack.exercises.length
+                        ? t(lang, 'দারুণ! সবগুলো সঠিক।', 'Perfect! All correct.')
+                        : drillCorrectCount >= activePack.exercises.length * 0.7
+                        ? t(lang, 'খুব ভালো! ভুলগুলো রিভিশনে যোগ হয়েছে।', 'Great job! Your mistakes were added to Review.')
+                        : t(lang, 'চালিয়ে যান! ভুলগুলো রিভিশনে যোগ হয়েছে, আবার চেষ্টা করুন।', 'Keep going! Mistakes were added to Review. Try again.')}
+                    </p>
+                    <div className="row-wrap">
+                      <button
+                        type="button"
+                        className="btn-primary"
+                        onClick={() => {
+                          setDrillIdx(0);
+                          setDrillSelected('');
+                          setDrillTilesBuilt([]);
+                          setDrillChecked(false);
+                          setDrillCorrectCount(0);
+                          setDrillFinished(false);
+                        }}
+                      >
+                        {t(lang, 'আবার করুন', 'Try again')}
+                      </button>
+                      <button type="button" className="pill-btn" onClick={onClose}>
+                        {t(lang, 'হোমে যান', 'Back to Home')}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {activePack && currentDrill && !drillFinished && (
                   <div className="card stack-md">
                     <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
                       <span className="article-badge article-der">
@@ -1126,8 +1165,18 @@ export function AITutorScreen({
                       </span>
                     </div>
 
+                    <div
+                      className="drill-progress"
+                      role="progressbar"
+                      aria-valuemin={0}
+                      aria-valuemax={activePack.exercises.length}
+                      aria-valuenow={drillIdx + (drillChecked ? 1 : 0)}
+                    >
+                      <i style={{ width: `${((drillIdx + (drillChecked ? 1 : 0)) / activePack.exercises.length) * 100}%` }} />
+                    </div>
+
                     <h3 style={{ margin: 0 }}>{t(lang, currentDrill.promptBn, currentDrill.promptEn)}</h3>
-                    {currentDrill.promptDe && (
+                    {currentDrill.promptDe && currentDrill.type !== 'sentence_builder' && (
                       <div className="dialogue-bubble row-wrap" style={{ justifyContent: 'space-between' }}>
                         <strong>{currentDrill.promptDe}</strong>
                         <AudioButton text={currentDrill.audioText || currentDrill.promptDe} lang={lang} compact />
@@ -1215,7 +1264,10 @@ export function AITutorScreen({
                               {t(lang, currentDrill.explanationBn, currentDrill.explanationEn)}
                             </div>
                           </div>
-                          {drillIdx + 1 < activePack.exercises.length && (
+                          {currentDrill.type === 'sentence_builder' && (
+                            <AudioButton text={currentDrill.audioText || currentDrill.correctAnswer} lang={lang} compact />
+                          )}
+                          {drillIdx + 1 < activePack.exercises.length ? (
                             <button
                               type="button"
                               className="btn-primary"
@@ -1227,6 +1279,10 @@ export function AITutorScreen({
                               }}
                             >
                               {t(lang, 'পরবর্তী প্রশ্ন →', 'Next →')}
+                            </button>
+                          ) : (
+                            <button type="button" className="btn-primary" onClick={() => setDrillFinished(true)}>
+                              {t(lang, 'ফলাফল দেখুন', 'See results')}
                             </button>
                           )}
                         </>

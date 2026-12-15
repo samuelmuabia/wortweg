@@ -762,3 +762,25 @@ video {
     animation: none;
   }
 }
+
+.drill-progress {
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+.drill-progress i {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+.drill-done {
+  align-items: center;
+  text-align: center;
+}
+.drill-score {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--primary);
+}
