@@ -48,3 +48,15 @@ describe('mergeProgressStates fixes', () => {
     expect((merged.mockExams ?? []).length).toBeLessThanOrEqual(20);
   });
 });
+
+import { stableStringify } from '../services/cloudSync';
+
+describe('auto sync stability', () => {
+  it('stableStringify ignores key order, and merging the same data twice changes nothing', () => {
+    expect(stableStringify({ a: 1, b: { y: 2, x: 3 } })).toBe(stableStringify({ b: { x: 3, y: 2 }, a: 1 }));
+    const remote = { xp: 50, mistakes: { m1: mistake({ updatedAt: 3 }) } };
+    const once = mergeProgressStates(DEFAULT_PROGRESS, remote);
+    const twice = mergeProgressStates(once, remote);
+    expect(stableStringify(twice)).toBe(stableStringify(once));
+  });
+});

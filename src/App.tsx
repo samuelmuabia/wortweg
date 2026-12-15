@@ -37,7 +37,7 @@ import {
   saveSettings,
 } from './services/storage';
 import { loadSyllabus, type LoadedSyllabus } from './services/contentLoader';
-import { mergeProgressStates, subscribeGoogleAuth, syncProgressToCloud } from './services/cloudSync';
+import { mergeProgressStates, stableStringify, subscribeGoogleAuth, syncProgressToCloud } from './services/cloudSync';
 import {
   createInitialCard,
   recordMistake,
@@ -148,15 +148,17 @@ export function App() {
     const run = async () => {
       if (!signedIn.current || syncing.current) return;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
-      const json = JSON.stringify(progressRef.current);
+      const json = stableStringify(progressRef.current);
       if (json === lastSyncedJson.current) return;
       syncing.current = true;
       try {
         const res = await syncProgressToCloud(settingsRef.current, progressRef.current);
         if (res.ok && res.mergedProgress) {
-          lastSyncedJson.current = JSON.stringify(res.mergedProgress);
-          if (lastSyncedJson.current !== json) {
-            const merged = res.mergedProgress;
+          const merged = res.mergedProgress;
+          // Compare with sorted keys, otherwise key order alone would trigger a sync every 30 seconds forever.
+          const next = stableStringify(mergeProgressStates(progressRef.current, merged));
+          lastSyncedJson.current = next;
+          if (next !== json) {
             updateProgress((prev) => mergeProgressStates(prev, merged));
           }
           updateSettings({ lastSyncedAt: res.syncedAt ?? Date.now() });

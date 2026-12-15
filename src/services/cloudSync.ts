@@ -273,6 +273,15 @@ function toSummary(user: User): CloudUserSummary {
 /**
  * Deterministic offline/online progress merge so neither device loses XP, stars, SRS reviews, or mock exams.
  */
+/** JSON with sorted keys, so two states with the same content always compare equal. */
+export function stableStringify(value: unknown): string {
+  return JSON.stringify(value, (_key, v) =>
+    v && typeof v === 'object' && !Array.isArray(v)
+      ? Object.fromEntries(Object.entries(v as Record<string, unknown>).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)))
+      : v
+  );
+}
+
 export function mergeProgressStates(
   local: UserProgressState,
   remote: Partial<UserProgressState>
