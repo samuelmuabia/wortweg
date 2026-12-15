@@ -272,8 +272,8 @@ export function App() {
     { id: 'path', labelBn: 'পাঠ', labelEn: 'Units', icon: Layers },
     { id: 'skills', labelBn: 'দক্ষতা', labelEn: 'Skills', icon: Headphones },
     { id: 'exam', labelBn: 'পরীক্ষা', labelEn: 'Exam', icon: GraduationCap },
+    { id: 'ai', labelBn: 'AI টিউটর', labelEn: 'AI Tutor', icon: Sparkles },
     { id: 'review', labelBn: 'রিভিশন', labelEn: 'Review', icon: RotateCcw },
-    { id: 'settings', labelBn: 'সেটিংস', labelEn: 'Settings', icon: Settings },
   ];
 
   const railNavItems: Array<{ id: NavTab; labelBn: string; labelEn: string; icon: typeof Home }> = [
@@ -302,15 +302,14 @@ export function App() {
         <div className="top-actions">
           <button
             type="button"
-            className={`pill-btn ${tab === 'ai' && !activeUnit ? 'active' : ''}`}
+            className={`pill-btn ${tab === 'settings' && !activeUnit ? 'active' : ''}`}
             onClick={() => {
               setActiveUnitId(null);
-              setTab('ai');
+              setTab('settings');
             }}
-            aria-label="Open AI Mode"
+            aria-label={t(lang, 'সেটিংস', 'Settings')}
           >
-            <Sparkles size={14} />
-            <span className="pill-label">AI</span>
+            <Settings size={14} />
           </button>
           <button
             type="button"
@@ -641,6 +640,13 @@ export function App() {
                   aiCredentials={aiCredentials}
                   progress={progress}
                   onOpenSettings={() => setTab('settings')}
+                  onClose={() => setTab('home')}
+                  onSaveApiKey={async (key) => {
+                    const trimmed = key.trim();
+                    aiCredentialsRef.current = { ...aiCredentialsRef.current, apiKey: trimmed };
+                    setAiCredentials((prev) => ({ ...prev, apiKey: trimmed }));
+                    await saveGeminiApiKey(trimmed);
+                  }}
                   onRecordSkillXP={(skill, xpDelta, minutesDelta) => {
                     updateProgress((prev) => {
                       const logged = logStudyProgress(prev, { xp: xpDelta, minutes: minutesDelta });
@@ -741,10 +747,13 @@ export function App() {
               <button
                 key={item.id}
                 type="button"
-                className={`nav-item ${active ? 'active' : ''}`}
+                className={`nav-item ${active ? 'active' : ''} ${item.id === 'ai' ? 'nav-ai' : ''}`}
                 onClick={() => setTab(item.id)}
               >
-                <Icon size={20} />
+                <span className="nav-icon">
+                  <Icon size={item.id === 'ai' ? 22 : 20} />
+                  {item.id === 'ai' && !aiCredentials.apiKey.trim() && <i className="nav-dot" aria-hidden="true" />}
+                </span>
                 <span>{t(lang, item.labelBn, item.labelEn)}</span>
               </button>
             );

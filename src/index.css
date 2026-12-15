@@ -451,3 +451,314 @@ svg,
 video {
   max-width: 100%;
 }
+
+/* ---------- AI tutor highlight ---------- */
+.nav-item .nav-icon {
+  position: relative;
+  display: inline-flex;
+}
+.nav-item.nav-ai {
+  color: var(--accent);
+  overflow: visible;
+}
+.nav-item.nav-ai .nav-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: -1.1rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.35);
+  border: 3px solid var(--surface);
+}
+.nav-item.nav-ai.active {
+  color: var(--primary);
+}
+.nav-item.nav-ai.active .nav-icon {
+  box-shadow: 0 0 0 2px var(--primary), 0 4px 12px rgba(15, 118, 110, 0.4);
+}
+.nav-dot {
+  position: absolute;
+  top: -0.1rem;
+  right: -0.1rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--danger);
+  border: 2px solid var(--surface);
+}
+
+.ai-hero {
+  border-radius: 18px;
+  padding: 1.1rem 1rem;
+  color: #fff;
+  background: linear-gradient(135deg, #0f766e 0%, #0b5f59 55%, #b45309 130%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  box-shadow: 0 8px 22px rgba(15, 118, 110, 0.25);
+}
+.ai-hero h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 1.25rem;
+}
+.ai-hero p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9rem;
+}
+.ai-hero-icon {
+  width: 2.8rem;
+  height: 2.8rem;
+  flex: none;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.18);
+}
+.ai-hero-compact {
+  padding: 0.85rem 0.9rem;
+}
+.ai-hero-top {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+.ai-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.4rem;
+}
+.ai-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 0.4rem 0.55rem;
+  font-size: 0.8rem;
+  min-width: 0;
+}
+.ai-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.ai-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  max-width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.78rem;
+  min-height: 2rem;
+}
+.ai-status span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ai-levels {
+  display: inline-flex;
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 999px;
+  padding: 0.15rem;
+}
+.ai-levels button {
+  border: none;
+  background: transparent;
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  min-height: 2rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+.ai-levels button.active {
+  background: #fff;
+  color: #0b5f59;
+}
+
+.ai-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.ai-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 3.4rem;
+  padding: 0.55rem 0.3rem;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.ai-tabs button span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ai-tabs button.active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.ai-step {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-width: 0;
+}
+.ai-step p {
+  margin: 0;
+}
+.ai-step-active {
+  border-color: var(--primary);
+}
+.ai-step-done {
+  align-items: center;
+  text-align: center;
+}
+.ai-step-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.ai-step-num {
+  width: 1.7rem;
+  height: 1.7rem;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+.ai-steps-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.92rem;
+}
+.ai-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  min-height: 2.9rem;
+}
+.ai-note {
+  display: flex;
+  gap: 0.45rem;
+  align-items: flex-start;
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 0.5rem 0.6rem;
+  font-size: 0.84rem;
+}
+.ai-note svg {
+  flex: none;
+  margin-top: 0.15rem;
+}
+.ai-input-row {
+  display: flex;
+  gap: 0.4rem;
+}
+.ai-input-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.9rem;
+  font-size: 1rem;
+}
+.ai-submit {
+  min-height: 2.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+.ai-submit:disabled {
+  opacity: 0.5;
+}
+.ai-hint {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+.ai-hint-warn {
+  color: var(--danger);
+}
+.ai-error {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border: 1px solid var(--danger);
+  border-radius: 10px;
+  padding: 0.6rem;
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+.ai-error strong {
+  color: var(--danger);
+}
+.ai-faq details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.65rem 0.8rem;
+}
+.ai-faq summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.ai-faq details p,
+.ai-faq details ul {
+  margin: 0.5rem 0 0;
+  font-size: 0.88rem;
+}
+.ai-faq details ul {
+  padding-left: 1.1rem;
+}
+.spin {
+  animation: ai-spin 0.9s linear infinite;
+}
+@keyframes ai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

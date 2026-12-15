@@ -154,13 +154,14 @@ describe('Wortweg App Smoke Flow', () => {
     });
 
     // Open AI Mode without key -> confirm bilingual notice + CTA to Settings
-    fireEvent.click(screen.getByRole('button', { name: /Open AI Mode/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^AI Tutor$/i }));
     await waitFor(() => {
-      expect(screen.getByRole('heading', { name: /Add a Gemini API Key to Unlock AI Mode/i })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: /Your personal German AI tutor/i })).toBeInTheDocument();
     });
+    expect(screen.getByRole('link', { name: /Open AI Studio/i })).toHaveAttribute('href', 'https://aistudio.google.com/apikey');
 
     // Navigate to Settings via CTA and verify AI key controls, Google Sign-In, Reminder
-    fireEvent.click(screen.getByRole('button', { name: /Go to Settings to Add Key/i }));
+    fireEvent.click(screen.getAllByRole('button', { name: /^Settings$/i })[0]);
     await waitFor(() => {
       expect(screen.getByText(/Google Sign-In & Cloud Progress Save/i)).toBeInTheDocument();
     });

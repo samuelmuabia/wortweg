@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   FileText,
   Headphones,
-  KeyRound,
   MessageSquare,
   Mic,
   Play,
@@ -42,6 +41,7 @@ import type {
   TutorChatReply,
 } from '../ai/schemas';
 import { AIDisclaimerBar } from '../components/AIDisclaimerBar';
+import { AIKeyGuide } from '../components/AIKeyGuide';
 import { AudioButton } from '../components/AudioButton';
 import { listenGermanSpeech } from '../services/stt';
 import { speakDialogueSequence, speakGerman, stopSpeaking } from '../services/tts';
@@ -52,6 +52,8 @@ interface AITutorScreenProps {
   aiCredentials: AICredentials;
   progress: UserProgressState;
   onOpenSettings: () => void;
+  onSaveApiKey: (key: string) => Promise<void>;
+  onClose: () => void;
   onRecordDrillResult: (item: ExerciseItem, userAnswer: string, correct: boolean, focusWordDe?: string) => void;
   onRecordSkillXP: (skill: 'hoeren' | 'lesen' | 'sprechen', xpDelta: number, minutesDelta: number) => void;
 }
@@ -296,6 +298,8 @@ export function AITutorScreen({
   aiCredentials,
   progress,
   onOpenSettings,
+  onSaveApiKey,
+  onClose,
   onRecordDrillResult,
   onRecordSkillXP,
 }: AITutorScreenProps) {
@@ -362,31 +366,6 @@ export function AITutorScreen({
     appLang: lang,
     weakTopics: recentWeakTopics,
   };
-
-  // Key-gated notice when no API key saved
-  const renderMissingKeyBanner = () => (
-    <div className="card stack-md" style={{ borderColor: 'var(--accent)' }}>
-      <div className="row-wrap">
-        <KeyRound size={22} color="var(--accent)" />
-        <h3 style={{ margin: 0 }}>
-          {t(lang, 'AI মোড চালু করতে Gemini API Key যোগ করুন', 'Add a Gemini API Key to Unlock AI Mode')}
-        </h3>
-      </div>
-      <p style={{ margin: 0 }}>
-        {t(
-          lang,
-          'এই মুহূর্তে আপনার কোনো API Key সংরক্ষিত নেই। চিন্তার কিছু নেই — অ্যাপের ৭৫টি ইউনিট, ২৪০১টি শব্দ, অডিও, দক্ষতা অনুশীলন ও মক পরীক্ষা সম্পূর্ণ অফলাইনে আগের মতোই কাজ করছে! AI টিউটর চ্যাট, ভয়েস রোল-প্লে ও ডায়নামিক প্রশ্ন তৈরি করতে Settings-এ গিয়ে একটি ফ্রি Google AI Studio Key যোগ করুন।',
-          'No Gemini API key is currently saved. All 75 built-in units, 2,401 words, offline TTS audio, skills practice, and mock exams continue to work offline as usual. To unlock AI Tutor Chat, Speaking Partner, and personalised AI generation, add your free Google AI Studio key in Settings.'
-        )}
-      </p>
-      <div className="row-wrap">
-        <button type="button" className="btn-primary" onClick={onOpenSettings}>
-          <KeyRound size={16} />
-          {t(lang, 'Settings-এ গিয়ে Key যোগ করুন', 'Go to Settings to Add Key')}
-        </button>
-      </div>
-    </div>
-  );
 
   // Handlers
   const handleSendChat = async () => {
@@ -564,63 +543,93 @@ export function AITutorScreen({
 
   return (
     <div className="stack-md">
-      <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
-        <div>
-          <h2 style={{ margin: 0 }}>
-            <Sparkles size={20} style={{ verticalAlign: 'middle', marginRight: '0.4rem' }} />
-            {t(lang, 'AI টিউটর ও স্মার্ট অনুশীলন', 'AI Tutor & Smart Practice')}
-          </h2>
-          <p className="muted" style={{ margin: '0.2rem 0 0', fontSize: '0.88rem' }}>
-            {t(
-              lang,
-              'ব্যক্তিগত জার্মান টিউটর, ভয়েস রোল-প্লে এবং ভুলভিত্তিক নতুন অনুশীলন।',
-              'Personalised German tutor, spoken role-play, and dynamic weak-point drills.'
-            )}
-          </p>
-        </div>
-
-        <div className="row-wrap">
-          {(['A1', 'A2', 'B1'] as CEFRLevel[]).map((lvl) => (
-            <button
-              key={lvl}
-              type="button"
-              className={`pill-btn ${activeLevel === lvl ? 'active' : ''}`}
-              onClick={() => setActiveLevel(lvl)}
-            >
-              {lvl}
+      {hasKey ? (
+        <section className="ai-hero ai-hero-compact">
+          <div className="ai-hero-top">
+            <div className="ai-hero-icon">
+              <Sparkles size={22} />
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <h2 style={{ margin: 0 }}>{t(lang, 'AI টিউটর', 'AI Tutor')}</h2>
+              <p style={{ margin: '0.15rem 0 0' }}>
+                {t(
+                  lang,
+                  'চ্যাট, কথা বলার রোল-প্লে ও ভুলভিত্তিক অনুশীলন।',
+                  'Chat, speaking role-play and drills from your mistakes.'
+                )}
+              </p>
+            </div>
+          </div>
+          <div className="ai-status-row">
+            <button type="button" className="ai-status" onClick={onOpenSettings}>
+              <CheckCircle2 size={14} />
+              <span>
+                {t(lang, 'Gemini যুক্ত', 'Gemini connected')} · {aiCredentials.model}
+              </span>
             </button>
-          ))}
-        </div>
-      </div>
-
-      {!hasKey && renderMissingKeyBanner()}
+            <div className="ai-levels" role="group" aria-label="Level">
+              {(['A1', 'A2', 'B1'] as CEFRLevel[]).map((lvl) => (
+                <button
+                  key={lvl}
+                  type="button"
+                  className={activeLevel === lvl ? 'active' : ''}
+                  aria-pressed={activeLevel === lvl}
+                  onClick={() => setActiveLevel(lvl)}
+                >
+                  {lvl}
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : (
+        <>
+          <AIKeyGuide
+            lang={lang}
+            model={aiCredentials.model}
+            onSaveKey={onSaveApiKey}
+            onClose={onClose}
+            onOpenSettings={onOpenSettings}
+          />
+          <div className="row-wrap">
+            {(['A1', 'A2', 'B1'] as CEFRLevel[]).map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                className={`pill-btn ${activeLevel === lvl ? 'active' : ''}`}
+                onClick={() => setActiveLevel(lvl)}
+              >
+                {lvl}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
 
       {hasKey && (
-        <div className="row-wrap">
-          <button
-            type="button"
-            className={`pill-btn ${subTab === 'chat' ? 'active' : ''}`}
-            onClick={() => setSubTab('chat')}
-          >
-            <MessageSquare size={15} />
-            {t(lang, 'টিউটর চ্যাট ও বাক্য সংশোধন', 'Tutor Chat & Fix')}
-          </button>
-          <button
-            type="button"
-            className={`pill-btn ${subTab === 'speaking' ? 'active' : ''}`}
-            onClick={() => setSubTab('speaking')}
-          >
-            <Mic size={15} />
-            {t(lang, 'স্পিকিং রোল-প্লে', 'Speaking Partner')}
-          </button>
-          <button
-            type="button"
-            className={`pill-btn ${subTab === 'practice' ? 'active' : ''}`}
-            onClick={() => setSubTab('practice')}
-          >
-            <Wand2 size={15} />
-            {t(lang, 'ব্যক্তিগত অনুশীলন / Hören / Lesen', 'Practice / Listen / Read')}
-          </button>
+        <div className="ai-tabs" role="tablist">
+          {(
+            [
+              { id: 'chat', icon: MessageSquare, bn: 'চ্যাট ও সংশোধন', en: 'Chat & Fix' },
+              { id: 'speaking', icon: Mic, bn: 'স্পিকিং', en: 'Speaking' },
+              { id: 'practice', icon: Wand2, bn: 'অনুশীলন', en: 'Practice' },
+            ] as const
+          ).map((tab) => {
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={subTab === tab.id}
+                className={subTab === tab.id ? 'active' : ''}
+                onClick={() => setSubTab(tab.id)}
+              >
+                <Icon size={20} />
+                <span>{t(lang, tab.bn, tab.en)}</span>
+              </button>
+            );
+          })}
         </div>
       )}
 
