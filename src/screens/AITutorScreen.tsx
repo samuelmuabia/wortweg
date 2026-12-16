@@ -304,7 +304,9 @@ export function AITutorScreen({
   onRecordSkillXP,
 }: AITutorScreenProps) {
   const lang = settings.language;
-  const hasKey = Boolean(aiCredentials.apiKey.trim());
+  // While the key guide shows its "saved" message, the screen still counts as having no key.
+  const [guideOpen, setGuideOpen] = useState(false);
+  const hasKey = Boolean(aiCredentials.apiKey.trim()) && !guideOpen;
   const [activeLevel, setActiveLevel] = useState<CEFRLevel>(settings.startLevel);
   const [subTab, setSubTab] = useState<'chat' | 'speaking' | 'practice'>('chat');
 
@@ -589,7 +591,11 @@ export function AITutorScreen({
           <AIKeyGuide
             lang={lang}
             model={aiCredentials.model}
-            onSaveKey={onSaveApiKey}
+            onSaveKey={async (key) => {
+              setGuideOpen(true);
+              await onSaveApiKey(key);
+            }}
+            onFinished={() => setGuideOpen(false)}
             onClose={onClose}
             onOpenSettings={onOpenSettings}
           />

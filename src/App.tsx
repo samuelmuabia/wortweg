@@ -384,6 +384,11 @@ export function App() {
               glossary={syllabus.glossary}
               settings={settings}
               progress={progress}
+              aiCredentials={aiCredentials}
+              onOpenAISetup={() => {
+                setActiveUnitId(null);
+                setTab('ai');
+              }}
               onExit={() => setActiveUnitId(null)}
               onEnrollWords={(wordIds) => {
                 updateProgress((prev) => {
@@ -452,7 +457,7 @@ export function App() {
                     (patch.wordsCompleted && !existing.wordsCompleted) ||
                     (patch.dialogueCompleted && !existing.dialogueCompleted) ||
                     (patch.grammarCompleted && !existing.grammarCompleted);
-                  const xpFactor = firstTime || improved ? 1 : 0.2;
+                  const xpFactor = firstTime || improved || patch.fullXp ? 1 : 0.2;
                   const withLog = logStudyProgress(prev, {
                     xp: Math.round((patch.xpDelta ?? 0) * xpFactor),
                     minutes: patch.minutesDelta ?? 0,

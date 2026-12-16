@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
   ClipboardPaste,
@@ -25,6 +25,8 @@ interface AIKeyGuideProps {
   onSaveKey: (key: string) => Promise<void>;
   onClose: () => void;
   onOpenSettings: () => void;
+  /** Called a moment after the key was saved, so the success message can be seen first. */
+  onFinished?: () => void;
 }
 
 type Phase = 'idle' | 'testing' | 'error' | 'saved';
@@ -38,12 +40,22 @@ function looksLikeKey(value: string): string | null {
   return null;
 }
 
-export function AIKeyGuide({ lang, model, onSaveKey, onClose, onOpenSettings }: AIKeyGuideProps) {
+export function AIKeyGuide({ lang, model, onSaveKey, onClose, onOpenSettings, onFinished }: AIKeyGuideProps) {
   const [key, setKey] = useState('');
   const [show, setShow] = useState(false);
   const [phase, setPhase] = useState<Phase>('idle');
   const [error, setError] = useState<string | null>(null);
   const [pasteHint, setPasteHint] = useState(false);
+
+  const finishedRef = useRef(onFinished);
+  useEffect(() => {
+    finishedRef.current = onFinished;
+  });
+  useEffect(() => {
+    if (phase !== 'saved') return;
+    const id = window.setTimeout(() => finishedRef.current?.(), 1600);
+    return () => window.clearTimeout(id);
+  }, [phase]);
 
   const trimmed = key.trim();
   const formatProblem = trimmed ? looksLikeKey(trimmed) : null;

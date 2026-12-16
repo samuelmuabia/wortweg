@@ -8,6 +8,7 @@ import {
   Eye,
   EyeOff,
   Play,
+  Sparkles,
   RotateCcw,
   Square,
   Star,
@@ -22,12 +23,15 @@ import type {
 import type { UserProgressState, UserSettings } from '../types/progress';
 import { ArticleBadge } from '../components/ArticleBadge';
 import { AudioButton } from '../components/AudioButton';
+import { Confetti, XpPop } from '../components/Fx';
+import { UnitAIScene } from '../components/UnitAIScene';
+import type { AICredentials } from '../ai';
 import { GrammarTermBadges } from '../components/GrammarTermModal';
 import { speakDialogueSequence, speakGerman, stopSpeaking } from '../services/tts';
 import { calculateUnitStars } from '../engine/dailyPlan';
 import { t } from '../i18n/labels';
 
-type UnitStage = 'words' | 'dialogue' | 'grammar' | 'exercises' | 'test' | 'summary';
+type UnitStage = 'words' | 'dialogue' | 'grammar' | 'exercises' | 'test' | 'summary' | 'ai';
 
 interface UnitPlayerScreenProps {
   unit: UnitDefinition;
@@ -35,6 +39,8 @@ interface UnitPlayerScreenProps {
   glossary: GrammarTerm[];
   settings: UserSettings;
   progress: UserProgressState;
+  aiCredentials: AICredentials;
+  onOpenAISetup: () => void;
   onExit: () => void;
   onEnrollWords: (wordIds: string[]) => void;
   onMarkTermSeen: (termId: string) => void;
@@ -51,6 +57,8 @@ interface UnitPlayerScreenProps {
       xpDelta?: number;
       minutesDelta?: number;
       exercisesDelta?: number;
+      /** Skip the replay discount (used for AI scenes, which are new every time). */
+      fullXp?: boolean;
     }
   ) => void;
 }
@@ -61,6 +69,8 @@ export function UnitPlayerScreen({
   glossary,
   settings,
   progress,
+  aiCredentials,
+  onOpenAISetup,
   onExit,
   onEnrollWords,
   onMarkTermSeen,
@@ -84,6 +94,8 @@ export function UnitPlayerScreen({
   const [submitted, setSubmitted] = useState(false);
   const [isCorrect, setIsCorrect] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
+  const [streak, setStreak] = useState(0);
+  const [fxKey, setFxKey] = useState(0);
   const [finalTestPct, setFinalTestPct] = useState<number | null>(null);
   // Each run gets a fresh random order; missed items come back once at the end (a retry round).
   const [queue, setQueue] = useState<ExerciseItem[]>([]);
@@ -111,6 +123,7 @@ export function UnitPlayerScreen({
     setSubmitted(false);
     setIsCorrect(false);
     setCorrectCount(0);
+    setStreak(0);
   };
 
   const goStage = (next: UnitStage) => {
@@ -173,12 +186,15 @@ export function UnitPlayerScreen({
     const isRetry = itemIdx >= baseTotal;
     setSubmitted(true);
     setIsCorrect(ok);
+    setFxKey((k) => k + 1);
     if (ok) {
+      setStreak((n) => n + 1);
       if (!isRetry) setCorrectCount((c) => c + 1);
       if (currentItem.audioText) {
         void speakGerman(currentItem.audioText, settings.ttsSpeed);
       }
     } else {
+      setStreak(0);
       onRecordMistake(unit.id, currentItem, answer);
       if (!isRetry) setQueue((q) => [...q, currentItem]);
     }
@@ -225,6 +241,7 @@ export function UnitPlayerScreen({
     { id: 'grammar', labelBn: '৩. ব্যাকরণ', labelEn: '3. Grammar' },
     { id: 'exercises', labelBn: '৪. অনুশীলন', labelEn: '4. Drills' },
     { id: 'test', labelBn: '৫. পরীক্ষা', labelEn: '5. Test' },
+    { id: 'ai', labelBn: '🤖 AI সিন', labelEn: '🤖 AI Scene' },
   ];
 
   return (
@@ -256,8 +273,21 @@ export function UnitPlayerScreen({
       </div>
 
       {/* STAGE 1: WORD CARDS */}
+      {stage === 'words' && wordIdx === 0 && (
+        <div className="unit-intro anim-in">
+          <strong>{t(lang, 'এই ইউনিটে আপনি শিখবেন', 'In this unit you will learn')}</strong>
+          <span>{t(lang, unit.subtitleBn, unit.subtitleEn)}</span>
+          <div className="row-wrap">
+            <span className="intro-chip">{words.length} {t(lang, 'শব্দ', 'words')}</span>
+            <span className="intro-chip">{unit.dialogue.turns.length} {t(lang, 'সংলাপ লাইন', 'dialogue lines')}</span>
+            <span className="intro-chip">{unit.exercises.length} {t(lang, 'অনুশীলন', 'drills')}</span>
+            <span className="intro-chip">~{Math.max(8, Math.round(words.length * 0.6 + 12))} {t(lang, 'মিনিট', 'min')}</span>
+          </div>
+        </div>
+      )}
+
       {stage === 'words' && currentWord && (
-        <div className="card stack-md">
+        <div className="card stack-md anim-in" key={`w${wordIdx}`}>
           <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
             <span className="muted" style={{ fontWeight: 700 }}>
               {t(lang, 'শব্দ কার্ড', 'Word Card')} {wordIdx + 1} / {words.length}
@@ -368,7 +398,8 @@ export function UnitPlayerScreen({
             {unit.dialogue.turns.map((turn, idx) => (
               <div
                 key={idx}
-                className={`dialogue-bubble stack-sm ${playingLineIdx === idx ? 'active-line' : ''}`}
+                className={`dialogue-bubble stack-sm anim-in ${playingLineIdx === idx ? 'active-line' : ''}`}
+                style={{ animationDelay: `${Math.min(idx, 8) * 90}ms` }}
               >
                 <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
                   <span style={{ fontWeight: 700, color: 'var(--primary)', fontSize: '0.88rem' }}>
@@ -502,6 +533,12 @@ export function UnitPlayerScreen({
               style={{ width: `${((itemIdx + 1) / activeItems.length) * 100}%` }}
             />
           </div>
+
+          {streak >= 3 && (
+            <div className="streak-badge" key={`s${streak}`}>
+              🔥 {t(lang, `টানা ${streak}টি সঠিক!`, `${streak} in a row!`)}
+            </div>
+          )}
 
           <div style={{ fontWeight: 700, fontSize: '1.02rem' }}>
             {t(lang, currentItem.promptBn, currentItem.promptEn)}
@@ -638,7 +675,8 @@ export function UnitPlayerScreen({
 
           {submitted && (
             <div
-              className="dialogue-bubble stack-sm"
+              key={`fb${fxKey}`}
+              className={`dialogue-bubble stack-sm fb-box ${isCorrect ? 'fb-ok' : 'fb-miss'}`}
               style={{
                 borderColor: isCorrect ? 'var(--success)' : 'var(--danger)',
                 background: isCorrect ? 'var(--success-soft)' : 'var(--danger-soft)',
@@ -663,6 +701,12 @@ export function UnitPlayerScreen({
               <div style={{ fontSize: '0.92rem' }}>
                 {t(lang, currentItem.explanationBn, currentItem.explanationEn)}
               </div>
+              {isCorrect && (
+                <>
+                  <Confetti />
+                  {itemIdx < baseTotal && <XpPop amount={5} />}
+                </>
+              )}
             </div>
           )}
 
@@ -690,9 +734,23 @@ export function UnitPlayerScreen({
         </div>
       )}
 
+      {/* AI SCENE */}
+      {stage === 'ai' && (
+        <UnitAIScene
+          lang={lang}
+          unit={unit}
+          words={words}
+          credentials={aiCredentials}
+          ttsSpeed={settings.ttsSpeed}
+          onAwardXP={(xp, minutes) => onCompleteUnitStep(unit.id, { xpDelta: xp, minutesDelta: minutes, fullXp: true })}
+          onOpenAISetup={onOpenAISetup}
+        />
+      )}
+
       {/* STAGE 6: SUMMARY */}
       {stage === 'summary' && (
-        <div className="card stack-md" style={{ textAlign: 'center', alignItems: 'center' }}>
+        <div className="card stack-md anim-in" style={{ textAlign: 'center', alignItems: 'center', position: 'relative' }}>
+          {(finalTestPct ?? 0) >= 60 && <Confetti />}
           <Award size={44} color="var(--accent)" />
           <h2 style={{ margin: 0 }}>
             {t(lang, 'ইউনিট পরীক্ষা সম্পন্ন!', 'Unit Test Complete!')}
@@ -706,6 +764,8 @@ export function UnitPlayerScreen({
               return (
                 <Star
                   key={s}
+                  className={s <= earned ? 'star-pop' : ''}
+                  style={{ animationDelay: `${s * 180}ms` }}
                   size={30}
                   color={s <= earned ? 'var(--accent)' : 'var(--border)'}
                   fill={s <= earned ? 'var(--accent)' : 'none'}
@@ -730,6 +790,10 @@ export function UnitPlayerScreen({
             <button type="button" className="btn-secondary" onClick={() => goStage('test')}>
               <RotateCcw size={16} />
               {t(lang, 'আবার টেস্ট দিন', 'Retry Test')}
+            </button>
+            <button type="button" className="btn-secondary" onClick={() => goStage('ai')}>
+              <Sparkles size={16} />
+              {t(lang, 'AI সিন চেষ্টা করুন', 'Try an AI scene')}
             </button>
             <button type="button" className="btn-primary" onClick={onExit}>
               {t(lang, 'পাঠ তালিকায় ফিরুন', 'Back to Units')}

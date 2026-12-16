@@ -19,6 +19,12 @@ import {
 } from './prompts';
 import type { AIProvider, AIStructuredResult } from './provider';
 import {
+  buildUnitScenePrompt,
+  UNIT_SCENE_RESPONSE_SCHEMA,
+  validateUnitScene,
+  type UnitScene,
+} from './unitScene';
+import {
   DAILY_GREETING_RESPONSE_SCHEMA,
   DYNAMIC_HOEREN_RESPONSE_SCHEMA,
   DYNAMIC_LESEN_RESPONSE_SCHEMA,
@@ -257,4 +263,26 @@ export async function gradeMockExamOpenAnswers(
   });
 }
 
+export async function generateUnitScene(
+  creds: AICredentials,
+  profile: LearnerProfileContext,
+  params: {
+    unitTitleDe: string;
+    topicTag: string;
+    grammarFocus: string;
+    words: string[];
+    variant: number;
+    avoidTitles: string[];
+  }
+): Promise<AIStructuredResult<UnitScene>> {
+  return activeProvider.generateStructured(creds, {
+    systemInstruction: buildSystemInstruction(profile),
+    userPrompt: buildUnitScenePrompt({ level: profile.level, ...params }),
+    responseSchema: UNIT_SCENE_RESPONSE_SCHEMA,
+    temperature: 0.7,
+    validator: validateUnitScene,
+  });
+}
+
+export type { UnitScene };
 export type { CEFRLevel };
