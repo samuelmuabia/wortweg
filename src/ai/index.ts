@@ -280,6 +280,7 @@ export async function generateUnitScene(
     userPrompt: buildUnitScenePrompt({ level: profile.level, ...params }),
     responseSchema: UNIT_SCENE_RESPONSE_SCHEMA,
     temperature: 0.7,
+    timeoutMs: 60_000,
     validator: validateUnitScene,
   });
 }

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2, KeyRound, Loader2, RefreshCw, Sparkles, Star, XCircle } from 'lucide-react';
-import { generateUnitScene, type AICredentials, type UnitScene } from '../ai';
+import type { AICredentials, UnitScene } from '../ai';
+import { getSceneState, prefetchScene, takeReadyScene } from '../services/sceneStore';
 import type { AppLanguage, UnitDefinition, VocabWord } from '../types/content';
 import { shuffle } from '../engine/quizGen';
 import { speakGerman, type TTSSpeed } from '../services/tts';
@@ -24,9 +25,6 @@ interface SceneRun {
   options: Record<number, string[]>;
 }
 
-// Scenes stay in memory while the app is open, so switching stages does not lose them.
-const sceneMemory = new Map<string, { runs: UnitScene[] }>();
-
 function prepare(scene: UnitScene): SceneRun {
   const options: Record<number, string[]> = {};
   scene.turns.forEach((turn, i) => {
@@ -40,8 +38,9 @@ type Phase = 'play' | 'questions' | 'done';
 export function UnitAIScene({ lang, unit, words, credentials, ttsSpeed, onAwardXP, onOpenAISetup }: UnitAISceneProps) {
   const hasKey = Boolean(credentials.apiKey.trim());
   const [run, setRun] = useState<SceneRun | null>(() => {
-    const last = sceneMemory.get(unit.id)?.runs.at(-1);
-    return last ? prepare(last) : null;
+    const st = getSceneState(unit.id);
+    const first = st.ready ? takeReadyScene(unit.id) : st.current;
+    return first ? prepare(first) : null;
   });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -89,39 +88,59 @@ export function UnitAIScene({ lang, unit, words, credentials, ttsSpeed, onAwardX
     }
   };
 
+  const resetPlay = () => {
+    setShown(0);
+    setPicked({});
+    setPhase('play');
+    setQIdx(0);
+    setQChoice('');
+    setQScore(0);
+    setAwarded(false);
+  };
+
+  // Use the scene that was prepared in the background, or wait for it, or build one now.
   const generate = async () => {
     if (busy) return;
     setBusy(true);
     setError(null);
-    const mem = sceneMemory.get(unit.id) ?? { runs: [] };
-    const res = await generateUnitScene(
-      credentials,
-      { level: unit.level, appLang: lang, weakTopics: [unit.grammarFocus] },
-      {
-        unitTitleDe: unit.titleDe,
-        topicTag: unit.topicTag,
-        grammarFocus: unit.grammarFocus,
-        words: words.slice(0, 14).map((w) => `${w.article ? `${w.article} ` : ''}${w.word}`),
-        variant: mem.runs.length + 1,
-        avoidTitles: mem.runs.map((r) => r.titleDe).slice(-4),
+    const st = getSceneState(unit.id);
+    if (!st.ready && !st.pending) prefetchScene(unit, words, credentials, lang);
+    const pending = getSceneState(unit.id).pending;
+    if (pending) {
+      const res = await pending;
+      if (!res.ok) {
+        setBusy(false);
+        setError(t(lang, res.messageBn, res.messageEn));
+        return;
       }
-    );
+    }
     setBusy(false);
-    if (res.ok) {
-      mem.runs.push(res.data);
-      sceneMemory.set(unit.id, mem);
-      setRun(prepare(res.data));
-      setShown(0);
-      setPicked({});
-      setPhase('play');
-      setQIdx(0);
-      setQChoice('');
-      setQScore(0);
-      setAwarded(false);
-    } else {
-      setError(t(lang, res.messageBn, res.messageEn));
+    const fresh = takeReadyScene(unit.id);
+    if (fresh) {
+      setRun(prepare(fresh));
+      resetPlay();
     }
   };
+
+  // If the background build is still running when this screen opens, pick it up when it lands.
+  useEffect(() => {
+    if (run || !hasKey) return;
+    const pending = getSceneState(unit.id).pending;
+    if (!pending) return;
+    let live = true;
+    void pending.then((res) => {
+      if (!live) return;
+      if (res.ok) {
+        const fresh = takeReadyScene(unit.id);
+        if (fresh) setRun(prepare(fresh));
+      } else {
+        setError(t(lang, res.messageBn, res.messageEn));
+      }
+    });
+    return () => {
+      live = false;
+    };
+  }, [run, hasKey, unit.id, lang]);
 
   const choose = (turnIdx: number, option: string) => {
     if (!scene || picked[turnIdx] !== undefined) return;
@@ -171,6 +190,8 @@ export function UnitAIScene({ lang, unit, words, credentials, ttsSpeed, onAwardX
     );
   }
 
+  const preparing = busy || (!scene && !error && Boolean(getSceneState(unit.id).pending));
+
   if (!scene) {
     return (
       <div className="card stack-md ai-lock">
@@ -185,10 +206,10 @@ export function UnitAIScene({ lang, unit, words, credentials, ttsSpeed, onAwardX
             `A new situation will be built from the words of “${unit.titleDe}”.`
           )}
         </p>
-        <button type="button" className="btn-primary ai-submit" disabled={busy} onClick={() => void generate()}>
-          {busy ? (
+        <button type="button" className="btn-primary ai-submit" disabled={preparing} onClick={() => void generate()}>
+          {preparing ? (
             <>
-              <Loader2 size={16} className="spin" /> {t(lang, 'পরিস্থিতি তৈরি হচ্ছে...', 'Building the scene...')}
+              <Loader2 size={16} className="spin" /> {t(lang, 'পরিস্থিতি তৈরি হচ্ছে, একটু অপেক্ষা...', 'Preparing the scene, one moment...')}
             </>
           ) : (
             <>
@@ -200,6 +221,9 @@ export function UnitAIScene({ lang, unit, words, credentials, ttsSpeed, onAwardX
           <div className="ai-error" role="alert">
             <strong>{t(lang, 'সফল হয়নি', 'It did not work')}</strong>
             <span>{error}</span>
+            <span className="muted">
+              {t(lang, 'আবার চেষ্টা করতে উপরের বাটন চাপুন।', 'Press the button above to try again.')}
+            </span>
           </div>
         )}
       </div>

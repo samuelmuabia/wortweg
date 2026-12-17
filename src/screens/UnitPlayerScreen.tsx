@@ -25,6 +25,7 @@ import { ArticleBadge } from '../components/ArticleBadge';
 import { AudioButton } from '../components/AudioButton';
 import { Confetti, XpPop } from '../components/Fx';
 import { UnitAIScene } from '../components/UnitAIScene';
+import { prefetchScene } from '../services/sceneStore';
 import type { AICredentials } from '../ai';
 import { GrammarTermBadges } from '../components/GrammarTermModal';
 import { speakDialogueSequence, speakGerman, stopSpeaking } from '../services/tts';
@@ -106,6 +107,14 @@ export function UnitPlayerScreen({
       void stopSpeaking();
     };
   }, []);
+
+  // Build the AI scene in the background so it is ready by the time the learner gets there.
+  const prefetchKey = aiCredentials.apiKey.trim();
+  useEffect(() => {
+    if (!prefetchKey) return;
+    void prefetchScene(unit, words, { apiKey: prefetchKey, model: aiCredentials.model }, lang);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unit.id, prefetchKey]);
 
   const unitTerms = useMemo(() => {
     const idSet = new Set(unit.grammarTip.termIds);

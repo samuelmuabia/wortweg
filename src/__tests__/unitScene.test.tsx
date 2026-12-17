@@ -48,6 +48,17 @@ describe('validateUnitScene', () => {
 describe('UnitAIScene', () => {
   beforeEach(() => vi.clearAllMocks());
 
+  it('uses a scene that was prepared in the background without asking again', async () => {
+    const u2 = { ...unit, id: 'u-prefetch' } as UnitDefinition;
+    const creds = { apiKey: 'AIzaKEY', model: 'm' };
+    vi.mocked(generateUnitScene).mockResolvedValue({ ok: true, data: validateUnitScene(rawScene)! } as never);
+    const { prefetchScene } = await import('../services/sceneStore');
+    await prefetchScene(u2, words, creds, 'en');
+    render(<UnitAIScene lang="en" unit={u2} words={words} credentials={creds} ttsSpeed="normal" onAwardXP={vi.fn()} onOpenAISetup={vi.fn()} />);
+    expect(await screen.findByText('Im Café')).toBeInTheDocument();
+    expect(generateUnitScene).toHaveBeenCalledTimes(1);
+  });
+
   it('shows a locked teaser and opens setup when no key is saved', () => {
     const onOpenAISetup = vi.fn();
     render(
