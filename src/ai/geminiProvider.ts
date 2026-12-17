@@ -9,6 +9,13 @@ const FALLBACK_FLASH_MODELS = [
   'gemini-3-flash-preview',
   'gemini-3.6-flash',
 ] as const;
+// Tried one after another at run time when the chosen model is out of quota or unavailable.
+const RUNTIME_FALLBACK_MODELS = [
+  'gemini-2.5-flash',
+  'gemini-2.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-3.5-flash-lite',
+] as const;
 
 function sanitizeApiMessage(msg: string): string {
   return msg.replace(/AIza[0-9A-Za-z_-]+/g, '[redacted]').trim().slice(0, 180);
@@ -364,19 +371,32 @@ export const geminiProvider: AIProvider = {
     };
 
     let first = await callWithRetry(credentials);
-    // If the chosen model keeps failing (overloaded, 404, 429 limit:0, or timeout), fall back to stable Flash.
+    // If the chosen model fails (overloaded, 404, 429 quota, or timeout), walk down a list of other
+    // models. Free-tier quota is counted per model, so another model often still has room.
     const chosen = normalizeModelName(credentials.model) || DEFAULT_GEMINI_MODEL;
-    const secondaryFallback =
-      chosen !== DEFAULT_GEMINI_MODEL ? DEFAULT_GEMINI_MODEL : 'gemini-2.5-flash';
-    if (
-      !first.ok &&
-      chosen !== secondaryFallback &&
-      (first.retryableServer || first.status === 404 || first.status === 429 || first.code === 'timeout')
-    ) {
-      const fallback = await callWithRetry({ ...credentials, model: secondaryFallback });
-      if (fallback.ok) {
-        return { ok: true, data: fallback.data, usedModel: secondaryFallback };
+    type Failed = Extract<typeof first, { ok: false }>;
+    const canFallBack = (r: typeof first): r is Failed =>
+      !r.ok && (r.retryableServer || r.status === 404 || r.status === 429 || r.code === 'timeout');
+    if (canFallBack(first)) {
+      const chain = [DEFAULT_GEMINI_MODEL, ...RUNTIME_FALLBACK_MODELS]
+        .filter((m, i, all) => m !== chosen && all.indexOf(m) === i)
+        .slice(0, 4);
+      let last: Failed = first;
+      for (const model of chain) {
+        const attempt = await callGeminiOnce({ ...credentials, model }, req);
+        if (attempt.ok) {
+          return { ok: true, data: attempt.data, usedModel: model };
+        }
+        if (attempt.code === 'invalid_key') {
+          last = attempt;
+          break;
+        }
+        last = attempt;
+        if (!canFallBack(attempt)) break;
       }
+      // Report the most useful reason: the quota error beats a later 404 for a model the key lacks.
+      if (last.status === 404 && first.status === 429) last = first;
+      first = last;
     }
     if (first.ok) {
       return { ok: true, data: first.data, usedModel: chosen };

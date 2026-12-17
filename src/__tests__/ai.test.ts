@@ -423,4 +423,37 @@ describe('Gemini Provider HTTP Transport, Retry & Error Handling', () => {
       expect(res.data.activeModel).toBe('gemini-2.5-flash');
     }
   });
+  it('walks past models that are out of quota or missing until one works', async () => {
+    const tried: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        tried.push(url);
+        if (url.includes('gemini-3.6-flash') || url.includes('gemini-2.5-flash:')) {
+          return { ok: false, status: 429, json: async () => ({ error: { message: 'quota' } }) };
+        }
+        if (url.includes('gemini-2.5-flash-lite')) {
+          return { ok: false, status: 404, json: async () => ({ error: { message: 'not found' } }) };
+        }
+        return {
+          ok: true,
+          json: async () => ({
+            candidates: [{ content: { parts: [{ text: JSON.stringify({ ok: true }) }] } }],
+          }),
+        };
+      })
+    );
+    const res = await geminiProvider.generateStructured(
+      { apiKey: 'AIza-test', model: 'gemini-3.6-flash' },
+      {
+        systemInstruction: 's',
+        userPrompt: 'p',
+        responseSchema: { type: 'OBJECT' },
+        temperature: 0.2,
+        validator: (raw) => ((raw as { ok?: boolean }).ok ? { ok: true } : null),
+      }
+    );
+    expect(res.ok).toBe(true);
+    if (res.ok) expect(res.usedModel).toBe('gemini-3.1-flash-lite');
+  });
 });
