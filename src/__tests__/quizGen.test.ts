@@ -84,3 +84,21 @@ describe('typed answers and daily session', () => {
     expect(qs.length).toBeGreaterThan(5);
   });
 });
+
+describe('mistake review without a German prompt', () => {
+  it('turns a choice-style mistake into a choice, not a blind typing task', () => {
+    const m = (id: string, correct: string, wrong: string, de = ''): MistakeEntry => ({
+      id, unitId: 'u', promptDe: de, promptBn: 'সঠিক প্রশ্ন:', promptEn: 'Which question is correct?',
+      userAnswer: wrong, correctAnswer: correct, explanationBn: '', explanationEn: '', wrongCount: 1, resolved: false, updatedAt: 1,
+    });
+    const qs = buildSessionQuestions({
+      vocab: [], cards: {}, levels: ['A1'], lang: 'en', count: 15,
+      mistakes: [m('a', 'Wie heißt du?', 'Wie du heißt?'), m('b', 'Ich komme aus Indien.', 'Ich aus Indien komme.'), m('c', 'Gern', 'gern', 'Typ: ___')],
+    }).filter((q) => q.kind === 'type_mistake');
+    const a = qs.find((q) => q.mistakeId === 'a')!;
+    expect(a.options).toContain('Wie heißt du?');
+    expect(a.options).toContain('Wie du heißt?');
+    // a mistake that has its own German prompt is still typed
+    expect(qs.find((q) => q.mistakeId === 'c')!.options).toEqual([]);
+  });
+});

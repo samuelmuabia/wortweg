@@ -27,7 +27,9 @@ function promptText(q: QuizQuestion, lang: AppLanguage): string {
     case 'type_de':
       return t(lang, `জার্মানে লিখুন (আর্টিকেল সহ): ${q.prompt}`, `Type it in German (with article): ${q.prompt}`);
     case 'type_mistake':
-      return t(lang, 'আগের ভুলটা এবার ঠিক করে লিখুন:', 'Fix your earlier mistake. Type the answer:');
+      return q.options.length > 0
+        ? t(lang, 'আগের ভুলটা এবার ঠিক করুন, সঠিক উত্তর বেছে নিন:', 'Fix your earlier mistake. Pick the right answer:')
+        : t(lang, 'আগের ভুলটা এবার ঠিক করে লিখুন:', 'Fix your earlier mistake. Type the answer:');
     default:
       return q.prompt;
   }
@@ -122,6 +124,11 @@ export function QuizRunner({ questions, lang, ttsSpeed, onAnswer, onFinish, fini
             value={typedText}
             disabled={picked !== null}
             onChange={(e) => setTypedText(e.target.value)}
+            onFocus={(e) => {
+              // keep the field and the Check button above the on-screen keyboard
+              const el = e.currentTarget;
+              window.setTimeout(() => el.scrollIntoView?.({ block: 'center', behavior: 'smooth' }), 300);
+            }}
             onKeyDown={(e) => {
               if (e.key === 'Enter') (picked === null ? checkTyped : next)();
             }}

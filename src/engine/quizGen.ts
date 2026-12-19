@@ -131,9 +131,25 @@ export function buildSessionQuestions(opts: {
   const { vocab, cards, mistakes, levels, lang, count = 15, now = Date.now(), rand = Math.random } = opts;
   const out: QuizQuestion[] = [];
 
-  shuffle(mistakes.filter((m) => !m.resolved), rand)
+  const openMistakes = mistakes.filter((m) => !m.resolved);
+  shuffle(openMistakes, rand)
     .slice(0, Math.min(5, Math.floor(count / 3)))
     .forEach((m, i) => {
+      // A choice exercise has no German prompt to type against. Typing a bare answer without its
+      // options is unfair, so those come back as a choice between the right answer, the learner's
+      // earlier wrong answer, and answers from other mistakes.
+      const hasContext = Boolean(m.promptDe);
+      let options: string[] = [];
+      if (!hasContext && m.userAnswer && m.userAnswer.trim() !== m.correctAnswer.trim()) {
+        const extras = openMistakes
+          .filter((o) => o.id !== m.id)
+          .flatMap((o) => [o.correctAnswer, o.userAnswer])
+          .filter((x) => x && x.trim() !== m.correctAnswer.trim() && x.trim() !== m.userAnswer.trim());
+        options = shuffle(
+          Array.from(new Set([m.correctAnswer, m.userAnswer, ...shuffle(extras, rand).slice(0, 2)])),
+          rand
+        );
+      }
       out.push({
         id: `m${i}-${m.id}`,
         kind: 'type_mistake',
@@ -141,7 +157,7 @@ export function buildSessionQuestions(opts: {
         mistakeId: m.id,
         prompt: m.promptDe || m.promptEn || m.promptBn,
         hint: m.promptDe ? m.promptEn || m.promptBn : undefined,
-        options: [],
+        options,
         answer: m.correctAnswer,
       });
     });
