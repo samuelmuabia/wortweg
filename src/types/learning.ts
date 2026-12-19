@@ -21,7 +21,9 @@ export type LearningEventType =
   | 'vocabulary_forgotten'
   | 'grammar_topic_practiced'
   | 'listening_completed'
+  | 'reading_completed'
   | 'speaking_attempt_completed'
+  | 'writing_attempt_completed'
   | 'daily_goal_completed';
 
 export type LearningSkill = 'vocab' | 'grammar' | 'listening' | 'reading' | 'speaking' | 'writing';

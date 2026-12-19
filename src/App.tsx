@@ -505,6 +505,9 @@ export function App() {
                   progress={progress}
                   units={syllabus.allUnits}
                   onStartUnit={(id) => setActiveUnitId(id)}
+                  onChangeDailyMinutes={(minutes) =>
+                    updateSettings({ dailyGoalMinutes: minutes, weeklyGoalMinutes: minutes * 7 })
+                  }
                   onNavigate={(nextTab, subTab, skill) => {
                     if (subTab) setReviewSubTab(subTab);
                     if (skill) setActiveSkill(skill);
@@ -537,8 +540,17 @@ export function App() {
                         minutes: minutesDelta,
                       });
                       const currentScore = logged.skills[skill];
+                      const skillEvent: NewLearningEvent =
+                        skill === 'sprechen'
+                          ? { type: 'speaking_attempt_completed', skill: 'speaking' }
+                          : skill === 'hoeren'
+                          ? { type: 'listening_completed', skill: 'listening' }
+                          : skill === 'lesen'
+                          ? { type: 'reading_completed', skill: 'reading' }
+                          : { type: 'writing_attempt_completed', skill: 'writing' };
                       return {
                         ...logged,
+                        events: appendEvent(logged.events, skillEvent),
                         skills: {
                           ...logged.skills,
                           [skill]: Math.min(100, currentScore + scoreDelta),
@@ -591,10 +603,18 @@ export function App() {
                   onQuizAnswer={(wordId: string, correct: boolean) => answerWord(wordId, correct)}
                   onSessionAnswer={(q, correct) => {
                     if (q.mistakeId) {
-                      if (correct) {
-                        const id = q.mistakeId;
-                        updateProgress((prev) => ({ ...prev, mistakes: resolveMistake(prev.mistakes, id) }));
-                      }
+                      const id = q.mistakeId;
+                      updateProgress((prev) => ({
+                        ...prev,
+                        mistakes: correct ? resolveMistake(prev.mistakes, id) : prev.mistakes,
+                        events: appendEvent(prev.events, {
+                          type: 'question_answered',
+                          itemId: id,
+                          skill: 'grammar',
+                          topic: 'mistake-review',
+                          correct,
+                        }),
+                      }));
                     } else {
                       answerWord(q.wordId, correct);
                     }
@@ -690,6 +710,10 @@ export function App() {
                           ? { type: 'speaking_attempt_completed', skill: 'speaking' }
                           : skill === 'hoeren'
                           ? { type: 'listening_completed', skill: 'listening' }
+                          : skill === 'lesen'
+                          ? { type: 'reading_completed', skill: 'reading' }
+                          : skill === 'schreiben'
+                          ? { type: 'writing_attempt_completed', skill: 'writing' }
                           : null;
                       return {
                         ...logged,

@@ -56,11 +56,11 @@ describe('Wortweg App Smoke Flow', () => {
     fireEvent.click(screen.getByRole('button', { name: /Start at A1 Unit 1/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/Today’s 15–20 Min Study Plan/i)).toBeInTheDocument();
+      expect(screen.getAllByText(/Today's plan/i)[0]).toBeInTheDocument();
     });
 
     // Enter Unit 1
-    fireEvent.click(screen.getByRole('button', { name: /Continue Lesson/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Continue learning/i }));
     await waitFor(() => {
       expect(screen.getByText(/Word Card 1 \/ 26/i)).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: 'Hallo' })).toBeInTheDocument();

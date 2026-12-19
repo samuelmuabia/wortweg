@@ -956,3 +956,47 @@ video {
 .fb-example { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; font-weight: 700; }
 .fb-ai { background: var(--primary-soft); border-radius: 10px; padding: 0.55rem 0.65rem; }
 .fb-ai strong { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.82rem; }
+
+/* ---------- Daily plan ---------- */
+.plan-hero {
+  background: var(--surface);
+  border: 1px solid var(--primary);
+  border-radius: 18px;
+  padding: 1rem;
+}
+.plan-greet { font-size: 1.35rem; font-weight: 800; }
+.plan-streak {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  background: var(--accent-soft); border-radius: 999px; padding: 0.3rem 0.7rem; font-size: 0.9rem;
+}
+.plan-cta {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+  width: 100%; min-height: 3.4rem; text-align: left;
+}
+.plan-cta span { display: flex; flex-direction: column; min-width: 0; }
+.plan-cta small { font-weight: 500; opacity: 0.9; overflow-wrap: anywhere; }
+.plan-done {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+  background: var(--success-soft); border-radius: 12px; padding: 0.6rem 0.8rem; font-size: 0.9rem;
+}
+.plan-item {
+  display: flex; align-items: center; gap: 0.6rem; width: 100%; text-align: left;
+  background: var(--surface-alt); border: 1px solid var(--border); border-radius: 14px;
+  padding: 0.6rem 0.7rem; min-height: 3.2rem; color: inherit;
+}
+.plan-item.done { opacity: 0.7; }
+.plan-item-icon { flex: none; display: grid; place-items: center; }
+.plan-item-body { display: flex; flex-direction: column; gap: 0.1rem; flex: 1; min-width: 0; font-size: 0.9rem; }
+.plan-item-body .muted { font-size: 0.8rem; overflow-wrap: anywhere; }
+.plan-item-prog { font-size: 0.75rem; font-weight: 800; color: var(--primary); }
+.plan-item-min { flex: none; font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+.plan-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.plan-stat {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.15rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 0.6rem 0.3rem; min-height: 4rem; text-align: center; color: inherit; min-width: 0;
+}
+.plan-stat strong { font-size: 1.15rem; overflow-wrap: anywhere; }
+.plan-stat span { font-size: 0.74rem; color: var(--text-muted); }
+.week-dots { display: flex; justify-content: space-between; color: var(--border); }
+.week-dots .on { color: var(--success); }
