@@ -26,6 +26,11 @@ import type {
 
 import cloudPublic from '../config/cloud.public.json';
 
+/** Remove undefined values (recursively) because Firestore refuses to store them. */
+export function stripUndefined<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
 export interface FirebaseRuntimeConfig {
   apiKey: string;
   authDomain: string;
@@ -555,7 +560,8 @@ export async function signInWithGoogleAndSync(
     }
 
     await setDoc(ref, {
-      progress: mergedProgress,
+      // Firestore rejects `undefined` anywhere in the document, so drop those keys.
+      progress: stripUndefined(mergedProgress),
       updatedAt: syncedAt,
       appVersion: '1.0.0',
     });

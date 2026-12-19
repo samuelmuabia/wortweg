@@ -56,3 +56,11 @@ describe('upgrade safety', () => {
     expect(merged.events).toHaveLength(1);
   });
 });
+
+describe('cloud sync safety', () => {
+  it('strips undefined fields so Firestore accepts the save', async () => {
+    const { stripUndefined } = await import('../services/cloudSync');
+    const out = stripUndefined({ mistakes: { a: { wrongCount: 1, category: undefined } } });
+    expect('category' in out.mistakes.a).toBe(false);
+  });
+});

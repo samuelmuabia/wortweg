@@ -112,7 +112,7 @@ export function recordMistake(
       explanationEn: exercise.explanationEn,
       wrongCount: (prev?.wrongCount ?? 0) + 1,
       // Only a proven kind of mistake is stored; a guess would mislabel the learner's weak spots.
-      category: found.confidence === 'high' ? found.category : undefined,
+      ...(found.confidence === 'high' ? { category: found.category } : {}),
       resolved: false,
       updatedAt: now,
     },
