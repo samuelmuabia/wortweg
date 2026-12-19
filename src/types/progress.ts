@@ -1,5 +1,6 @@
 import type { AppLanguage, CEFRLevel } from './content';
 import type { MockExamAttemptResult } from './exams';
+import type { LearningEvent, MistakeCategory } from './learning';
 
 export type ThemeMode = 'light' | 'dark';
 export type FontScale = 'normal' | 'large' | 'xlarge';
@@ -45,6 +46,8 @@ export interface MistakeEntry {
   explanationBn: string;
   explanationEn: string;
   wrongCount: number;
+  /** Evidence-based kind of mistake, when the answer gave enough evidence. */
+  category?: MistakeCategory;
   resolved: boolean;
   updatedAt: number;
 }
@@ -87,4 +90,6 @@ export interface UserProgressState {
   dailyLogs: Record<string, DailyActivity>;
   skills: SkillProgressSummary;
   mockExams?: MockExamAttemptResult[];
+  /** Shared learning-event log (bounded). Older saves simply do not have it. */
+  events?: LearningEvent[];
 }

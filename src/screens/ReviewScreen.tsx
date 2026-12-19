@@ -9,12 +9,15 @@ import { WordQuiz } from '../components/WordQuiz';
 import { DailySession } from '../components/DailySession';
 import type { QuizQuestion } from '../engine/quizGen';
 import { t } from '../i18n/labels';
+import { categoryLabel } from '../engine/feedback';
+import type { MistakeCategory } from '../types/learning';
 
 interface ReviewScreenProps {
   settings: UserSettings;
   progress: UserProgressState;
   vocab: VocabWord[];
   initialTab?: 'srs' | 'mistakes' | 'wordlist' | 'quiz' | 'session';
+  initialCategory?: MistakeCategory | 'all';
   onSessionAnswer: (q: QuizQuestion, correct: boolean) => void;
   onSessionComplete: (score: number, total: number) => void;
   onQuizAnswer: (wordId: string, correct: boolean) => void;
@@ -27,6 +30,7 @@ export function ReviewScreen({
   progress,
   vocab,
   initialTab = 'srs',
+  initialCategory = 'all',
   onReviewCard,
   onResolveMistake,
   onQuizAnswer,
@@ -53,12 +57,24 @@ export function ReviewScreen({
   const activeCard = dueCards[0];
   const activeWord = activeCard ? wordById.get(activeCard.wordId) : undefined;
 
-  const openMistakes = useMemo(
+  const [catFilter, setCatFilter] = useState<MistakeCategory | 'all'>(initialCategory);
+  const allOpenMistakes = useMemo(
     () =>
       Object.values(progress.mistakes)
         .filter((m) => !m.resolved)
         .sort((a, b) => b.updatedAt - a.updatedAt),
     [progress.mistakes]
+  );
+  // Mistakes whose kind could not be proven are grouped as "other" instead of guessed.
+  const catOf = (m: { category?: MistakeCategory }): MistakeCategory => m.category ?? 'other';
+  const catCounts = useMemo(() => {
+    const out: Partial<Record<MistakeCategory, number>> = {};
+    for (const m of allOpenMistakes) out[catOf(m)] = (out[catOf(m)] ?? 0) + 1;
+    return out;
+  }, [allOpenMistakes]);
+  const openMistakes = useMemo(
+    () => (catFilter === 'all' ? allOpenMistakes : allOpenMistakes.filter((m) => catOf(m) === catFilter)),
+    [allOpenMistakes, catFilter]
   );
 
   const filteredWords = useMemo(() => {
@@ -269,6 +285,27 @@ export function ReviewScreen({
       {/* TAB 2: MISTAKES DECK */}
       {tab === 'mistakes' && (
         <div className="stack-sm">
+          {allOpenMistakes.length > 0 && (
+            <div className="row-wrap" role="group" aria-label={t(lang, 'ভুলের ধরন', 'Mistake type')}>
+              <button
+                type="button"
+                className={`pill-btn ${catFilter === 'all' ? 'active' : ''}`}
+                onClick={() => setCatFilter('all')}
+              >
+                {t(lang, 'সব', 'All')} ({allOpenMistakes.length})
+              </button>
+              {(Object.keys(catCounts) as MistakeCategory[]).map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  className={`pill-btn ${catFilter === c ? 'active' : ''}`}
+                  onClick={() => setCatFilter(c)}
+                >
+                  {t(lang, categoryLabel(c).bn, categoryLabel(c).en)} ({catCounts[c]})
+                </button>
+              ))}
+            </div>
+          )}
           {openMistakes.length === 0 ? (
             <div className="card">
               <strong>{t(lang, 'কোনো ভুল জমা নেই!', 'Your Mistakes deck is empty!')}</strong>

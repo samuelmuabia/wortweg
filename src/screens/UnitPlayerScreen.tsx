@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { sameAnswer, shuffle } from '../engine/quizGen';
 import {
   ArrowLeft,
@@ -24,6 +24,9 @@ import type { UserProgressState, UserSettings } from '../types/progress';
 import { ArticleBadge } from '../components/ArticleBadge';
 import { AudioButton } from '../components/AudioButton';
 import { Confetti, XpPop } from '../components/Fx';
+import { FeedbackPanel } from '../components/FeedbackPanel';
+import { classifyMistake } from '../engine/feedback';
+import type { NewLearningEvent } from '../types/learning';
 import { UnitAIScene } from '../components/UnitAIScene';
 import { prefetchScene } from '../services/sceneStore';
 import type { AICredentials } from '../ai';
@@ -46,6 +49,8 @@ interface UnitPlayerScreenProps {
   onEnrollWords: (wordIds: string[]) => void;
   onMarkTermSeen: (termId: string) => void;
   onRecordMistake: (unitId: string, ex: ExerciseItem, userAnswer: string) => void;
+  onLearningEvent: (event: NewLearningEvent) => void;
+  onPracticeCategory: (category: string) => void;
   onCompleteUnitStep: (
     unitId: string,
     patch: {
@@ -76,6 +81,8 @@ export function UnitPlayerScreen({
   onEnrollWords,
   onMarkTermSeen,
   onRecordMistake,
+  onLearningEvent,
+  onPracticeCategory,
   onCompleteUnitStep,
 }: UnitPlayerScreenProps) {
   const lang = settings.language;
@@ -96,6 +103,7 @@ export function UnitPlayerScreen({
   const [isCorrect, setIsCorrect] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [streak, setStreak] = useState(0);
+  const [lastAnswer, setLastAnswer] = useState('');
   const [fxKey, setFxKey] = useState(0);
   const [finalTestPct, setFinalTestPct] = useState<number | null>(null);
   // Each run gets a fresh random order; missed items come back once at the end (a retry round).
@@ -107,6 +115,17 @@ export function UnitPlayerScreen({
       void stopSpeaking();
     };
   }, []);
+
+  const questionStartRef = useRef(0);
+  useEffect(() => {
+    questionStartRef.current = Date.now();
+  }, [stage, itemIdx]);
+
+  useEffect(() => {
+    onLearningEvent({ type: 'lesson_started', unitId: unit.id, level: unit.level, topic: unit.grammarFocus });
+    // Once per unit opened.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unit.id]);
 
   // Build the AI scene in the background so it is ready by the time the learner gets there.
   const prefetchKey = aiCredentials.apiKey.trim();
@@ -193,6 +212,19 @@ export function UnitPlayerScreen({
 
     const ok = sameAnswer(answer, currentItem.correctAnswer);
     const isRetry = itemIdx >= baseTotal;
+    setLastAnswer(answer);
+    const found = ok ? null : classifyMistake(currentItem, answer);
+    onLearningEvent({
+      type: 'question_answered',
+      unitId: unit.id,
+      level: unit.level,
+      itemId: currentItem.id,
+      skill: currentItem.type === 'audio_match' ? 'listening' : currentItem.type === 'article_tap' ? 'vocab' : 'grammar',
+      topic: unit.grammarFocus,
+      correct: ok,
+      category: found && found.confidence === 'high' ? found.category : undefined,
+      ms: Date.now() - questionStartRef.current,
+    });
     setSubmitted(true);
     setIsCorrect(ok);
     setFxKey((k) => k + 1);
@@ -223,6 +255,7 @@ export function UnitPlayerScreen({
     const pct = Math.round((correctCount / Math.max(1, total)) * 100);
 
     if (stage === 'exercises') {
+      onLearningEvent({ type: 'grammar_topic_practiced', unitId: unit.id, level: unit.level, topic: unit.grammarFocus, correct: pct >= 70 });
       onCompleteUnitStep(unit.id, {
         exercisesScore: pct,
         xpDelta: correctCount * 5 + 15,
@@ -232,6 +265,7 @@ export function UnitPlayerScreen({
       goStage('test');
     } else if (stage === 'test') {
       const stars = calculateUnitStars(pct);
+      onLearningEvent({ type: 'lesson_completed', unitId: unit.id, level: unit.level, topic: unit.grammarFocus, correct: pct >= 60 });
       setFinalTestPct(pct);
       onCompleteUnitStep(unit.id, {
         testScore: pct,
@@ -707,9 +741,22 @@ export function UnitPlayerScreen({
                       )}
                 </strong>
               </div>
-              <div style={{ fontSize: '0.92rem' }}>
-                {t(lang, currentItem.explanationBn, currentItem.explanationEn)}
-              </div>
+              {isCorrect ? (
+                <div style={{ fontSize: '0.92rem' }}>
+                  {t(lang, currentItem.explanationBn, currentItem.explanationEn)}
+                </div>
+              ) : (
+                <FeedbackPanel
+                  key={currentItem.id + fxKey}
+                  lang={lang}
+                  level={unit.level}
+                  exercise={currentItem}
+                  userAnswer={lastAnswer}
+                  word={words.find((w) => w.id === currentItem.targetWordId) ?? null}
+                  aiCredentials={aiCredentials}
+                  onPractice={onPracticeCategory}
+                />
+              )}
               {isCorrect && (
                 <>
                   <Confetti />

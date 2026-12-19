@@ -36,6 +36,7 @@ export const DEFAULT_PROGRESS: UserProgressState = {
     schreiben: 0,
   },
   mockExams: [],
+  events: [],
 };
 
 const DB_NAME = 'wortweg_db';

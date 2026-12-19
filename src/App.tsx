@@ -45,6 +45,8 @@ import {
   reviewSRSCard,
   type ReviewQuality,
 } from './engine/sm2';
+import { appendEvent } from './engine/learningEvents';
+import type { MistakeCategory, NewLearningEvent } from './types/learning';
 import { logStudyProgress } from './engine/dailyPlan';
 import { OnboardingScreen } from './screens/OnboardingScreen';
 import { HomeScreen } from './screens/HomeScreen';
@@ -75,6 +77,7 @@ export function App() {
 
   const [tab, setTab] = useState<NavTab>('home');
   const [pathLevel, setPathLevel] = useState<CEFRLevel>('A1');
+  const [reviewCategory, setReviewCategory] = useState<MistakeCategory | 'all'>('all');
   const [reviewSubTab, setReviewSubTab] = useState<'srs' | 'mistakes' | 'wordlist' | 'quiz' | 'session'>('srs');
   const [activeSkill, setActiveSkill] = useState<SkillKey>('hoeren');
   const [activeUnitId, setActiveUnitId] = useState<string | null>(null);
@@ -173,9 +176,22 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, progress]);
 
+  const logEvent = (event: NewLearningEvent) => {
+    updateProgress((prev) => ({ ...prev, events: appendEvent(prev.events, event) }));
+  };
+
   const answerWord = (wordId: string, correct: boolean) => {
     updateProgress((prev) => {
-      const logged = logStudyProgress(prev, { xp: correct ? 2 : 0, minutes: 0, words: 1 });
+      const logged = {
+        ...logStudyProgress(prev, { xp: correct ? 2 : 0, minutes: 0, words: 1 }),
+      };
+      const hadHistory = (logged.srsCards[wordId]?.repetitions ?? 0) > 0;
+      logged.events = appendEvent(logged.events, {
+        type: !correct && hadHistory ? 'vocabulary_forgotten' : 'vocabulary_reviewed',
+        skill: 'vocab',
+        itemId: wordId,
+        correct,
+      });
       const card = logged.srsCards[wordId];
       // A miss always reschedules the word soon; a hit only counts when the card was due.
       if (!card || (correct && card.dueAt > Date.now())) return logged;
@@ -415,6 +431,13 @@ export function App() {
                   return { ...prev, seenGrammarTerms: [...prev.seenGrammarTerms, termId] };
                 });
               }}
+              onLearningEvent={logEvent}
+              onPracticeCategory={(category) => {
+                setActiveUnitId(null);
+                setReviewCategory(category as MistakeCategory);
+                setReviewSubTab('mistakes');
+                setTab('review');
+              }}
               onRecordMistake={(unitId: string, ex: ExerciseItem, userAnswer: string) => {
                 updateProgress((prev) => ({
                   ...prev,
@@ -546,6 +569,7 @@ export function App() {
                   progress={progress}
                   vocab={syllabus.allVocab}
                   initialTab={reviewSubTab}
+                  initialCategory={reviewCategory}
                   onReviewCard={(wordId: string, quality: ReviewQuality) => {
                     updateProgress((prev) => {
                       const card = prev.srsCards[wordId];
@@ -554,6 +578,12 @@ export function App() {
                       const logged = logStudyProgress(prev, { xp: 5, minutes: 1, words: 1 });
                       return {
                         ...logged,
+                        events: appendEvent(logged.events, {
+                          type: quality === 'again' && card.repetitions > 0 ? 'vocabulary_forgotten' : 'vocabulary_reviewed',
+                          skill: 'vocab',
+                          itemId: wordId,
+                          correct: quality !== 'again',
+                        }),
                         srsCards: { ...logged.srsCards, [wordId]: updatedCard },
                       };
                     });
@@ -655,8 +685,15 @@ export function App() {
                   onRecordSkillXP={(skill, xpDelta, minutesDelta) => {
                     updateProgress((prev) => {
                       const logged = logStudyProgress(prev, { xp: xpDelta, minutes: minutesDelta });
+                      const skillEvent: NewLearningEvent | null =
+                        skill === 'sprechen'
+                          ? { type: 'speaking_attempt_completed', skill: 'speaking' }
+                          : skill === 'hoeren'
+                          ? { type: 'listening_completed', skill: 'listening' }
+                          : null;
                       return {
                         ...logged,
+                        events: skillEvent ? appendEvent(logged.events, skillEvent) : logged.events,
                         skills: {
                           ...logged.skills,
                           [skill]: Math.min(100, logged.skills[skill] + 8),
@@ -671,6 +708,16 @@ export function App() {
                         minutes: 1,
                         exercises: 1,
                       });
+                      next = {
+                        ...next,
+                        events: appendEvent(next.events, {
+                          type: 'question_answered',
+                          itemId: item.id,
+                          skill: item.type === 'audio_match' ? 'listening' : 'grammar',
+                          topic: 'ai-drill',
+                          correct,
+                        }),
+                      };
                       if (!correct) {
                         next = {
                           ...next,

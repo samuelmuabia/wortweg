@@ -18,6 +18,7 @@ import {
   type LearnerProfileContext,
 } from './prompts';
 import type { AIProvider, AIStructuredResult } from './provider';
+import { buildExplainPrompt, EXPLAIN_RESPONSE_SCHEMA, makeExplainValidator, type AIMistakeExplanation } from './explain';
 import {
   buildUnitScenePrompt,
   UNIT_SCENE_RESPONSE_SCHEMA,
@@ -285,5 +286,21 @@ export async function generateUnitScene(
   });
 }
 
+export async function explainMistakeWithAI(
+  creds: AICredentials,
+  profile: LearnerProfileContext,
+  params: { question: string; correctAnswer: string; userAnswer: string; detectedKind: string }
+): Promise<AIStructuredResult<AIMistakeExplanation>> {
+  return activeProvider.generateStructured(creds, {
+    systemInstruction: buildSystemInstruction(profile),
+    userPrompt: buildExplainPrompt({ level: profile.level, ...params }),
+    responseSchema: EXPLAIN_RESPONSE_SCHEMA,
+    temperature: 0.2,
+    maxOutputTokens: 600,
+    validator: makeExplainValidator(params.correctAnswer),
+  });
+}
+
+export type { AIMistakeExplanation };
 export type { UnitScene };
 export type { CEFRLevel };

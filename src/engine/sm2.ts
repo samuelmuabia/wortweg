@@ -1,5 +1,6 @@
 import type { CEFRLevel, ExerciseItem } from '../types/content';
 import type { MistakeEntry, SRSCardProgress } from '../types/progress';
+import { classifyMistake } from './feedback';
 
 export type ReviewQuality = 'again' | 'hard' | 'good' | 'easy';
 
@@ -96,6 +97,7 @@ export function recordMistake(
   now = Date.now()
 ): Record<string, MistakeEntry> {
   const prev = existing[exercise.id];
+  const found = classifyMistake(exercise, userAnswer);
   return {
     ...existing,
     [exercise.id]: {
@@ -109,6 +111,8 @@ export function recordMistake(
       explanationBn: exercise.explanationBn,
       explanationEn: exercise.explanationEn,
       wrongCount: (prev?.wrongCount ?? 0) + 1,
+      // Only a proven kind of mistake is stored; a guess would mislabel the learner's weak spots.
+      category: found.confidence === 'high' ? found.category : undefined,
       resolved: false,
       updatedAt: now,
     },

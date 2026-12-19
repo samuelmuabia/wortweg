@@ -1,3 +1,4 @@
+import { mergeEvents } from '../engine/learningEvents';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { SocialLogin } from '@capgo/capacitor-social-login';
 import { getApp, getApps, initializeApp, type FirebaseApp } from 'firebase/app';
@@ -389,6 +390,7 @@ export function mergeProgressStates(
       schreiben: Math.max(local.skills?.schreiben ?? 0, remote.skills?.schreiben ?? 0),
     },
     mockExams,
+    events: mergeEvents(local.events, remote.events),
   };
 }
 

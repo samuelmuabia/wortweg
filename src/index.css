@@ -933,3 +933,26 @@ video {
   }
   .confetti, .xp-pop { display: none; }
 }
+
+/* ---------- Answer feedback panel ---------- */
+.fb-panel { font-size: 0.92rem; }
+.fb-panel p { margin: 0; }
+.fb-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.fb-tag {
+  display: inline-flex; align-items: center; gap: 0.25rem;
+  background: var(--danger-soft); color: var(--danger);
+  border-radius: 999px; padding: 0.15rem 0.6rem; font-size: 0.76rem; font-weight: 800;
+}
+.fb-tag-soft { background: var(--surface-alt); color: var(--text-muted); }
+.fb-lang, .fb-more {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  border: none; background: transparent; color: var(--primary);
+  font-weight: 700; font-size: 0.82rem; min-height: 2rem; padding: 0.2rem 0.3rem;
+}
+.fb-why { font-weight: 700; }
+.fb-details { border-top: 1px dashed var(--border); padding-top: 0.5rem; }
+.fb-details p { margin-top: 0.15rem; }
+.fb-warn { background: var(--accent-soft); border-radius: 10px; padding: 0.5rem 0.6rem; }
+.fb-example { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; font-weight: 700; }
+.fb-ai { background: var(--primary-soft); border-radius: 10px; padding: 0.55rem 0.65rem; }
+.fb-ai strong { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.82rem; }
