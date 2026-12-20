@@ -26,6 +26,12 @@ function promptText(q: QuizQuestion, lang: AppLanguage): string {
       return t(lang, `জার্মানে বলুন: ${q.prompt}`, `German for: ${q.prompt}`);
     case 'type_de':
       return t(lang, `জার্মানে লিখুন (আর্টিকেল সহ): ${q.prompt}`, `Type it in German (with article): ${q.prompt}`);
+    case 'plural':
+      return t(lang, `"${q.prompt}" এর বহুবচন কোনটি?`, `What is the plural of "${q.prompt}"?`);
+    case 'cloze':
+      return t(lang, 'ফাঁকা জায়গায় কোন শব্দ বসবে?', 'Which word fills the gap?');
+    case 'listen_type':
+      return t(lang, 'শুনুন এবং লিখুন (আর্টিকেল সহ):', 'Listen and type it (with article):');
     case 'type_mistake':
       return q.options.length > 0
         ? t(lang, 'আগের ভুলটা এবার ঠিক করুন, সঠিক উত্তর বেছে নিন:', 'Fix your earlier mistake. Pick the right answer:')
@@ -58,8 +64,8 @@ export function QuizRunner({ questions, lang, ttsSpeed, onAnswer, onFinish, fini
     setCorrect(ok);
     if (ok) setScore((s) => s + 1);
     onAnswer(q, ok);
-    if (q.kind === 'de_to_meaning' || q.kind === 'article') {
-      void speakGerman(q.kind === 'article' ? `${q.answer} ${q.prompt}` : q.prompt, ttsSpeed);
+    if (q.kind === 'de_to_meaning' || q.kind === 'article' || q.kind === 'plural') {
+      void speakGerman(q.kind === 'article' ? `${q.answer} ${q.prompt}` : q.kind === 'plural' ? q.answer : q.prompt, ttsSpeed);
     } else if (ok && q.kind !== 'type_mistake') {
       void speakGerman(q.answer, ttsSpeed);
     }
@@ -106,6 +112,22 @@ export function QuizRunner({ questions, lang, ttsSpeed, onAnswer, onFinish, fini
         {idx + 1}/{questions.length}
       </span>
       <h3 style={{ margin: 0 }}>{promptText(q, lang)}</h3>
+      {q.kind === 'cloze' && (
+        <div className="dialogue-bubble">
+          <div style={{ fontWeight: 600 }}>{q.prompt}</div>
+          {q.hint && <div className="muted">{q.hint}</div>}
+        </div>
+      )}
+      {q.kind === 'listen_type' && (
+        <div className="row-wrap">
+          <button type="button" className="btn-secondary" onClick={() => void speakGerman(q.answer, ttsSpeed)}>
+            {t(lang, '🔊 শুনুন', '🔊 Play')}
+          </button>
+          <button type="button" className="pill-btn" onClick={() => void speakGerman(q.answer, 'slow')}>
+            {t(lang, '🐢 ধীরে', '🐢 Slow')}
+          </button>
+        </div>
+      )}
       {q.kind === 'type_mistake' && (
         <div className="dialogue-bubble">
           <div>{q.prompt}</div>

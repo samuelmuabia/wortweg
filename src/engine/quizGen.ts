@@ -1,7 +1,15 @@
 import type { CEFRLevel, VocabWord } from '../types/content';
 import type { MistakeEntry, SRSCardProgress } from '../types/progress';
 
-export type QuizKind = 'de_to_meaning' | 'meaning_to_de' | 'article' | 'type_de' | 'type_mistake';
+export type QuizKind =
+  | 'de_to_meaning'
+  | 'meaning_to_de'
+  | 'article'
+  | 'type_de'
+  | 'type_mistake'
+  | 'plural'
+  | 'cloze'
+  | 'listen_type';
 
 export interface QuizQuestion {
   id: string;
@@ -87,10 +95,46 @@ function questionForWord(
 ): QuizQuestion | null {
   const meaning = (x: VocabWord) => (lang === 'bn' ? x.meaningBn : x.meaningEn);
   const roll = rand();
-  let kind: QuizKind =
-    w.article && roll < 0.25 ? 'article' : roll < 0.65 ? 'de_to_meaning' : 'meaning_to_de';
-  if (typed && kind === 'meaning_to_de') kind = 'type_de';
+  const cloze = clozeFor(w);
+  const pluralForm = pluralOf(w);
+  let kind: QuizKind;
+  if (w.article && roll < 0.15) kind = 'article';
+  else if (pluralForm && roll < 0.3) kind = 'plural';
+  else if (cloze && roll < 0.5) kind = 'cloze';
+  else kind = roll < 0.75 ? 'de_to_meaning' : 'meaning_to_de';
+  if (typed && kind === 'meaning_to_de') kind = rand() < 0.5 ? 'listen_type' : 'type_de';
   const base = { id: `q${i}-${w.id}`, wordId: w.id, ...exampleOf(w, lang) };
+
+  if (kind === 'plural' && pluralForm) {
+    const opts = pluralDistractors(w, pluralForm, rand);
+    if (opts.length < 3) return questionForWord(w, i, pool, lang, typed, () => 0.9);
+    return {
+      ...base,
+      kind,
+      prompt: displayWord(w),
+      options: shuffle([pluralForm, ...opts.slice(0, 3)], rand),
+      answer: pluralForm,
+    };
+  }
+  if (kind === 'cloze' && cloze) {
+    const sameKind = pool.filter((o) => o.id !== w.id && o.partOfSpeech === w.partOfSpeech && o.word !== w.word);
+    const wrong = shuffle(sameKind, rand)
+      .map((o) => matchCase(o.word, cloze.surface))
+      .filter((x, k, arr) => x !== cloze.surface && arr.indexOf(x) === k)
+      .slice(0, 3);
+    if (wrong.length < 3) return questionForWord(w, i, pool, lang, typed, () => 0.9);
+    return {
+      ...base,
+      kind,
+      prompt: cloze.sentence,
+      hint: lang === 'bn' ? w.examples[0].bn : w.examples[0].en,
+      options: shuffle([cloze.surface, ...wrong], rand),
+      answer: cloze.surface,
+    };
+  }
+  if (kind === 'listen_type') {
+    return { ...base, kind, prompt: '', options: [], answer: displayWord(w) };
+  }
 
   if (kind === 'article') {
     return { ...base, kind, prompt: w.word, options: ['der', 'die', 'das'], answer: w.article as string };
@@ -115,6 +159,51 @@ function questionForWord(
     options,
     answer: kind === 'de_to_meaning' ? meaning(w) : displayWord(w),
   };
+}
+
+const escapeRe = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** The first example with the word blanked out, only when the word appears in it unchanged. */
+export function clozeFor(w: VocabWord): { sentence: string; surface: string } | null {
+  const ex = w.examples?.[0]?.de;
+  if (!ex) return null;
+  const m = new RegExp(`(^|[^\\p{L}])(${escapeRe(w.word)})(?![\\p{L}])`, 'iu').exec(ex);
+  if (!m) return null;
+  const surface = m[2];
+  const at = m.index + m[1].length;
+  return { sentence: `${ex.slice(0, at)}_____${ex.slice(at + surface.length)}`, surface };
+}
+
+function matchCase(word: string, like: string): string {
+  const startsUpper = like[0] === like[0].toUpperCase() && like[0] !== like[0].toLowerCase();
+  return startsUpper ? word[0].toUpperCase() + word.slice(1) : word[0].toLowerCase() + word.slice(1);
+}
+
+/** The plural including its article, e.g. "die Tische", only for nouns that have one. */
+export function pluralOf(w: VocabWord): string | null {
+  if (w.partOfSpeech !== 'noun' || !w.plural) return null;
+  const p = w.plural.trim();
+  return /^die\s/i.test(p) && p.length > 6 ? p : null;
+}
+
+const UMLAUT: Record<string, string> = { a: 'ä', o: 'ö', u: 'ü' };
+function umlautLast(stem: string): string {
+  for (let i = stem.length - 1; i >= 0; i -= 1) {
+    const ch = stem[i];
+    if (UMLAUT[ch]) return stem.slice(0, i) + UMLAUT[ch] + stem.slice(i + 1);
+    if (ch === 'A' || ch === 'O' || ch === 'U') return stem.slice(0, i) + UMLAUT[ch.toLowerCase()].toUpperCase() + stem.slice(i + 1);
+  }
+  return stem;
+}
+
+/** Plausible but wrong plural forms, built from the common German plural patterns. */
+function pluralDistractors(w: VocabWord, correct: string, rand: () => number): string[] {
+  const stem = w.word;
+  const um = umlautLast(stem);
+  const forms = [stem, `${stem}e`, `${stem}n`, `${stem}en`, `${stem}s`, `${stem}er`, `${um}e`, `${um}er`, um, `${um}en`];
+  const cands = forms.map((f) => `die ${f}`);
+  const uniq = Array.from(new Set(cands)).filter((c) => c.toLowerCase() !== correct.toLowerCase());
+  return shuffle(uniq, rand);
 }
 
 /** A mixed daily session: missed items (typed), due cards, then weak or new words. */

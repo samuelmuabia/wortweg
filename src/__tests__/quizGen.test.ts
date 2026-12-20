@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { buildQuiz, sameAnswer, shuffle, weightWords } from '../engine/quizGen';
 import type { VocabWord } from '../types/content';
@@ -100,5 +101,36 @@ describe('mistake review without a German prompt', () => {
     expect(a.options).toContain('Wie du heißt?');
     // a mistake that has its own German prompt is still typed
     expect(qs.find((q) => q.mistakeId === 'c')!.options).toEqual([]);
+  });
+});
+
+import { clozeFor, pluralOf } from '../engine/quizGen';
+describe('new vocabulary exercise kinds', () => {
+  const word = (over: Partial<VocabWord>): VocabWord =>
+    ({ id: 'w', level: 'A1', unitId: 'u', word: 'Tisch', article: 'der', plural: 'die Tische', partOfSpeech: 'noun', meaningBn: 'টেবিল', meaningEn: 'table',
+      examples: [{ de: 'Der Tisch ist groß.', bn: 'b', en: 'e' }, { de: 'x', bn: 'x', en: 'x' }], ...over }) as VocabWord;
+  it('blanks the word only when it appears unchanged', () => {
+    expect(clozeFor(word({}))).toEqual({ sentence: 'Der _____ ist groß.', surface: 'Tisch' });
+    expect(clozeFor(word({ word: 'gehen' }))).toBeNull();
+  });
+  it('uses a plural only for nouns that have one', () => {
+    expect(pluralOf(word({}))).toBe('die Tische');
+    expect(pluralOf(word({ plural: null }))).toBeNull();
+    expect(pluralOf(word({ partOfSpeech: 'verb' }))).toBeNull();
+  });
+  it('generates every kind from real data with valid answers and no duplicate options', () => {
+    const all = (['a1', 'a2', 'b1'] as const).flatMap((l) => JSON.parse(readFileSync(`public/content/${l}/vocab_${l}.json`, 'utf8')) as VocabWord[]);
+    const seen = new Set<string>();
+    for (let n = 0; n < 40; n += 1) {
+      for (const q of buildQuiz({ vocab: all, cards: {}, levels: ['A1', 'A2', 'B1'], lang: 'en', count: 20, typed: n % 2 === 0 })) {
+        seen.add(q.kind);
+        if (q.options.length) {
+          expect(new Set(q.options).size).toBe(q.options.length);
+          expect(q.options.some((o) => sameAnswer(o, q.answer))).toBe(true);
+        }
+        if (q.kind === 'cloze') expect(q.prompt).toContain('_____');
+      }
+    }
+    for (const k of ['plural', 'cloze', 'listen_type', 'article', 'de_to_meaning']) expect(seen.has(k)).toBe(true);
   });
 });
