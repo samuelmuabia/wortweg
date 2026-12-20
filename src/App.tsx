@@ -601,6 +601,7 @@ export function App() {
                     });
                   }}
                   onQuizAnswer={(wordId: string, correct: boolean) => answerWord(wordId, correct)}
+                  onArticleAnswer={(wordId: string, correct: boolean) => answerWord(wordId, correct)}
                   onSessionAnswer={(q, correct) => {
                     if (q.mistakeId) {
                       const id = q.mistakeId;

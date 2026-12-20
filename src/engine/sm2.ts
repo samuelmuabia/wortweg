@@ -135,3 +135,12 @@ export function resolveMistake(
     },
   };
 }
+
+/** Short "when will I see it again" label for a review button, e.g. "10 min", "4 d". */
+export function nextIntervalLabel(card: SRSCardProgress, quality: ReviewQuality, lang: 'bn' | 'en'): string {
+  const next = reviewSRSCard(card, quality, 0);
+  if (quality === 'again') return lang === 'bn' ? '১০ মি.' : '10 min';
+  const d = next.intervalDays;
+  if (d >= 60) return lang === 'bn' ? `${Math.round(d / 30)} মাস` : `${Math.round(d / 30)} mo`;
+  return lang === 'bn' ? `${d} দিন` : `${d} d`;
+}

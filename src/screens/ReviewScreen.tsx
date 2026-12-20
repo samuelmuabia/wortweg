@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { AlertCircle, Book, CheckCircle2, RotateCcw, Search } from 'lucide-react';
 import type { Article, CEFRLevel, VocabWord } from '../types/content';
 import type { UserProgressState, UserSettings } from '../types/progress';
-import { getDueCards, type ReviewQuality } from '../engine/sm2';
+import { getDueCards, nextIntervalLabel, type ReviewQuality } from '../engine/sm2';
+import { ArticleLab } from '../components/ArticleLab';
+import { ArticleTrickLine } from '../components/ArticleTrickLine';
 import { ArticleBadge } from '../components/ArticleBadge';
 import { AudioButton } from '../components/AudioButton';
 import { WordQuiz } from '../components/WordQuiz';
@@ -16,13 +18,14 @@ interface ReviewScreenProps {
   settings: UserSettings;
   progress: UserProgressState;
   vocab: VocabWord[];
-  initialTab?: 'srs' | 'mistakes' | 'wordlist' | 'quiz' | 'session';
+  initialTab?: 'srs' | 'mistakes' | 'wordlist' | 'quiz' | 'session' | 'artikel';
   initialCategory?: MistakeCategory | 'all';
   onSessionAnswer: (q: QuizQuestion, correct: boolean) => void;
   onSessionComplete: (score: number, total: number) => void;
   onQuizAnswer: (wordId: string, correct: boolean) => void;
   onReviewCard: (wordId: string, quality: ReviewQuality) => void;
   onResolveMistake: (mistakeId: string) => void;
+  onArticleAnswer?: (wordId: string, correct: boolean) => void;
 }
 
 export function ReviewScreen({
@@ -36,9 +39,10 @@ export function ReviewScreen({
   onQuizAnswer,
   onSessionAnswer,
   onSessionComplete,
+  onArticleAnswer,
 }: ReviewScreenProps) {
   const lang = settings.language;
-  const [tab, setTab] = useState<'srs' | 'mistakes' | 'wordlist' | 'quiz' | 'session'>(initialTab);
+  const [tab, setTab] = useState<'srs' | 'mistakes' | 'wordlist' | 'quiz' | 'session' | 'artikel'>(initialTab);
   const [revealed, setRevealed] = useState(false);
   const [nowTs, setNowTs] = useState(() => Date.now());
 
@@ -122,6 +126,13 @@ export function ReviewScreen({
           </button>
           <button
             type="button"
+            className={`pill-btn ${tab === 'artikel' ? 'active' : ''}`}
+            onClick={() => setTab('artikel')}
+          >
+            {t(lang, 'আর্টিকেল', 'Articles')}
+          </button>
+          <button
+            type="button"
             className={`pill-btn ${tab === 'mistakes' ? 'active' : ''}`}
             onClick={() => setTab('mistakes')}
           >
@@ -147,6 +158,10 @@ export function ReviewScreen({
           onAnswer={onSessionAnswer}
           onComplete={onSessionComplete}
         />
+      )}
+
+      {tab === 'artikel' && (
+        <ArticleLab lang={lang} vocab={vocab} events={progress.events} onAnswer={(id, ok) => onArticleAnswer?.(id, ok)} />
       )}
 
       {tab === 'quiz' && (
@@ -240,6 +255,7 @@ export function ReviewScreen({
                       {t(lang, activeWord.examples[0].bn, activeWord.examples[0].en)}
                     </div>
                   </div>
+                  <ArticleTrickLine word={activeWord} vocab={vocab} lang={lang} />
                   <div className="stack-sm">
                     <div className="muted" style={{ fontSize: '0.86rem', fontWeight: 600 }}>
                       {t(lang, 'কেমন মনে ছিল?', 'How well did you recall it?')}
@@ -270,7 +286,10 @@ export function ReviewScreen({
                             setRevealed(false);
                           }}
                         >
-                          {label}
+                          <span style={{ display: 'block', fontWeight: 700 }}>{label}</span>
+                          <span style={{ display: 'block', fontSize: '0.72rem', opacity: 0.85 }}>
+                            {nextIntervalLabel(activeCard, q, lang)}
+                          </span>
                         </button>
                       ))}
                     </div>
@@ -444,6 +463,7 @@ export function ReviewScreen({
                     Pl: {w.plural}
                   </div>
                 )}
+                <ArticleTrickLine word={w} vocab={vocab} lang={lang} />
                 <div className="dialogue-bubble" style={{ fontSize: '0.86rem' }}>
                   <div>{w.examples[0].de}</div>
                   <div className="muted">{t(lang, w.examples[0].bn, w.examples[0].en)}</div>

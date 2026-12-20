@@ -1000,3 +1000,17 @@ video {
 .plan-stat span { font-size: 0.74rem; color: var(--text-muted); }
 .week-dots { display: flex; justify-content: space-between; color: var(--border); }
 .week-dots .on { color: var(--success); }
+
+/* ---------- Article lab ---------- */
+.article-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.article-choice { font-size: 1.2rem; font-weight: 800; min-height: 3.4rem; text-align: center; justify-content: center; }
+.rule-strength { font-size: 0.74rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; }
+.rs-strong { background: var(--success-soft); color: var(--success); }
+.rs-likely { background: var(--accent-soft); color: var(--accent); }
+.rs-weak { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+.trick-line {
+  display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.86rem;
+  background: var(--primary-soft); border-radius: 12px; padding: 0.55rem 0.7rem; overflow-wrap: anywhere;
+}
+.fb-ok-text { color: var(--success); }
+.fb-miss-text { color: var(--danger); }
