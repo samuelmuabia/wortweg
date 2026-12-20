@@ -3,6 +3,8 @@ import { BookOpen, CheckCircle2 } from 'lucide-react';
 import type { CEFRLevel, GrammarTerm, UnitDefinition } from '../types/content';
 import type { UserProgressState, UserSettings } from '../types/progress';
 import { AudioButton } from '../components/AudioButton';
+import { GrammarLab } from '../components/GrammarLab';
+import type { LabQuestion } from '../engine/grammarLab';
 import { t } from '../i18n/labels';
 
 interface GrammarScreenProps {
@@ -11,6 +13,7 @@ interface GrammarScreenProps {
   glossary: GrammarTerm[];
   units: UnitDefinition[];
   onOpenUnit: (unitId: string) => void;
+  onLabAnswer?: (q: LabQuestion, chosen: string, correct: boolean) => void;
 }
 
 export function GrammarScreen({
@@ -19,9 +22,10 @@ export function GrammarScreen({
   glossary,
   units,
   onOpenUnit,
+  onLabAnswer,
 }: GrammarScreenProps) {
   const lang = settings.language;
-  const [tab, setTab] = useState<'glossary' | 'lessons'>('glossary');
+  const [tab, setTab] = useState<'lab' | 'glossary' | 'lessons'>('lab');
   const [levelFilter, setLevelFilter] = useState<CEFRLevel>('A1');
 
   return (
@@ -29,6 +33,13 @@ export function GrammarScreen({
       <div className="row-wrap" style={{ justifyContent: 'space-between' }}>
         <h2 style={{ margin: 0 }}>{t(lang, 'সহজ ব্যাকরণ ও পরিভাষা', 'Grammar & Plain Glossary')}</h2>
         <div className="row-wrap">
+          <button
+            type="button"
+            className={`pill-btn ${tab === 'lab' ? 'active' : ''}`}
+            onClick={() => setTab('lab')}
+          >
+            {t(lang, '🧪 গ্রামার ল্যাব', '🧪 Grammar Lab')}
+          </button>
           <button
             type="button"
             className={`pill-btn ${tab === 'glossary' ? 'active' : ''}`}
@@ -46,7 +57,15 @@ export function GrammarScreen({
         </div>
       </div>
 
-      {tab === 'glossary' ? (
+      {tab === 'lab' ? (
+        <GrammarLab
+          lang={lang}
+          units={units}
+          events={progress.events}
+          onOpenUnit={onOpenUnit}
+          onAnswer={(q, chosen, ok) => onLabAnswer?.(q, chosen, ok)}
+        />
+      ) : tab === 'glossary' ? (
         <div className="grid-2">
           {glossary.map((term) => {
             const seen = progress.seenGrammarTerms.includes(term.id);

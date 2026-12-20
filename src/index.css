@@ -1014,3 +1014,30 @@ video {
 }
 .fb-ok-text { color: var(--success); }
 .fb-miss-text { color: var(--danger); }
+
+/* ---------- Grammar lab ---------- */
+.gl-topic { text-align: left; color: inherit; width: 100%; cursor: pointer; }
+.gl-mastery { font-size: 0.72rem; font-weight: 800; padding: 0.15rem 0.5rem; border-radius: 999px; }
+.gm-new { background: var(--surface-alt); color: var(--text-muted); border: 1px solid var(--border); }
+.gm-learning { background: var(--danger-soft); color: var(--danger); }
+.gm-practising { background: var(--accent-soft); color: var(--accent); }
+.gm-mastered { background: var(--success-soft); color: var(--success); }
+.gl-sentence { display: flex; flex-wrap: wrap; gap: 0.4rem 0.3rem; align-items: flex-start; }
+.gl-part { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; max-width: 100%; }
+.gl-chip { padding: 0.35rem 0.6rem; border-radius: 10px; font-weight: 700; border: 2px solid transparent; overflow-wrap: anywhere; }
+.gl-role { font-size: 0.62rem; color: var(--text-muted); text-align: center; }
+.gl-punct { font-weight: 800; align-self: flex-start; padding-top: 0.3rem; }
+.role-subj { background: var(--primary-soft); color: var(--primary); }
+.role-verb { background: var(--primary); color: #fff; }
+.role-obj { background: var(--der-bg); color: var(--der-color); }
+.role-dat { background: var(--die-bg); color: var(--die-color); }
+.role-time { background: var(--accent-soft); color: var(--accent); }
+.role-place { background: var(--das-bg); color: var(--das-color); }
+.role-conn { background: var(--surface-alt); color: var(--text); border-color: var(--text-muted); border-style: dashed; }
+.role-inf { background: var(--surface); color: var(--primary); border-color: var(--primary); }
+.role-other { background: var(--surface-alt); color: var(--text-muted); }
+.gl-table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+.gl-table th, .gl-table td { border: 1px solid var(--border); padding: 0.35rem 0.5rem; text-align: left; white-space: nowrap; }
+.gl-table thead th { background: var(--surface-alt); }
+.gl-wrong { color: var(--danger); }
+.gl-right { color: var(--success); font-weight: 600; }

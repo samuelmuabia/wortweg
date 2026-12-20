@@ -45,6 +45,7 @@ import {
   reviewSRSCard,
   type ReviewQuality,
 } from './engine/sm2';
+import { classifyMistake } from './engine/feedback';
 import { appendEvent } from './engine/learningEvents';
 import type { MistakeCategory, NewLearningEvent } from './types/learning';
 import { logStudyProgress } from './engine/dailyPlan';
@@ -643,6 +644,25 @@ export function App() {
                   glossary={syllabus.glossary}
                   units={syllabus.allUnits}
                   onOpenUnit={(id) => setActiveUnitId(id)}
+                  onLabAnswer={(q, chosen, correct) => {
+                    updateProgress((prev) => {
+                      const found = correct ? null : classifyMistake(q.exercise, chosen);
+                      const logged = logStudyProgress(prev, { xp: correct ? 3 : 0, minutes: 0, words: 0 });
+                      return {
+                        ...logged,
+                        events: appendEvent(logged.events, {
+                          type: 'question_answered',
+                          unitId: q.unitId,
+                          level: q.unitId.startsWith('a1') ? 'A1' : q.unitId.startsWith('a2') ? 'A2' : 'B1',
+                          topic: q.focus,
+                          skill: 'grammar',
+                          correct,
+                          ...(found && found.confidence === 'high' ? { category: found.category } : {}),
+                        }),
+                        mistakes: correct ? logged.mistakes : recordMistake(logged.mistakes, q.unitId, q.exercise, chosen),
+                      };
+                    });
+                  }}
                 />
               )}
               {tab === 'progress' && (
